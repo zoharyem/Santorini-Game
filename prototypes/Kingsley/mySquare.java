@@ -1,23 +1,28 @@
 import javax.swing.*;
-import java.awt.Color;
-import myPlayer;
 
 public class mySquare {
     private myPlayer player;
-    private JPanel panel;
-    public mySquare(myPlayer player) {
-        this.player = player;
+    private final myMap map;
+    public mySquare(myMap map) {
+        this.map = map;
     }
 
     public void addPlayer(myPlayer player) {
         this.player = player;
     }
-    public void removePlayer () {
+    public void removePlayer() {
         this.player = null;
     }
-
-    public gui() {
-        panel = new JPanel();
-
+    public myMap getMap() {
+        return this.map;
+    }
+    public JPanel gui() {
+        JPanel panel = new JPanel();
+        if (this.player != null) {
+            panel.add(this.player.gui());
+        }
+        MoveAction moveAction = new MoveAction(this);
+        panel.addMouseListener(moveAction);
+        return panel;
     }
 }

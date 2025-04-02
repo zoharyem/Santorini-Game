@@ -1,15 +1,20 @@
+import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.awt.image.BufferedImage;
 import java.io.*;
-import mySquare;
 
 public class myPlayer {
     //player sprite
-    private BufferedImage image;
+    private final BufferedImage image;
     //the square the player is on
     private mySquare square;
 
     public myPlayer() {
-        this.image = ImageIO.read(new File("./myPlayer.png"));
+        try {
+            this.image = ImageIO.read(new File("./myPlayer.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         this.square = null;
     }
 
@@ -18,11 +23,11 @@ public class myPlayer {
     }
 
     public void move(mySquare square) {
-        if (this.square) {
-            this.square.removePlayer;
-        }
+
+        this.square.removePlayer();
+
         this.square = square;
-        this.square.addPlayer(this)
+        this.square.addPlayer(this);
     }
 
     public JLabel gui() {
