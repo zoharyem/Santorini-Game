@@ -15,6 +15,7 @@ public class myMap {
         this.player = new myPlayer();
         //player starts in middle panel
         this.squares[4].addPlayer(this.player);
+        this.player.setSquare(this.squares[4]);
     }
     public myPlayer getPlayer() {
         //getter for player

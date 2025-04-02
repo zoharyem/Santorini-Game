@@ -10,7 +10,6 @@ public class mySquare {
     public void addPlayer(myPlayer player) {
         //adds player to this particular square
         this.player = player;
-        this.player.setSquare(this);
     }
     public void removePlayer() {
         //removes player from this square

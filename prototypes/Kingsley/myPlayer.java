@@ -10,20 +10,21 @@ public class myPlayer {
     private mySquare square;
 
     public myPlayer() {
+        //try to load image file for player sprite
         try {
             this.image = ImageIO.read(new File("./myPlayer.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        this.square = null;
     }
 
     public void setSquare(mySquare square) {
+        //set the initial square of the player
         this.square = square;
     }
 
     public void move(mySquare square) {
-
+        //move the player to a square
         this.square.removePlayer();
 
         this.square = square;
@@ -31,6 +32,7 @@ public class myPlayer {
     }
 
     public JLabel gui() {
+        //returns jlabel of player sprite to be displayed
         return new JLabel(new ImageIcon(this.image));
     }
 }
