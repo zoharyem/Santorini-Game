@@ -1,0 +1,14 @@
+To create an executable in IntelliJ:
+- Write your source code in a Main class file.
+- Go to File > Project Structure > Artifacts
+- Click the "+" icon then JAR -> and click from modules with dependencies.
+- Select your main class when prompted (you may need to mark it as the Sources root).
+- Check the box for "Include in project build"
+- Apply and close.
+- Go to Build -> Build Artifacts.
+- Select JAR -> click build
+- The JAR executable should now be located out/artifacts/[ARTIFACT NAME] by default
+
+To run the executable:
+- Open the terminal in the executable's directory.
+- run the command java -jar [project_name].jar
