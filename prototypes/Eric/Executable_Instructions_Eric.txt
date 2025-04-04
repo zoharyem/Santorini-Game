@@ -13,6 +13,6 @@ To create an executable in IntelliJ:
 - You can now run the executable
 
 To run the executable, open Command Prompt in the folder containing the executable, then type:
-java -jar project.jar
+java -jar [PROJECT NAME].jar
 
 You should see "Hello World!" printed to the Command Prompt and a new window called "Eric's Prototype" should open up and display "Hello World!" in text
