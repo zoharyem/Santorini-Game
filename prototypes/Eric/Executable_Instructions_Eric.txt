@@ -1,0 +1,18 @@
+This executable was compiled and created in IntelliJ using Java version: Oracle OpenJDK 23.0.2
+
+To create an executable in IntelliJ:
+- In the settings, click File -> Project Structure
+- Go to Artifacts and click the "+" icon
+- Select JAR -> From modules with dependencies...
+- In the Main Class section, select the Main class that the executable will compile from
+- Ensure "extract to the target JAR" is selected and click Ok
+- Click Ok again
+- In the settings, click Build -> Build Artifacts...
+- From the Artifact you created just before, select Build
+- The executable should now be built in the folder selected, which defaults to out/artifacts/[ARTIFACT NAME]
+- You can now run the executable
+
+To run the executable, open Command Prompt in the folder containing the executable, then type:
+java -jar project.jar
+
+You should see "Hello World!" printed to the Command Prompt and a new window called "Eric's Prototype" should open up and display "Hello World!" in text
