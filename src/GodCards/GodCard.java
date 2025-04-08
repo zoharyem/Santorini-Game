@@ -1,4 +1,4 @@
-package Player;
+package GodCards;
 
 import Actions.ActionList;
 

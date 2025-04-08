@@ -13,7 +13,7 @@ public class Location {
     Unsure if code goes here, due to potential issues with GodCard powers, keeping it commented out for now
 
     public boolean canWorkerEnter(Worker worker, GameMap gameMap) {
-        if (getBuilding().getLevel() == 4) {
+        if (getBuilding().getLevel().hasDome()) {
             return false;
         }
 
@@ -35,11 +35,11 @@ public class Location {
         return building;
     }
 
-    public void setWorker(Worker worker) {
-        this.worker = worker;
-    }
-
     public Worker getWorker() {
         return worker;
+    }
+
+    public void setWorker(Worker worker) {
+        this.worker = worker;
     }
 }

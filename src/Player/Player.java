@@ -1,5 +1,7 @@
 package Player;
 
+import GodCards.GodCard;
+
 import java.util.ArrayList;
 
 public class Player {
@@ -11,6 +13,11 @@ public class Player {
         workers = new ArrayList<>();
     }
 
+
+    public ArrayList<Worker> getWorkers() {
+        return workers;
+    }
+
     public void addWorker(Worker worker) {
         workers.add(worker);
     }
@@ -19,15 +26,11 @@ public class Player {
         workers.remove(worker);
     }
 
-    public ArrayList<Worker> getWorkers() {
-        return workers;
+    public GodCard getGodCard() {
+        return godCard;
     }
 
     public void setGodCard(GodCard godCard) {
         this.godCard = godCard;
-    }
-
-    public GodCard getGodCard() {
-        return godCard;
     }
 }

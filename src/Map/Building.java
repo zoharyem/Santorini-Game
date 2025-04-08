@@ -2,31 +2,40 @@ package Map;
 
 public class Building {
     private int level = 0;
+    private boolean hasDome = false;
 
     public Building() {
     }
 
+    public int getLevel() {
+        return level;
+    }
+
     public void incrementLevel() {
-        level++;
+        level = Math.min(level + 1, LevelLimits.MAXIMUM_LEVEL);
     }
 
     public void decrementLevel() {
-        level--;
+        level = Math.max(level - 1, LevelLimits.MINIMUM_LEVEL);
     }
 
     public void updateLevel(int updateAmount) {
-        level += updateAmount;
+        level = Math.max(Math.min(level + updateAmount, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);
     }
 
     public void resetLevel() {
-        level = 0;
+        level = LevelLimits.MINIMUM_LEVEL;
     }
 
     public void setLevel(int level) {
         this.level = level;
     }
 
-    public int getLevel() {
-        return level;
+    public boolean getHasDome() {
+        return hasDome;
+    }
+
+    public void setHasDome(boolean hasDome) {
+        this.hasDome = hasDome;
     }
 }
