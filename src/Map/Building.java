@@ -1,10 +1,12 @@
 package Map;
 
 public class Building {
-    private int level = 0;
-    private boolean hasDome = false;
+    private int level;
+    private boolean hasDome;
 
     public Building() {
+        level = 0;
+        hasDome = false;
     }
 
     public int getLevel() {

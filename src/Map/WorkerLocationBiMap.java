@@ -6,12 +6,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class WorkerLocationBiMap {
-    private Map<Location, Worker> locationToWorkerMap = new HashMap<>();
-    private Map<Worker, Location> workerToLocationMap = new HashMap<>();
+    private Map<Location, Worker> locationToWorkerMap;
+    private Map<Worker, Location> workerToLocationMap;
 
     public static WorkerLocationBiMap instance = null;
 
     private WorkerLocationBiMap() {
+        locationToWorkerMap = new HashMap<>();
+        workerToLocationMap = new HashMap<>();
     }
 
     public static WorkerLocationBiMap getInstance() {
