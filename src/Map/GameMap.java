@@ -6,6 +6,7 @@ public class GameMap {
     private Location[][] map;
     private final int width;
     private final int height;
+    private WorkerLocationBiMap workerLocationBiMap;
 
     public GameMap(int width, int height) {
         this.width = width;
@@ -17,6 +18,8 @@ public class GameMap {
                 map[i][j] = new Location();
             }
         }
+
+        workerLocationBiMap = new WorkerLocationBiMap();
     }
 
     public Location getWorkerLocation(Worker worker) {
@@ -26,5 +29,9 @@ public class GameMap {
 
     public Location[][] getMap() {
         return map;
+    }
+
+    public WorkerLocationBiMap getWorkerLocationBiMap() {
+        return workerLocationBiMap;
     }
 }

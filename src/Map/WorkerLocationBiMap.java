@@ -9,19 +9,9 @@ public class WorkerLocationBiMap {
     private Map<Location, Worker> locationToWorkerMap;
     private Map<Worker, Location> workerToLocationMap;
 
-    public static WorkerLocationBiMap instance = null;
-
-    private WorkerLocationBiMap() {
+    public WorkerLocationBiMap() {
         locationToWorkerMap = new HashMap<>();
         workerToLocationMap = new HashMap<>();
-    }
-
-    public static WorkerLocationBiMap getInstance() {
-        if (instance == null) {
-            instance = new WorkerLocationBiMap();
-        }
-
-        return instance;
     }
 
     public void addWorker(Worker worker, Location location) {
