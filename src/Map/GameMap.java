@@ -22,11 +22,6 @@ public class GameMap {
         workerLocationBiMap = new WorkerLocationBiMap();
     }
 
-    public Location getWorkerLocation(Worker worker) {
-        // TODO
-        return new Location();
-    }
-
     public Location[][] getMap() {
         return map;
     }
