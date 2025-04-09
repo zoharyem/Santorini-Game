@@ -3,9 +3,13 @@ package Map;
 import Player.Worker;
 
 public class Location {
+    private int x;
+    private int y;
     private Building building;
 
-    public Location() {
+    public Location(int x, int y) {
+        this.x = x;
+        this.y = y;
         building = new Building();
     }
 
@@ -30,6 +34,14 @@ public class Location {
         return false;
     }
      */
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
 
     public Building getBuilding() {
         return building;
