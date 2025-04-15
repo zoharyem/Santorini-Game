@@ -15,4 +15,8 @@ public class Worker {
     public List<Action> getActions() {
         return actions;
     }
+
+    public void setActions(List<Action> actions) {
+        this.actions = actions;
+    }
 }

@@ -1,5 +1,6 @@
 import Actions.BuildAction;
 import Actions.MoveAction;
+import Map.Building;
 import Map.GameMap;
 import Map.Location;
 import Player.Player;
@@ -107,14 +108,24 @@ public class GameEngine {
 
     private boolean canMoveToLocation(Worker worker, Location location) {
         // TODO
-        int workerLevel = map.getWorkerLocation(worker).getBuilding().getLevel();
+        boolean buildingCanMove = true;
+        if (map.locationHasBuilding(location)) {
+            int workerLevel = map.getBuildingAtLocation(map.getWorkerLocation(worker)).getLevel();
+            Building moveLocationBuilding = map.getBuildingAtLocation(location);
 
-        return !map.locationHasWorker(location) && !location.getBuilding().getHasDome() && (location.getBuilding().getLevel() <= workerLevel || (location.getBuilding().getLevel() - 1) == workerLevel);
+            buildingCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
+        }
+
+        return !map.locationHasWorker(location) && buildingCanMove;
     }
 
     private boolean canBuildAtLocation(Location location) {
         // TODO
-        return !map.locationHasWorker(location) && !location.getBuilding().getHasDome();
+        boolean buildingCanBuild = true;
+        if (map.locationHasBuilding(location)) {
+            buildingCanBuild = !map.getBuildingAtLocation(location).getHasDome();
+        }
+        return !map.locationHasWorker(location) && buildingCanBuild;
     }
 
     public static void main(String[] args) {
