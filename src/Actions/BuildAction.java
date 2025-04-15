@@ -13,4 +13,9 @@ public class BuildAction extends Action {
     public void execute(Worker worker, GameMap gameMap) {
         gameMap.buildBuilding(location);
     }
+
+    @Override
+    public String toString() {
+        return "Build at " + location;
+    }
 }

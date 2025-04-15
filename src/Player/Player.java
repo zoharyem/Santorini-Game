@@ -3,9 +3,10 @@ package Player;
 import GodCards.GodCard;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Player {
-    private ArrayList<Worker> workers;
+    private List<Worker> workers;
     private GodCard godCard;
 
     public Player(GodCard godCard) {
@@ -13,8 +14,12 @@ public class Player {
         workers = new ArrayList<>();
     }
 
+    public Player() {
+        godCard = null;
+        workers = new ArrayList<>();
+    }
 
-    public ArrayList<Worker> getWorkers() {
+    public List<Worker> getWorkers() {
         return workers;
     }
 

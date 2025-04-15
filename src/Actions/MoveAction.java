@@ -13,4 +13,9 @@ public class MoveAction extends Action {
     public void execute(Worker worker, GameMap gameMap) {
         gameMap.moveWorker(worker, location);
     }
+
+    @Override
+    public String toString() {
+        return "Move Worker to " + location;
+    }
 }

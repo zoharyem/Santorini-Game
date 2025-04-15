@@ -1,15 +1,18 @@
 package Player;
 
-import Actions.ActionList;
+import Actions.Action;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Worker {
-    private ActionList actions;
+    private List<Action> actions;
 
     public Worker() {
-        actions = new ActionList();
+        actions = new ArrayList<>();
     }
 
-    public ActionList getActions() {
+    public List<Action> getActions() {
         return actions;
     }
 }

@@ -46,4 +46,9 @@ public class Location {
     public Building getBuilding() {
         return building;
     }
+
+    @Override
+    public String toString() {
+        return "Location at (" + x + ", " + y + ")";
+    }
 }

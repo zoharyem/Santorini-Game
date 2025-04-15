@@ -25,6 +25,14 @@ public class GameMap {
         workerLocationBiMap = new WorkerLocationBiMap();
     }
 
+    public Location getWorkerLocation(Worker worker) {
+        return workerLocationBiMap.getWorkerLocation(worker);
+    }
+
+    public boolean locationHasWorker(Location location) {
+        return workerLocationBiMap.locationHasWorker(location);
+    }
+
     public List<Location> getAdjacentLocations(Location location) {
         ArrayList<Location> adjacentLocations = new ArrayList<>();
         for (int i = location.getX() - 1; i < location.getX() + 2; i++) {
@@ -36,6 +44,10 @@ public class GameMap {
         }
 
         return adjacentLocations;
+    }
+
+    public void addWorker(Worker worker, Location location) {
+        workerLocationBiMap.addWorker(worker, location);
     }
 
     public void moveWorker(Worker worker, Location newLocation) {
@@ -58,5 +70,33 @@ public class GameMap {
 
     public WorkerLocationBiMap getWorkerLocationBiMap() {
         return workerLocationBiMap;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                Location location = map[i][j];
+
+                builder.append("[");
+                if (locationHasWorker(location)) {
+                    builder.append("W");
+                } else if (location.getBuilding().getLevel() > 0) {
+                    builder.append(location.getBuilding().getLevel());
+                } else {
+                    builder.append(" ");
+                }
+                builder.append("]");
+            }
+
+            if (i != width - 1) {
+                builder.append("\n");
+            }
+        }
+
+
+        return builder.toString();
     }
 }
