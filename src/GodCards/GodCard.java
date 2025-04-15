@@ -1,6 +1,8 @@
 package GodCards;
 
-import Actions.ActionList;
+import Actions.Action;
+
+import java.util.List;
 
 public abstract class GodCard {
     protected String name;
@@ -11,9 +13,7 @@ public abstract class GodCard {
         this.powerDescription = powerDescription;
     }
 
-    public abstract ActionList modifyUserActionList();
-
-    public abstract ActionList modifyEnemyActionList();
+    public abstract List<Action> modifyUserActionList(List<Action> actions);
 
     public void reset() {
     }
