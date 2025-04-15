@@ -71,11 +71,10 @@ public class GameMap {
     public void buildBuilding(Location location) {
         //TODO
         //location.getBuilding().incrementLevel();
-        if (locationHasBuilding(location)) {
-            buildingLocationBiMap.getObjectAtLocation(location).incrementLevel();
-        } else {
+        if (!locationHasBuilding(location)) {
             buildingLocationBiMap.addObject(new Building(), location);
         }
+        buildingLocationBiMap.getObjectAtLocation(location).incrementLevel();
     }
 
     public void buildDome(Location location) {

@@ -5,7 +5,7 @@ public class Building {
     private boolean hasDome;
 
     public Building() {
-        level = 0;
+        level = LevelLimits.MINIMUM_LEVEL;
         hasDome = false;
     }
 
