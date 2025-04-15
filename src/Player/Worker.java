@@ -19,4 +19,16 @@ public class Worker {
     public void setActions(List<Action> actions) {
         this.actions = actions;
     }
+
+    public void addActions(List<Action> actions) {
+        actions.addAll(actions);
+    }
+
+    public void addAction(Action action) {
+        actions.add(action);
+    }
+
+    public void clearActions() {
+        actions.clear();
+    }
 }

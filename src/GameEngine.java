@@ -1,3 +1,4 @@
+import Actions.Action;
 import Actions.BuildAction;
 import Actions.MoveAction;
 import Map.Building;
@@ -40,23 +41,31 @@ public class GameEngine {
     }
 
     public void playTurn(Player player) {
-        ArrayList<MoveAction> moveActions = new ArrayList<>();
+        ArrayList<Action> moveActions = new ArrayList<>();
         for (Worker worker : player.getWorkers()) {
-            moveActions.addAll(getMoveActions(worker));
+            List<Action> workerMoveAction = getMoveActions(worker);
+            worker.addActions(workerMoveAction);
+            moveActions.addAll(workerMoveAction);
         }
-        for (MoveAction moveAction : moveActions) {
+        for (Action moveAction : moveActions) {
             System.out.println(moveAction);
         }
         moveActions.get(0).execute(player.getWorkers().get(0), map);
 
-        ArrayList<BuildAction> buildActions = new ArrayList<>();
+        clearPlayerWorkerActions(player);
+
+        ArrayList<Action> buildActions = new ArrayList<>();
         for (Worker worker : player.getWorkers()) {
-            buildActions.addAll(getBuildActions(worker));
+            List<Action> workerBuildAction = getBuildActions(worker);
+            worker.addActions(workerBuildAction);
+            buildActions.addAll(workerBuildAction);
         }
-        for (BuildAction buildAction : buildActions) {
+        for (Action buildAction : buildActions) {
             System.out.println(buildAction);
         }
         buildActions.get(0).execute(player.getWorkers().get(0), map);
+
+        clearPlayerWorkerActions(player);
     }
 
     public void test() {
@@ -82,8 +91,8 @@ public class GameEngine {
         //System.out.println(map);
     }
 
-    public List<MoveAction> getMoveActions(Worker worker) {
-        ArrayList<MoveAction> moveActions = new ArrayList<>();
+    public List<Action> getMoveActions(Worker worker) {
+        ArrayList<Action> moveActions = new ArrayList<>();
 
         for (Location location : map.getAdjacentLocations(map.getWorkerLocation(worker))) {
             if (canMoveToLocation(worker, location)) {
@@ -94,8 +103,8 @@ public class GameEngine {
         return moveActions;
     }
 
-    public List<BuildAction> getBuildActions(Worker worker) {
-        ArrayList<BuildAction> buildActions = new ArrayList<>();
+    public List<Action> getBuildActions(Worker worker) {
+        ArrayList<Action> buildActions = new ArrayList<>();
 
         for (Location location : map.getAdjacentLocations(map.getWorkerLocation(worker))) {
             if (canBuildAtLocation(location)) {
@@ -126,6 +135,12 @@ public class GameEngine {
             buildingCanBuild = !map.getBuildingAtLocation(location).getHasDome();
         }
         return !map.locationHasWorker(location) && buildingCanBuild;
+    }
+
+    private void clearPlayerWorkerActions(Player player) {
+        for (Worker worker : player.getWorkers()) {
+            worker.clearActions();
+        }
     }
 
     public static void main(String[] args) {
