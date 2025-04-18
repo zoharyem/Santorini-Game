@@ -2,15 +2,13 @@ package Map;
 
 import Player.Worker;
 
-public class Location {
+public abstract class Location {
     private int x;
     private int y;
-    private Building building;
 
     public Location(int x, int y) {
         this.x = x;
         this.y = y;
-        building = new Building();
     }
 
     /*
@@ -41,10 +39,6 @@ public class Location {
 
     public int getY() {
         return y;
-    }
-
-    public Building getBuilding() {
-        return building;
     }
 
     @Override

@@ -1,5 +1,7 @@
-import Actions.BuildAction;
-import Actions.MoveAction;
+import Actions.*;
+import GodCards.Artemis;
+import GodCards.Demeter;
+import Map.Building;
 import Map.GameMap;
 import Map.Location;
 import Player.Player;
@@ -30,91 +32,181 @@ public class GameEngine {
                 players.get(i).addWorker(new Worker());
             }
         }
+
+        setGodCards(players);
+    }
+
+    private void setGodCards(List<Player> players) {
+        players.get(0).setGodCard(new Artemis(players.get(0)));
+        players.get(1).setGodCard(new Demeter(players.get(1)));
     }
 
     public void run() {
         for (Player player : players) {
             playTurn(player);
+
+            if (players.size() == 1) {
+                // One player remaining, they win
+                // TODO
+            }
         }
     }
 
     public void playTurn(Player player) {
-        ArrayList<MoveAction> moveActions = new ArrayList<>();
+        /*
+        ArrayList<Action> moveActions = new ArrayList<>();
         for (Worker worker : player.getWorkers()) {
-            moveActions.addAll(getMoveActions(worker));
+            List<Action> workerMoveAction = getMoveActions(worker);
+            worker.addActions(workerMoveAction);
+            moveActions.addAll(workerMoveAction);
         }
-        for (MoveAction moveAction : moveActions) {
+        for (Action moveAction : moveActions) {
             System.out.println(moveAction);
         }
         moveActions.get(0).execute(player.getWorkers().get(0), map);
 
-        ArrayList<BuildAction> buildActions = new ArrayList<>();
+        clearPlayerWorkerActions(player);
+
+        ArrayList<Action> buildActions = new ArrayList<>();
         for (Worker worker : player.getWorkers()) {
-            buildActions.addAll(getBuildActions(worker));
+            List<Action> workerBuildAction = getBuildActions(worker);
+            worker.addActions(workerBuildAction);
+            buildActions.addAll(workerBuildAction);
         }
-        for (BuildAction buildAction : buildActions) {
+        for (Action buildAction : buildActions) {
             System.out.println(buildAction);
         }
         buildActions.get(0).execute(player.getWorkers().get(0), map);
+
+        clearPlayerWorkerActions(player);
+         */
+
+        resetPlayerTurnStart(player);
+
+        System.out.println(map);
+
+        do {
+            clearPlayerWorkerActions(player);
+
+            addActionsToWorkers(player);
+
+            for (Worker worker : player.getWorkers()) {
+                worker.setActions(player.getGodCard().modifyUserActionList(map, worker.getActions()));
+            }
+
+            if (!player.getAllWorkerActions().isEmpty()) {
+                playerSelectAction(player);
+                System.out.println(map);
+            }
+
+        } while (!player.getAllWorkerActions().isEmpty());
+
+        if (!player.hasMoved() || !player.hasBuilt()) {
+            // "player" didn't move and build on their turn, they lose
+            // TODO
+            players.remove(player);
+            for (Worker worker : player.getWorkers()) {
+                map.removeWorker(worker);
+            }
+        }
+    }
+
+    private void resetPlayerTurnStart(Player player) {
+        player.reset();
+        player.getGodCard().reset();
+    }
+
+    private void addActionsToWorkers(Player player) {
+        if (!player.hasMoved()) {
+            for (Worker worker : player.getWorkers()) {
+                List<Action> workerMoveAction = getMoveActions(worker);
+                worker.addActions(workerMoveAction);
+            }
+        } else if (!player.hasBuilt()) {
+            for (Worker worker : player.getWorkers()) {
+                List<Action> workerBuildAction = getBuildActions(worker);
+                worker.addActions(workerBuildAction);
+            }
+        }
+    }
+
+    private void playerSelectAction(Player player) {
+        // "player" has only one Action, that is DoNothingAction,
+        // can happen for example when "player" has "Demeter" GodCard
+        // and can't build anything on their second build
+        // Just return
+        if (player.getAllWorkerActions().size() == 1 && player.getAllWorkerActions()
+                .getFirst().getFunctionality() == ActionFunctionality.NONE) {
+            return;
+        }
+
+        for (Worker worker : player.getWorkers()) {
+            for (Action action : worker.getActions()) {
+                System.out.println(action.toString());
+            }
+            System.out.println();
+        }
+
+        // TODO
+        Action selectedAction = player.getWorkers().get(0).getActions().get(0);
+
+        player.getGodCard().getChosenAction(selectedAction);
+
+        if (selectedAction.getFunctionality() == ActionFunctionality.MOVE) {
+            player.setHasMoved(true);
+        } else if (selectedAction.getFunctionality() == ActionFunctionality.BUILD) {
+            player.setHasBuilt(true);
+        }
+
+        selectedAction.execute(map);
+
+        if (selectedAction.isWinsGame()) {
+            // TODO
+        }
     }
 
     public void test() {
-        Location location = map.getMap()[1][1];
-
-        List<Location> locations = map.getAdjacentLocations(location);
-
-        for (Location loc : locations) {
-            System.out.println(loc);
-        }
-
         map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
         map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
 
-        System.out.println(map);
-
         playTurn(players.get(0));
-
-        System.out.println(map);
 
         //map.moveWorker(players.get(0).getWorkers().get(0), map.getMap()[0][1]);
 
         //System.out.println(map);
     }
 
-    public List<MoveAction> getMoveActions(Worker worker) {
-        ArrayList<MoveAction> moveActions = new ArrayList<>();
+    private List<Action> getMoveActions(Worker worker) {
+        ArrayList<Action> moveActions = new ArrayList<>();
 
         for (Location location : map.getAdjacentLocations(map.getWorkerLocation(worker))) {
-            if (canMoveToLocation(worker, location)) {
-                moveActions.add(new MoveAction(location));
+            if (map.canMoveToLocation(worker, location)) {
+                moveActions.add(new MoveAction(worker, location));
             }
         }
 
         return moveActions;
     }
 
-    public List<BuildAction> getBuildActions(Worker worker) {
-        ArrayList<BuildAction> buildActions = new ArrayList<>();
+    private List<Action> getBuildActions(Worker worker) {
+        ArrayList<Action> buildActions = new ArrayList<>();
 
         for (Location location : map.getAdjacentLocations(map.getWorkerLocation(worker))) {
-            if (canBuildAtLocation(location)) {
-                buildActions.add(new BuildAction(location));
+            if (map.canBuildBuildingAtLocation(location)) {
+                buildActions.add(new BuildAction(worker, location));
+            }
+            if (map.canBuildDomeAtLocation(location)) {
+                buildActions.add(new BuildDomeAction(worker, location));
             }
         }
 
         return buildActions;
     }
 
-    private boolean canMoveToLocation(Worker worker, Location location) {
-        // TODO
-        int workerLevel = map.getWorkerLocation(worker).getBuilding().getLevel();
-
-        return !map.locationHasWorker(location) && !location.getBuilding().getHasDome() && (location.getBuilding().getLevel() <= workerLevel || (location.getBuilding().getLevel() - 1) == workerLevel);
-    }
-
-    private boolean canBuildAtLocation(Location location) {
-        // TODO
-        return !map.locationHasWorker(location) && !location.getBuilding().getHasDome();
+    private void clearPlayerWorkerActions(Player player) {
+        for (Worker worker : player.getWorkers()) {
+            worker.clearActions();
+        }
     }
 
     public static void main(String[] args) {

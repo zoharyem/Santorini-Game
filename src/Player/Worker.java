@@ -15,4 +15,20 @@ public class Worker {
     public List<Action> getActions() {
         return actions;
     }
+
+    public void setActions(List<Action> actions) {
+        this.actions = actions;
+    }
+
+    public void addActions(List<Action> actions) {
+        this.actions.addAll(actions);
+    }
+
+    public void addAction(Action action) {
+        actions.add(action);
+    }
+
+    public void clearActions() {
+        actions.clear();
+    }
 }
