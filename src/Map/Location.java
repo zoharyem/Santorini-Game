@@ -2,19 +2,10 @@ package Map;
 
 import Player.Worker;
 
-/**
- * An abstract class used to represent the basic features associated with any location on the {@link GameMap}.
- * Every {@link Location} has coordinates.
- */
 public abstract class Location {
     private int x;
     private int y;
 
-    /**
-     * The constructor for the Location class.
-     * @param x: The x coordinate of this Location.
-     * @param y: The y coordinate of this Location.
-     */
     public Location(int x, int y) {
         this.x = x;
         this.y = y;
@@ -42,18 +33,10 @@ public abstract class Location {
     }
      */
 
-    /**
-     * A function that returns the x coordinate of this Location.
-     * @return an int.
-     */
     public int getX() {
         return x;
     }
 
-    /**
-     * A function that returns the y coordinate of this Location.
-     * @return an int.
-     */
     public int getY() {
         return y;
     }

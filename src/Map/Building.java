@@ -13,7 +13,7 @@ public class Building {
      * The constructor for the Building Class.
      */
     public Building() {
-        level = 0;
+        level = LevelLimits.MINIMUM_LEVEL;
         hasDome = false;
     }
 
