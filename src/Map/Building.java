@@ -1,28 +1,72 @@
 package Map;
 
+/**
+ * A Class representing a building in the Santorini Game.
+ * A building has levels and either does or does not have a dome.
+ * Note that {@link Building#level} indicates the number of non-dome levels thi building has.
+ */
 public class Building {
     private int level;
     private boolean hasDome;
 
+    /**
+     * The constructor for the Building Class.
+     */
     public Building() {
         level = 0;
         hasDome = false;
     }
 
+    /**
+     * A function that returns the number of levels this building has.
+     * @return an int.
+     */
     public int getLevel() {
         return level;
     }
 
+    /**
+     * A function that increments the number of levels this building has.
+     */
     public void incrementLevel() {
-        level = Math.min(level + 1, LevelLimits.MAXIMUM_LEVEL);
+        this.level = Math.min(this.level + 1, LevelLimits.MAXIMUM_LEVEL);
     }
 
-    public void decrementLevel() {
-        level = Math.max(level - 1, LevelLimits.MINIMUM_LEVEL);
+    /**
+     * A function that decrements the number of levels this building has.
+     */
+    private void decrementLevel() {
+        this.level = Math.max(this.level - 1, LevelLimits.MINIMUM_LEVEL);
     }
+
+    /**
+     * A function that returns the hasDome boolean.
+     * @return A boolean. True if the Building has a dome, False otherwise.
+     */
+    public boolean getHasDome() {
+        return this.hasDome;
+    }
+
+    /**
+     * A function that builds the dome on this building.
+     * //Todo incrmenet level too? No.
+     * @return A boolean. True if the Building has a dome, False otherwise.
+     */
+    private void buildDome() {
+        this.hasDome = true;
+    }
+
+    /**
+     * //Todo This function probably shoudlnt be public. we should have a make dome function. domes arnt ever removed.
+     */
+    private void setHasDome(boolean hasDome) {
+        this.hasDome = hasDome;
+    }
+
+    //Todo what are the follwoing functions for?
 
     public void updateLevel(int updateAmount) {
-        level = Math.max(Math.min(level + updateAmount, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);
+        this.level = Math.max(Math.min(this.level + updateAmount, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);
     }
 
     public void resetLevel() {
@@ -31,13 +75,5 @@ public class Building {
 
     public void setLevel(int level) {
         this.level = level;
-    }
-
-    public boolean getHasDome() {
-        return hasDome;
-    }
-
-    public void setHasDome(boolean hasDome) {
-        this.hasDome = hasDome;
     }
 }

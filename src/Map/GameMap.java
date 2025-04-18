@@ -1,9 +1,12 @@
 package Map;
-
 import Player.Worker;
-
 import java.util.ArrayList;
 import java.util.List;
+
+/**
+ * A Class used to represent the Santorini GameMap.
+ * The GameMap comprises a 2-d matrix of {@link Location} objects.
+ */
 
 public class GameMap {
     private Location[][] map;
@@ -11,6 +14,13 @@ public class GameMap {
     private final int height;
     private WorkerLocationBiMap workerLocationBiMap;
 
+    /**
+     * The Constructor for the GameMap Class.
+     * Instantiates a location on the map for each coordinate.
+     *
+     * @param width: the width of the map.
+     * @param height: the height of the map.
+     */
     public GameMap(int width, int height) {
         this.width = width;
         this.height = height;
@@ -25,10 +35,20 @@ public class GameMap {
         workerLocationBiMap = new WorkerLocationBiMap();
     }
 
+    /**
+     * A function that returns a Location, given a worker.
+     * @param worker: a {@link Worker} object.
+     * @return The {@link Location} the worker is on.
+     */
     public Location getWorkerLocation(Worker worker) {
         return workerLocationBiMap.getWorkerLocation(worker);
     }
 
+    /**
+     *
+     * @param location
+     * @return
+     */
     public boolean locationHasWorker(Location location) {
         return workerLocationBiMap.locationHasWorker(location);
     }
