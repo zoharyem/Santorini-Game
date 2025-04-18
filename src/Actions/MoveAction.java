@@ -5,12 +5,13 @@ import Map.Location;
 import Player.Worker;
 
 public class MoveAction extends Action {
-    public MoveAction(Location location) {
-        super(location);
+    public MoveAction(Worker worker, Location location) {
+        super(worker, location);
+        functionality = ActionFunctionality.MOVE;
     }
 
     @Override
-    public void execute(Worker worker, GameMap gameMap) {
+    public void execute(GameMap gameMap) {
         gameMap.moveWorker(worker, location);
     }
 

@@ -21,7 +21,7 @@ public class Worker {
     }
 
     public void addActions(List<Action> actions) {
-        actions.addAll(actions);
+        this.actions.addAll(actions);
     }
 
     public void addAction(Action action) {

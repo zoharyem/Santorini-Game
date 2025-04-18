@@ -56,6 +56,10 @@ public class GameMap {
         workerLocationBiMap.moveObject(worker, newLocation);
     }
 
+    public void removeWorker(Worker worker) {
+        workerLocationBiMap.removeObject(worker);
+    }
+
     public Location getBuildingLocation(Building building) {
         return buildingLocationBiMap.getObjectLocation(building);
     }
@@ -76,6 +80,38 @@ public class GameMap {
         }
         buildingLocationBiMap.getObjectAtLocation(location).incrementLevel();
     }
+
+    public boolean canMoveToLocation(Worker worker, Location location) {
+        // TODO
+        boolean buildingCanMove = true;
+        if (locationHasBuilding(location)) {
+            int workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
+            Building moveLocationBuilding = getBuildingAtLocation(location);
+
+            buildingCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
+        }
+
+        return !locationHasWorker(location) && buildingCanMove;
+    }
+
+    public boolean canBuildBuildingAtLocation(Location location) {
+        // TODO
+        boolean buildingCanBuild = true;
+        if (locationHasBuilding(location)) {
+            Building building = getBuildingAtLocation(location);
+            buildingCanBuild = building.getLevel() < 3 && !building.getHasDome();
+        }
+        return !locationHasWorker(location) && buildingCanBuild;
+    }
+
+    public boolean canBuildDomeAtLocation(Location location) {
+        if (locationHasBuilding(location)) {
+            Building building = buildingLocationBiMap.getObjectAtLocation(location);
+            return building.getLevel() == 3 && !building.getHasDome();
+        }
+        return false;
+    }
+
 
     public void buildDome(Location location) {
         //TODO

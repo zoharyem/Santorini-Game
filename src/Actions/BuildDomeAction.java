@@ -5,12 +5,13 @@ import Map.Location;
 import Player.Worker;
 
 public class BuildDomeAction extends Action {
-    public BuildDomeAction(Location location) {
-        super(location);
+    public BuildDomeAction(Worker worker, Location location) {
+        super(worker, location);
+        functionality = ActionFunctionality.BUILD;
     }
 
     @Override
-    public void execute(Worker worker, GameMap gameMap) {
+    public void execute(GameMap gameMap) {
         gameMap.buildDome(location);
     }
 }
