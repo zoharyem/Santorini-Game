@@ -11,6 +11,14 @@ public abstract class Location {
         this.y = y;
     }
 
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
     /*
     Unsure if code goes here, due to potential issues with GodCard powers, keeping it commented out for now
 
@@ -32,14 +40,6 @@ public abstract class Location {
         return false;
     }
      */
-
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
-    }
 
     @Override
     public String toString() {

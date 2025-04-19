@@ -49,12 +49,23 @@ public class Building {
 
     /**
      * A function that builds the dome on this building.
-     * //Todo incrmenet level too? No.
      * @return A boolean. True if the Building has a dome, False otherwise.
      */
     private void buildDome() {
         this.hasDome = true;
     }
+
+    /**
+     * A function used to check if this building can be Built on.
+     * @return a boolean. True if this building can be Built on, false othrewise.
+     */
+    public boolean canBuildBuilding() {return this.getLevel() < 3 && !this.getHasDome();}
+
+    /**
+     * A function used to check if a dome can be built on this building.
+     * @return a boolean. True if a dome can be built on this building, false othrewise.
+     */
+    public boolean canBuildDome() {return this.getLevel() == 3 && !this.getHasDome();}
 
     /**
      * //Todo This function probably shoudlnt be public. we should have a make dome function. domes arnt ever removed.

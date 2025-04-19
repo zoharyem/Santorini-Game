@@ -164,27 +164,25 @@ public class GameMap {
      * A function that checks if a level can be built at a {@link Location}.
      * @param location a {@link Location}.
      * @return a boolean. true if a level can be built at this {@link Location}, false otherwise.
-     * // TODO i will leave this here for now but im building this boolean into Location.
      */
     public boolean canBuildBuildingAtLocation(Location location) {
-        boolean buildingCanBuild = true;
+        boolean buildingCanBuild = false;
         if (locationHasBuilding(location)) {
-            Building building = getBuildingAtLocation(location);
-            buildingCanBuild = building.getLevel() < 3 && !building.getHasDome();
+            buildingCanBuild = getBuildingAtLocation(location).canBuildBuilding();
+            return !locationHasWorker(location) && buildingCanBuild;
         }
-        return !locationHasWorker(location) && buildingCanBuild;
+        return buildingCanBuild;
     }
 
     /**
      * A function that checks if a dome can be built at a {@link Location}.
      * @param location a {@link Location}.
      * @return a boolean. true if a dome can be built at this {@link Location}, false otherwise.
-     * // TODO i will leave this here for now but im building this boolean into Location.
      */
     public boolean canBuildDomeAtLocation(Location location) {
         if (locationHasBuilding(location)) {
             Building building = buildingLocationBiMap.getObjectAtLocation(location);
-            return building.getLevel() == 3 && !building.getHasDome();
+            return building.canBuildDome();
         }
         return false;
     }
