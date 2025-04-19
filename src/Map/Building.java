@@ -51,7 +51,7 @@ public class Building {
      * A function that builds the dome on this building.
      * @return A boolean. True if the Building has a dome, False otherwise.
      */
-    private void buildDome() {
+    public void buildDome() {
         this.hasDome = true;
     }
 
@@ -68,13 +68,13 @@ public class Building {
     public boolean canBuildDome() {return this.getLevel() == 3 && !this.getHasDome();}
 
     /**
-     * //Todo This function probably shoudlnt be public. we should have a make dome function. domes arnt ever removed.
+     * A setter for {@link Building#hasDome}.
      */
     private void setHasDome(boolean hasDome) {
         this.hasDome = hasDome;
     }
 
-    //Todo what are the follwoing functions for?
+    //Todo what are the following functions for?
 
     public void updateLevel(int updateAmount) {
         this.level = Math.max(Math.min(this.level + updateAmount, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);

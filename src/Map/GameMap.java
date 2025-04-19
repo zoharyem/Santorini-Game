@@ -191,11 +191,15 @@ public class GameMap {
     /**
      * A function that constructs a dome on a Building.
      * @param location an {@link Location}.
+     * @return a boolean. True is a dome was built, false otherwise.
      */
-    public void buildDome(Location location) {
-        //TODO
-        //location.getBuilding().setHasDome(true);
-        buildingLocationBiMap.getObjectAtLocation(location).setHasDome(true);
+    public boolean buildDome(Location location) {
+        if (canBuildBuildingAtLocation(location)) {
+            buildingLocationBiMap.getObjectAtLocation(location).buildDome();
+            return true;
+        }
+        return false;
+
     }
 
     /**
