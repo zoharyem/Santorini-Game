@@ -58,6 +58,16 @@ public class GameMap {
     }
 
     /**
+     * A function that finds a {@link Location} object located at specific coordinates on the GameMap.
+     * @param x: the x coordinate to search.
+     * @param y: the y coordinate to search.
+     * @return the {@link Location} at the x and y coordinate.
+     */
+    public Location getLocation(int x, int y) {
+        return this.map[x][y];
+    }
+
+    /**
      * A function that returns the {@link Location} of a worker.
      * @param worker: a {@link Worker} object.
      * @return The {@link Location} the worker is on.

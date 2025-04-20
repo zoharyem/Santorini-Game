@@ -15,12 +15,17 @@ public class GameEngine {
     private ArrayList<Player> players;
     private ArrayList<GodCard> availableGodCards;
     private GameMap map;
-    public GameEngine() {
+    private final int x;
+    private final int y;
+    private final Random rand =  new Random();
+    public GameEngine(int x, int y) {
+        this.x = x;
+        this.y = y;
         setupGame();
     }
 
     public void setupGame() {
-        map = new GameMap(5, 5);
+        map = new GameMap(this.x, this.y); //Todo not hardcore map size
 
         final int NUM_PLAYERS = 2;
         final int NUM_WORKERS = 2;
@@ -30,7 +35,17 @@ public class GameEngine {
         for (int i = 0; i < NUM_PLAYERS; i++) {
             players.add(new Player());
             for (int j = 0; j < NUM_WORKERS; j++) {
-                players.get(i).addWorker(new Worker());
+                Worker newworker = new Worker();
+                players.get(i).addWorker(newworker);
+                while (true) {
+                    int randX = rand.nextInt(this.x);
+                    int randY = rand.nextInt(this.y);
+                    Location randLocation = this.map.getLocation(randX, randY);
+                    if (!this.map.locationHasWorker(randLocation)) {
+                        this.map.addWorker(newworker, randLocation);
+                        break;
+                    }
+                }
             }
         }
 
@@ -44,7 +59,6 @@ public class GameEngine {
      * A function that randomly assigns each {@link Player}'s {@link GodCard}s.
      */
     private void assignGodCards() {
-        Random rand =  new Random();
         int randomNum;
         for(Player player: this.players) {
             randomNum = rand.nextInt((this.availableGodCards.size()));
