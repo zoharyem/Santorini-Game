@@ -19,10 +19,9 @@ public class Artemis extends GodCard {
 
     /**
      * The Artemis constructor.
-     * @param player: The {@link Player} who owns this GodCard
      */
-    public Artemis(Player player) {
-        super("Artemis", "Your Worker may move one additional time, but not back to its initial space", player);
+    public Artemis() {
+        super("Artemis", "Your Worker may move one additional time, but not back to its initial space");
     }
 
     @Override

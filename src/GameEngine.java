@@ -1,7 +1,7 @@
 import Actions.*;
 import GodCards.Artemis;
 import GodCards.Demeter;
-import Map.Building;
+import GodCards.GodCard;
 import Map.GameMap;
 import Map.Location;
 import Player.Player;
@@ -9,11 +9,12 @@ import Player.Worker;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class GameEngine {
     private ArrayList<Player> players;
+    private ArrayList<GodCard> availableGodCards;
     private GameMap map;
-
     public GameEngine() {
         setupGame();
     }
@@ -33,12 +34,23 @@ public class GameEngine {
             }
         }
 
-        setGodCards(players);
+        availableGodCards.add(new Demeter());
+        availableGodCards.add(new Artemis());
+
+        assignGodCards();
     }
 
-    private void setGodCards(List<Player> players) {
-        players.get(0).setGodCard(new Artemis(players.get(0)));
-        players.get(1).setGodCard(new Demeter(players.get(1)));
+    /**
+     * A function that randomly assigns each {@link Player}'s {@link GodCard}s.
+     */
+    private void assignGodCards() {
+        Random rand =  new Random();
+        int randomNum;
+        for(Player player: this.players) {
+            randomNum = rand.nextInt((this.availableGodCards.size()));
+            player.setGodCard(this.availableGodCards.get(randomNum));
+            this.availableGodCards.remove(randomNum);
+        }
     }
 
     public void run() {
@@ -150,7 +162,7 @@ public class GameEngine {
         // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
-        player.getGodCard().getChosenAction(selectedAction);
+        player.getGodCard().updateActionHistory(selectedAction);
 
         if (selectedAction.getFunctionality() == ActionFunctionality.MOVE) {
             player.setHasMoved(true);

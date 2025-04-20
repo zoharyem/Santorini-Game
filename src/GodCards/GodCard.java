@@ -18,11 +18,17 @@ public abstract class GodCard {
      * The GodClass constructor.
      * @param name: The name of the god represented by this {@link GodCard}
      * @param powerDescription: A string describing the {@link GodCard}'s power.
-     * @param player: The {@link Player} who owns this GodCard
      */
-    public GodCard(String name, String powerDescription, Player player) {
+    public GodCard(String name, String powerDescription) {
         this.name = name;
         this.powerDescription = powerDescription;
+    }
+
+    /**
+     * A setter for this GodCards Player variable.
+     * @param player: The {@link Player} who owns this GodCard
+     */
+    public void setPlayer(Player player) {
         this.player = player;
     }
 

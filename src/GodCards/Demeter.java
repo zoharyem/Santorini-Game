@@ -17,10 +17,9 @@ public class Demeter extends GodCard{
 
     /**
      * The Demeter constructor.
-     * @param player: The {@link Player} who owns this GodCard
      */
-    public Demeter(Player player) {
-        super("Demeter", "Your Worker may build one additional time, but not on the same space", player);
+    public Demeter() {
+        super("Demeter", "Your Worker may build one additional time, but not on the same space");
     }
 
     /**
