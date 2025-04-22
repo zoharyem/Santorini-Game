@@ -1,7 +1,9 @@
 package GodCards;
 
-import Actions.ActionList;
+import Actions.Action;
+
+import java.util.List;
 
 public interface AffectsEnemyTurn {
-    ActionList modifyEnemyActionList(ActionList enemyActionList);
+    List<Action> modifyEnemyActionList(List<Action> enemyActionList);
 }

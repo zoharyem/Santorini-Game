@@ -1,4 +1,5 @@
 import Actions.*;
+import GodCards.GodCard;
 import GodCards.Artemis;
 import GodCards.Demeter;
 import GodCards.GodCard;
@@ -24,6 +25,13 @@ public class GameEngine {
         setupGame();
     }
 
+    /**
+     * Function to setup the game,
+     * mainly involved creating the {@link GameMap},
+     * creating the {@link Player Players} and their {@link Worker Workers}
+     * As well as randomly assigning {@link GodCard GodCards} and
+     * randomising the position of the {@link Worker Workers}
+     */
     public void setupGame() {
         map = new GameMap(this.x, this.y); //Todo not hardcore map size
 
@@ -67,7 +75,11 @@ public class GameEngine {
         }
     }
 
-    public void run() {
+    /**
+     * Function for running the game, the main game loop
+     * Will loop through each {@link Player} and allow them to take their turn
+     */
+    private void run() {
         for (Player player : players) {
             playTurn(player);
 
@@ -78,35 +90,11 @@ public class GameEngine {
         }
     }
 
-    public void playTurn(Player player) {
-        /*
-        ArrayList<Action> moveActions = new ArrayList<>();
-        for (Worker worker : player.getWorkers()) {
-            List<Action> workerMoveAction = getMoveActions(worker);
-            worker.addActions(workerMoveAction);
-            moveActions.addAll(workerMoveAction);
-        }
-        for (Action moveAction : moveActions) {
-            System.out.println(moveAction);
-        }
-        moveActions.get(0).execute(player.getWorkers().get(0), map);
-
-        clearPlayerWorkerActions(player);
-
-        ArrayList<Action> buildActions = new ArrayList<>();
-        for (Worker worker : player.getWorkers()) {
-            List<Action> workerBuildAction = getBuildActions(worker);
-            worker.addActions(workerBuildAction);
-            buildActions.addAll(workerBuildAction);
-        }
-        for (Action buildAction : buildActions) {
-            System.out.println(buildAction);
-        }
-        buildActions.get(0).execute(player.getWorkers().get(0), map);
-
-        clearPlayerWorkerActions(player);
-         */
-
+    /**
+     * Function to let a {@link Player} play their current turn
+     * @param player {@link Player} who is currently playing their turn
+     */
+    private void playTurn(Player player) {
         resetPlayerTurnStart(player);
 
         System.out.println(map);
@@ -137,11 +125,24 @@ public class GameEngine {
         }
     }
 
+    /**
+     * Function to reset all necessary variables
+     * for the current {@link Player Player's} turn
+     * @param player The {@link Player} who is currently having their turn
+     */
     private void resetPlayerTurnStart(Player player) {
         player.reset();
         player.getGodCard().reset();
     }
 
+    /**
+     * Function to add necessary normal {@link Action Actions}
+     * to a {@link Player Player's} {@link Worker Workers},
+     * if they haven't moved, it will add all {@link MoveAction MoveActions},
+     * else if they haven't built, it will add all {@link BuildAction BuildActions},
+     * else it will do nothing
+     * @param player The {@link Player} whose {@link Worker Workers} will have {@link Action Actions} added
+     */
     private void addActionsToWorkers(Player player) {
         if (!player.hasMoved()) {
             for (Worker worker : player.getWorkers()) {
@@ -156,13 +157,17 @@ public class GameEngine {
         }
     }
 
+    /**
+     * Function that allow a {@link Player} to select an {@link Action}
+     * out of their possible {@link Action Actions}, then executes it
+     * @param player The {@link Player} who has to select an {@link Action}
+     */
     private void playerSelectAction(Player player) {
-        // "player" has only one Action, that is DoNothingAction,
+        // "player" has only DoNothingActions,
         // can happen for example when "player" has "Demeter" GodCard
         // and can't build anything on their second build
         // Just return
-        if (player.getAllWorkerActions().size() == 1 && player.getAllWorkerActions()
-                .getFirst().getFunctionality() == ActionFunctionality.NONE) {
+        if (allNoneActionFunctionality(player.getAllWorkerActions())) {
             return;
         }
 
@@ -191,6 +196,22 @@ public class GameEngine {
         }
     }
 
+    /**
+     * Helper function to determine if all {@link Action Actions} provided
+     * have the NONE {@link ActionFunctionality}, meaning they are {@link DoNothingAction DoNothingActions}
+     * used at the start of "playerSelectAction"
+     * @param actions list of {@link Action Actions} to be checked
+     * @return boolean representing whether all {@link Action Actions} have the NONE {@link ActionFunctionality}
+     */
+    private boolean allNoneActionFunctionality(List<Action> actions) {
+        for (Action action : actions) {
+            if (action.getFunctionality() != ActionFunctionality.NONE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void test() {
         map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
         map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
@@ -202,6 +223,11 @@ public class GameEngine {
         //System.out.println(map);
     }
 
+    /**
+     * Function to get all the {@link MoveAction MoveActions} for a {@link Worker}
+     * @param worker The {@link Worker} to get all {@link MoveAction MoveActions} for
+     * @return list of {@link MoveAction MoveActions} for the {@link Worker}
+     */
     private List<Action> getMoveActions(Worker worker) {
         ArrayList<Action> moveActions = new ArrayList<>();
 
@@ -214,6 +240,11 @@ public class GameEngine {
         return moveActions;
     }
 
+    /**
+     * Function to get all the {@link BuildAction BuildActions} for a {@link Worker}
+     * @param worker The {@link Worker} to get all {@link BuildAction BuildActions} for
+     * @return list of {@link BuildAction BuildActions} for the {@link Worker}
+     */
     private List<Action> getBuildActions(Worker worker) {
         ArrayList<Action> buildActions = new ArrayList<>();
 
@@ -229,6 +260,10 @@ public class GameEngine {
         return buildActions;
     }
 
+    /**
+     * Clears all {@link Action Actions} for a {@link Player Player's} {@link Worker Workers}
+     * @param player The {@link Player} who will have all their {@link Worker Workers'} {@link Action Actions} cleared
+     */
     private void clearPlayerWorkerActions(Player player) {
         for (Worker worker : player.getWorkers()) {
             worker.clearActions();
