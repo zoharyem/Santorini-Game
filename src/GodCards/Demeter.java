@@ -8,14 +8,28 @@ import Player.Worker;
 
 import java.util.List;
 
+/**
+ * A class that used to represent the Demeter god card in the Santorini Game.
+ */
 public class Demeter extends GodCard{
     private Worker workerThatBuilt;
     private Location originalBuildLocation;
 
-    public Demeter(Player player) {
-        super("Demeter", "Your Worker may build one additional time, but not on the same space", player);
+    /**
+     * The Demeter constructor.
+     */
+    public Demeter() {
+        super("Demeter", "Your Worker may build one additional time, but not on the same space");
     }
 
+    /**
+     * A function that accepts a list of {@link Action} objects and modifies them.
+     * This function allows {@link Demeter}'s power to affect the game through a {@link Player}'s {@link Action}s.
+     * The Player is given the option to move a worker one more time, except from the square that worker initially came from.
+     * @param gameMap: The {@link GameMap} this god belongs to.
+     * @param actions: a list of {@link Action} objects to be modified.
+     * @return a list of possibly modified {@link Action} objects.
+     */
     @Override
     public List<Action> modifyUserActionList(GameMap gameMap, List<Action> actions) {
         if (!actions.isEmpty()) {
@@ -45,14 +59,23 @@ public class Demeter extends GodCard{
         return actions;
     }
 
+    /**
+     * Todo: This function shouldnt be here if the variables are being updated are not in this class too.
+     * A function that updates the GodCard's knowledge of Player's previous {@link Action}.
+     * @param action The {@link Action} being checked.
+     */
     @Override
-    public void getChosenAction(Action action) {
+    public void updateActionHistory(Action action) {
         if (!player.hasBuilt() && action.getFunctionality() == ActionFunctionality.BUILD) {
             workerThatBuilt = action.getWorker();
             originalBuildLocation = action.getLocation();
         }
     }
 
+    /**
+     * Todo: This function shouldnt be here if the variables are being updated are not in this class too.
+     * A function that is used to resent the {@link GodCard}'s variables tracking a player's last move.
+     */
     @Override
     public void reset() {
         workerThatBuilt = null;

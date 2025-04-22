@@ -10,11 +10,18 @@ import Player.Worker;
 
 import java.util.List;
 
+/**
+ * A class that used to represent the Demeter god card in the Santorini Game.
+ */
 public class Artemis extends GodCard {
     private Worker workerThatMoved;
     private Location originalMoveLocation;
-    public Artemis(Player player) {
-        super("Artemis", "Your Worker may move one additional time, but not back to its initial space", player);
+
+    /**
+     * The Artemis constructor.
+     */
+    public Artemis() {
+        super("Artemis", "Your Worker may move one additional time, but not back to its initial space");
     }
 
     @Override
@@ -38,14 +45,23 @@ public class Artemis extends GodCard {
         return actions;
     }
 
+    /**
+     * Todo: This function shouldnt be here if the variables are being updated are not in this class too.
+     * A function that updates the GodCard's knowledge of Player's previous {@link Action}.
+     * @param action The {@link Action} being checked.
+     */
     @Override
-    public void getChosenAction(Action action) {
+    public void updateActionHistory(Action action) {
         if (!player.hasMoved() && action.getFunctionality() == ActionFunctionality.MOVE) {
             workerThatMoved = action.getWorker();
             originalMoveLocation = action.getLocation();
         }
     }
 
+    /**
+     * Todo: This function shouldnt be here if the variables are being updated are not in this class too.
+     * A function that is used to resent the {@link GodCard}'s variables tracking a player's last move.
+     */
     @Override
     public void reset() {
         workerThatMoved = null;
