@@ -1,7 +1,5 @@
 package Map;
 
-import Player.Worker;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,8 +27,16 @@ public class ObjectLocationBiMap<O, L extends Location> {
      *
      * @param object the object to be mapped.
      * @param location the {@link Location} being mapped.
+     * @throws IllegalArgumentException when either of the inputs are already in this bimap
      */
     public void addObject(O object, L location) {
+        if (objectToLocationMap.containsKey(object)) {
+            throw new IllegalArgumentException(object + " already in the bimap");
+        }
+        if (locationToObjectMap.containsKey(location)) {
+            throw new IllegalArgumentException(location + " already in the bimap");
+        }
+
         locationToObjectMap.put(location, object);
         objectToLocationMap.put(object, location);
     }
@@ -41,8 +47,13 @@ public class ObjectLocationBiMap<O, L extends Location> {
      *
      * @param object the object to be mapped.
      * @param newLocation the new {@link Location} being mapped.
+     * @throws IllegalArgumentException when newLocation already contains an object
      */
     public void moveObject(O object, L newLocation) {
+        if (locationHasObject(newLocation)) {
+            throw new IllegalArgumentException(newLocation + " already contains an object");
+        }
+
         locationToObjectMap.remove(objectToLocationMap.get(object));
 
         locationToObjectMap.put(newLocation, object);
