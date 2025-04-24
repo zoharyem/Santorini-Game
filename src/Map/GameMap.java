@@ -159,15 +159,15 @@ public class GameMap {
      */
     public boolean canMoveToLocation(Worker worker, Location location) {
         // TODO
-        boolean buildingCanMove = true;
+        boolean workerCanMove = true;
         if (locationHasBuilding(location)) {
             int workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
             Building moveLocationBuilding = getBuildingAtLocation(location);
 
-            buildingCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
+            workerCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
         }
 
-        return !locationHasWorker(location) && buildingCanMove;
+        return !locationHasWorker(location) && workerCanMove;
     }
 
     /**
@@ -176,12 +176,11 @@ public class GameMap {
      * @return a boolean. true if a level can be built at this {@link Location}, false otherwise.
      */
     public boolean canBuildBuildingAtLocation(Location location) {
-        boolean buildingCanBuild = false;
+        boolean buildingCanBuild = true;
         if (locationHasBuilding(location)) {
             buildingCanBuild = getBuildingAtLocation(location).canBuildBuilding();
-            return !locationHasWorker(location) && buildingCanBuild;
         }
-        return buildingCanBuild;
+        return !locationHasWorker(location) && buildingCanBuild;
     }
 
     /**
