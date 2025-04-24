@@ -1,24 +1,26 @@
 import Actions.*;
-import GodCards.GodCard;
-import GodCards.Artemis;
-import GodCards.Demeter;
+import GodCards.*;
 import GodCards.GodCard;
 import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class GameEngine {
     private ArrayList<Player> players;
-    private ArrayList<GodCard> availableGodCards;
     private GameMap map;
     private final int x;
     private final int y;
+    private GodCardManager godCardManager;
     private final Random rand =  new Random();
+
+    /**
+     * Constructor for the GameEngine
+     * @param x the width of the {@link GameMap}
+     * @param y the height of the {@link GameMap}
+     */
     public GameEngine(int x, int y) {
         this.x = x;
         this.y = y;
@@ -32,7 +34,7 @@ public class GameEngine {
      * As well as randomly assigning {@link GodCard GodCards} and
      * randomising the position of the {@link Worker Workers}
      */
-    public void setupGame() {
+    private void setupGame() {
         map = new GameMap(this.x, this.y); //Todo not hardcore map size
 
         final int NUM_PLAYERS = 2;
@@ -43,23 +45,21 @@ public class GameEngine {
         for (int i = 0; i < NUM_PLAYERS; i++) {
             players.add(new Player());
             for (int j = 0; j < NUM_WORKERS; j++) {
-                Worker newworker = new Worker();
-                players.get(i).addWorker(newworker);
+                Worker worker = new Worker();
+                players.get(i).addWorker(worker);
                 while (true) {
                     int randX = rand.nextInt(this.x);
                     int randY = rand.nextInt(this.y);
                     Location randLocation = this.map.getLocation(randX, randY);
                     if (!this.map.locationHasWorker(randLocation)) {
-                        this.map.addWorker(newworker, randLocation);
+                        this.map.addWorker(worker, randLocation);
                         break;
                     }
                 }
             }
         }
 
-        availableGodCards.add(new Demeter());
-        availableGodCards.add(new Artemis());
-
+        godCardManager = GodCardManager.getInstance();
         assignGodCards();
     }
 
@@ -67,11 +67,16 @@ public class GameEngine {
      * A function that randomly assigns each {@link Player}'s {@link GodCard}s.
      */
     private void assignGodCards() {
+        List<GodCard> godCards = new ArrayList<>();
+        godCards.add(new Artemis());
+        godCards.add(new Demeter());
+
         int randomNum;
         for(Player player: this.players) {
-            randomNum = rand.nextInt((this.availableGodCards.size()));
-            player.setGodCard(this.availableGodCards.get(randomNum));
-            this.availableGodCards.remove(randomNum);
+            randomNum = rand.nextInt((godCards.size()));
+            player.setGodCard(godCards.get(randomNum));
+            godCards.get(randomNum).setPlayer(player);
+            godCards.remove(randomNum);
         }
     }
 
@@ -105,7 +110,8 @@ public class GameEngine {
             addActionsToWorkers(player);
 
             for (Worker worker : player.getWorkers()) {
-                worker.setActions(player.getGodCard().modifyUserActionList(map, worker.getActions()));
+                godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
+                godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
 
             if (!player.getAllWorkerActions().isEmpty()) {
@@ -117,12 +123,24 @@ public class GameEngine {
 
         if (!player.hasMoved() || !player.hasBuilt()) {
             // "player" didn't move and build on their turn, they lose
-            // TODO
-            players.remove(player);
-            for (Worker worker : player.getWorkers()) {
-                map.removeWorker(worker);
-            }
+            // remove them from the game
+            removePlayer(player);
         }
+    }
+
+    /**
+     * Function to remove a {@link Player} from the game,
+     * also removes all their {@link Worker Workers} from the {@link GameMap}
+     * and removes the ability for their {@link GodCard} to continue
+     * affecting the game
+     * @param player {@link Player} to be removed
+     */
+    private void removePlayer(Player player) {
+        players.remove(player);
+        for (Worker worker : player.getWorkers()) {
+            map.removeWorker(worker);
+        }
+        godCardManager.removePlayer(player);
     }
 
     /**
@@ -132,7 +150,7 @@ public class GameEngine {
      */
     private void resetPlayerTurnStart(Player player) {
         player.reset();
-        player.getGodCard().reset();
+        godCardManager.resetGodCard(player);
     }
 
     /**
@@ -181,7 +199,8 @@ public class GameEngine {
         // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
-        player.getGodCard().updateActionHistory(selectedAction);
+        godCardManager.updateUserActionHistory(player, selectedAction, map);
+        godCardManager.updateEnemyActionHistory(player, selectedAction, map);
 
         if (selectedAction.getFunctionality() == ActionFunctionality.MOVE) {
             player.setHasMoved(true);
@@ -213,6 +232,7 @@ public class GameEngine {
     }
 
     public void test() {
+        System.out.println(players.get(0).getGodCard().getName());
         map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
         map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
 
@@ -271,7 +291,7 @@ public class GameEngine {
     }
 
     public static void main(String[] args) {
-        GameEngine gameEngine = new GameEngine();
+        GameEngine gameEngine = new GameEngine(5, 5);
         gameEngine.test();
     }
 }

@@ -29,14 +29,14 @@ public class Building {
      * A function that increments the number of levels this building has.
      */
     public void incrementLevel() {
-        this.level = Math.min(this.level + 1, LevelLimits.MAXIMUM_LEVEL);
+        level = clampLevel(level + 1);
     }
 
     /**
      * A function that decrements the number of levels this building has.
      */
     private void decrementLevel() {
-        this.level = Math.max(this.level - 1, LevelLimits.MINIMUM_LEVEL);
+        level = clampLevel(level - 1);
     }
 
     /**
@@ -68,23 +68,38 @@ public class Building {
     public boolean canBuildDome() {return this.getLevel() == 3 && !this.getHasDome();}
 
     /**
-     * A setter for {@link Building#hasDome}.
+     * Function to update the level of the Building
+     * by setting it to the current level + the input
+     * @param updateAmount the amount to update the level by
      */
-    private void setHasDome(boolean hasDome) {
-        this.hasDome = hasDome;
-    }
-
-    //Todo what are the following functions for?
-
     public void updateLevel(int updateAmount) {
-        this.level = Math.max(Math.min(this.level + updateAmount, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);
+        this.level = clampLevel(level + updateAmount);
     }
 
+    /**
+     * Function to reset the level of the Building
+     * to its minimum value, {@link LevelLimits#MINIMUM_LEVEL}
+     */
     public void resetLevel() {
         level = LevelLimits.MINIMUM_LEVEL;
     }
 
+    /**
+     * Function to set the level of the Building
+     * @param level the value to set the level to
+     */
     public void setLevel(int level) {
-        this.level = level;
+        this.level = clampLevel(level);
+    }
+
+    /**
+     * Private helper function to ensure the level of the building
+     * is always between the minimum value, {@link LevelLimits#MINIMUM_LEVEL},
+     * and the maximum value, {@link LevelLimits#MAXIMUM_LEVEL}
+     * @param level level to be clamped
+     * @return level clamped between the minimum and maximum value
+     */
+    private int clampLevel(int level) {
+        return Math.max(Math.min(level, LevelLimits.MAXIMUM_LEVEL), LevelLimits.MINIMUM_LEVEL);
     }
 }
