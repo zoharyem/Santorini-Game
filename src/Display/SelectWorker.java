@@ -3,14 +3,18 @@ import javax.swing.*;
 
 public class SelectWorker implements MouseListener {
     private final Worker worker;
-    private final GameDisplay disp;
-    public SelectWorker(Worker worker,GameDisplay disp) {
-        this.worker = worker;
-        this.disp = disp;
+    private final DisplayMap map;
+    public SelectWorker(DisplayMap map) {
+        this.map = map;
     }
+
+    public void setWorker(Worker worker) {
+        this.worker = worker;
+    }
+
     public void mouseClicked(MouseEvent e){
         //when mouse click perform action
-        this.disp.refreshMap(this.worker);
+        this.map.selectWorker(this.worker);
     }
 
     @Override
