@@ -2,11 +2,15 @@ package Display;
 import javax.swing.*;
 import Map.GameMap;
 import Player.Player;
+import Player.Worker;
 import java.util.ArrayList;
 
 public class GameDisplay {
     private JFrame mainWindow = new JFrame("Santorini");
     private JPanel mainPanel;
+    private JPanel instructionPanel;
+    private JPanel playerPanel;
+    private JPanel mapPanel;
     private GameMap map;
     private ArrayList<Player> players;
 
@@ -31,7 +35,19 @@ public class GameDisplay {
         this.mainPanel = new JPanel();
     }
 
-    public void refresh() {
+    public void refreshAll() {
 
     }
+
+    public void refreshPlayerInfo(){
+
+    }
+    public void refreshMap() {
+
+    }
+
+    public void refreshInstruction() {
+
+    }
+
 }
