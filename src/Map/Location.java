@@ -1,5 +1,4 @@
 package Map;
-import Player.Worker;
 
 /**
  * An abstract class used to represent the basic features associated with any location on the {@link GameMap}.

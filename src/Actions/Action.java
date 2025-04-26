@@ -9,7 +9,7 @@ import Player.Worker;
  * can be taken by a {@link Worker}
  */
 public abstract class Action {
-    protected Worker worker;
+    protected Worker worker; //todo we might bea elt to get rid of this circular dependency
     protected Location location;
     private boolean winsGame;
     protected ActionFunctionality functionality;

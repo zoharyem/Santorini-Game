@@ -42,7 +42,7 @@ public class GameEngine {
 
         players = new ArrayList<>();
 
-        for (int i = 0; i < NUM_PLAYERS; i++) {
+        for (int i = 0; i < NUM_PLAYERS; i++) { // todo maybe overkill but could move this into player to remove dependency on worker?
             players.add(new Player());
             for (int j = 0; j < NUM_WORKERS; j++) {
                 Worker worker = new Worker();
@@ -60,24 +60,7 @@ public class GameEngine {
         }
 
         godCardManager = GodCardManager.getInstance();
-        assignGodCards();
-    }
-
-    /**
-     * A function that randomly assigns each {@link Player}'s {@link GodCard}s.
-     */
-    private void assignGodCards() {
-        List<GodCard> godCards = new ArrayList<>();
-        godCards.add(new Artemis());
-        godCards.add(new Demeter());
-
-        int randomNum;
-        for(Player player: this.players) {
-            randomNum = rand.nextInt((godCards.size()));
-            player.setGodCard(godCards.get(randomNum));
-            godCards.get(randomNum).setPlayer(player);
-            godCards.remove(randomNum);
-        }
+        godCardManager.assignGodCards(this.players);
     }
 
     /**
@@ -161,7 +144,7 @@ public class GameEngine {
      * else it will do nothing
      * @param player The {@link Player} whose {@link Worker Workers} will have {@link Action Actions} added
      */
-    private void addActionsToWorkers(Player player) {
+    private void addActionsToWorkers(Player player) { // todo possibly move into player
         if (!player.hasMoved()) {
             for (Worker worker : player.getWorkers()) {
                 List<Action> workerMoveAction = getMoveActions(worker);
