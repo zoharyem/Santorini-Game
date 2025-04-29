@@ -1,7 +1,5 @@
 package Actions;
 
-import Player.Worker;
-
 /**
  * Enum to represent the types of functionalities
  * of each {@link Action}, mainly used to determine
