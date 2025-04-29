@@ -12,15 +12,17 @@ public class WorkerAction implements MouseListener {
     private final Action action;
     private final Worker worker;
     private final GameMap map;
-    public WorkerAction(GameMap map, Worker worker, Action action) {
+    private final DisplayLocation locationDisplay;
+    public WorkerAction(GameMap map, Worker worker, Action action,DisplayLocation locationDisplay) {
         this.map = map;
         this.worker = worker;
         this.action = action;
+        this.locationDisplay = locationDisplay;
     }
 
     public void mouseClicked(MouseEvent e){
-        //when mouse click perform action
-        this.action.execute(this.map);
+        //pass action to game display
+        this.locationDisplay.selectAction((this.action));
     }
 
     @Override

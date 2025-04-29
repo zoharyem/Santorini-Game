@@ -115,6 +115,7 @@ public class GameEngine {
         System.out.println(map);
 
         do {
+            this.disp.refresh();
             clearPlayerWorkerActions(player);
 
             addActionsToWorkers(player);
@@ -190,7 +191,7 @@ public class GameEngine {
      * out of their possible {@link Action Actions}, then executes it
      * @param player The {@link Player} who has to select an {@link Action}
      */
-    private void playerSelectAction(Player player, Action action) {
+    private void playerSelectAction(Player player) {
         // "player" has only DoNothingActions,
         // can happen for example when "player" has "Demeter" GodCard
         // and can't build anything on their second build
@@ -199,15 +200,9 @@ public class GameEngine {
             return;
         }
 
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                System.out.println(action.toString());
-            }
-            System.out.println();
-        }
-
         // TODO
-        Action selectedAction = player.getWorkers().get(0).getActions().get(0);
+        Action selectedAction = this.disp.waitForSelection();
+
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);
         godCardManager.updateEnemyActionHistory(player, selectedAction, map);

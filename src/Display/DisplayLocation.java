@@ -25,14 +25,16 @@ public class DisplayLocation implements DisplayElement {
     private String[] playerRefs = {};
     private ArrayList<BufferedImage> playerIcons;
     private final ArrayList<Player> players;
+    private final DisplayMap mapDisplay;
 
 
-    public DisplayLocation(GameMap map, int x, int y, ArrayList<Player> players, SelectWorker selectWorker) {
+    public DisplayLocation(GameMap map, int x, int y, ArrayList<Player> players, SelectWorker selectWorker, DisplayMap mapDisplay) {
         this.map = map;
         this.location = map.getLocation(x,y);
         this.selectWorker = selectWorker;
         this.players = players;
         this.panel = new JPanel();
+        this.mapDisplay = mapDisplay;
         this.loadImages();
         this.setPanel();
     }
@@ -48,6 +50,10 @@ public class DisplayLocation implements DisplayElement {
 
     public void setWorker(Worker worker) {
         this.selectedWorker = worker;
+    }
+
+    public void selectAction(Action action) {
+        this.mapDisplay.selectAction(action);
     }
 
     public JPanel getPanel() {
@@ -103,7 +109,7 @@ public class DisplayLocation implements DisplayElement {
             List<Action> actions = selectedWorker.getActions();
             for (Action action : actions) {
                 if (action.getLocation() == this.location) {
-                    this.panel.addMouseListener(new WorkerAction(this.map,this.selectedWorker,action));
+                    this.panel.addMouseListener(new WorkerAction(this.map,this.selectedWorker,action,this));
                     //somehow indicate availabe action
                     this.panel.setBorder(BorderFactory.createLineBorder(Color.green));
                 }

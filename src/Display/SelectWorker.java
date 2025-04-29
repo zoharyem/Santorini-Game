@@ -23,7 +23,6 @@ public class SelectWorker implements MouseListener {
 
     public void mouseClicked(MouseEvent e){
         //when mouse click perform action
-        System.out.println("hello");
         this.map.selectWorker(this.worker);
     }
 
