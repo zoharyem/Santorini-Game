@@ -8,6 +8,13 @@ import Player.Worker;
 
 import java.util.*;
 
+/**
+ * Class representing the GameEngine that
+ * houses the underlying logic that runs
+ * the game of Santorini, also acts
+ * as the connection point between
+ * the frontend and backend
+ */
 public class GameEngine {
     private ArrayList<Player> players;
     private GameMap map;
@@ -51,7 +58,7 @@ public class GameEngine {
                     int randX = rand.nextInt(this.x);
                     int randY = rand.nextInt(this.y);
                     Location randLocation = this.map.getLocation(randX, randY);
-                    if (!this.map.locationHasWorker(randLocation)) {
+                    if (!this.map.locationHasWorker(randLocation) && this.map.locationCanHaveWorker(randLocation)) {
                         this.map.addWorker(worker, randLocation);
                         break;
                     }
@@ -84,7 +91,7 @@ public class GameEngine {
      * Function for running the game, the main game loop
      * Will loop through each {@link Player} and allow them to take their turn
      */
-    private void run() {
+    public void run() {
         for (Player player : players) {
             playTurn(player);
 
@@ -231,18 +238,6 @@ public class GameEngine {
         return true;
     }
 
-    public void test() {
-        System.out.println(players.get(0).getGodCard().getName());
-        map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
-        map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
-
-        playTurn(players.get(0));
-
-        //map.moveWorker(players.get(0).getWorkers().get(0), map.getMap()[0][1]);
-
-        //System.out.println(map);
-    }
-
     /**
      * Function to get all the {@link MoveAction MoveActions} for a {@link Worker}
      * @param worker The {@link Worker} to get all {@link MoveAction MoveActions} for
@@ -288,6 +283,18 @@ public class GameEngine {
         for (Worker worker : player.getWorkers()) {
             worker.clearActions();
         }
+    }
+
+    public void test() {
+        System.out.println(players.get(0).getGodCard().getName());
+        map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
+        map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
+
+        playTurn(players.get(0));
+
+        //map.moveWorker(players.get(0).getWorkers().get(0), map.getMap()[0][1]);
+
+        //System.out.println(map);
     }
 
     public static void main(String[] args) {

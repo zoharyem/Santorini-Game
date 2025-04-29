@@ -1,5 +1,7 @@
 package Map;
-import Player.Worker;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * An abstract class used to represent the basic features associated with any location on the {@link GameMap}.
@@ -7,8 +9,9 @@ import Player.Worker;
  */
 
 public abstract class Location {
-    private int x;
-    private int y;
+    protected int x;
+    protected int y;
+    protected List<LocationFunctionality> functionality;
 
     /**
      * The constructor for the Location class.
@@ -19,6 +22,7 @@ public abstract class Location {
     public Location(int x, int y) {
         this.x = x;
         this.y = y;
+        functionality = new ArrayList<>();
     }
 
     /**
@@ -38,6 +42,14 @@ public abstract class Location {
         return y;
     }
 
+    public List<LocationFunctionality> getFunctionality() {
+        return functionality;
+    }
+
+    /**
+     * toString method that converts this Location into a String
+     * @return String representing this Location
+     */
     @Override
     public String toString() {
         return "Location at (" + x + ", " + y + ")";

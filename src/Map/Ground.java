@@ -11,5 +11,7 @@ public class Ground extends Location {
      */
     public Ground(int x, int y) {
         super(x, y);
+        functionality.add(LocationFunctionality.BUILDABLE);
+        functionality.add(LocationFunctionality.ENTERABLE);
     }
 }
