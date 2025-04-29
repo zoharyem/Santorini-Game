@@ -72,18 +72,21 @@ public class DisplayLocation implements DisplayElement {
         if(this.map.locationHasBuilding(this.location)) {
             build = this.map.getBuildingAtLocation(this.location);
             for (i = 0; i <= build.getLevel()-1; i++) {
-                pane.add(new JLabel(new ImageIcon(this.buildings[i])),layer);
+                //pane.add(new JLabel(new ImageIcon(this.buildings[i])),layer);
+                pane.add(new JLabel(i),layer)
                 layer += 1;
             }
             if (build.getHasDome()) {
-                pane.add(new JLabel(new ImageIcon(this.buildings[this.buildings.length - 1])),layer);
+                //pane.add(new JLabel(new ImageIcon(this.buildings[this.buildings.length - 1])),layer);
+                pane.add(new JLabel("dome"),layer)
                 layer += 1;
             }
         }
         //show worker
         if (this.map.locationHasWorker(this.location)) {
             worker = this.map.getLocationWorker(this.location);
-            pane.add(this.getWorkerIcon(worker),layer);
+            //pane.add(this.getWorkerIcon(worker),layer);
+            pane.add(new JLabel("Worker"),layer)
             layer += 1;
             if (worker.getActions().length > 0) {
                 this.panel.addMouseListener(new SelectWorker(this.selectWorker,worker))

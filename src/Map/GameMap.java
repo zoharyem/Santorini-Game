@@ -39,6 +39,14 @@ public class GameMap {
         buildingLocationBiMap = new ObjectLocationBiMap<Building, Location>();
     }
 
+    public int getWidth() {
+        return this.width;
+    }
+
+    public int getHeight() {
+        return this.height;
+    }
+
     /**
      * A function that returns the adjacent {@link Location}s to a given {@link Location}.
      * @param location: an {@link Location}.

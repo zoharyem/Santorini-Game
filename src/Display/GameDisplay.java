@@ -52,6 +52,7 @@ public class GameDisplay {
     }
 
     public void showMainScreen() {
+        this mainPanel = new JPanel();
 
     }
 
