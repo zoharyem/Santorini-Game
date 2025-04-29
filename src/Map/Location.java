@@ -46,6 +46,10 @@ public abstract class Location {
         return functionality;
     }
 
+    /**
+     * toString method that converts this Location into a String
+     * @return String representing this Location
+     */
     @Override
     public String toString() {
         return "Location at (" + x + ", " + y + ")";

@@ -229,13 +229,17 @@ public class GameMap {
     }
 
     /**
-     * // A function that acts as a getter for this object's {@link GameMap#map}.
+     * A function that acts as a getter for this object's {@link GameMap#map}.
      * @return this object's {@link GameMap#map}
      */
     public Location[][] getMap() {
         return map;
     }
 
+    /**
+     * toString method that converts this GameMap into a String
+     * @return String representing the state of the map
+     */
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
@@ -248,7 +252,11 @@ public class GameMap {
                 if (locationHasWorker(location)) {
                     builder.append("W");
                 } else if (locationHasBuilding(location) && getBuildingAtLocation(location).getLevel() > 0) {
-                    builder.append(getBuildingAtLocation(location).getLevel());
+                    if (getBuildingAtLocation(location).getHasDome()) {
+                        builder.append("D");
+                    } else {
+                        builder.append(getBuildingAtLocation(location).getLevel());
+                    }
                 } else {
                     builder.append(" ");
                 }
@@ -259,7 +267,6 @@ public class GameMap {
                 builder.append("\n");
             }
         }
-
 
         return builder.toString();
     }
