@@ -51,7 +51,7 @@ public class GameEngine {
                     int randX = rand.nextInt(this.x);
                     int randY = rand.nextInt(this.y);
                     Location randLocation = this.map.getLocation(randX, randY);
-                    if (!this.map.locationHasWorker(randLocation)) {
+                    if (!this.map.locationHasWorker(randLocation) && this.map.locationCanHaveWorker(randLocation)) {
                         this.map.addWorker(worker, randLocation);
                         break;
                     }

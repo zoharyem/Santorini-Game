@@ -91,6 +91,9 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void addWorker(Worker worker, Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
+            throw new IllegalArgumentException(location + " cannot be entered by Workers");
+        }
         workerLocationBiMap.addObject(worker, location);
     }
 
@@ -100,6 +103,9 @@ public class GameMap {
      * @param newLocation an {@link Location} that the worker will move to.
      */
     public void moveWorker(Worker worker, Location newLocation) {
+        if (!newLocation.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
+            throw new IllegalArgumentException(newLocation + " cannot be entered by Workers");
+        }
         workerLocationBiMap.moveObject(worker, newLocation);
     }
 
@@ -143,12 +149,24 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void buildBuilding(Location location) {
-        //TODO
-        //location.getBuilding().incrementLevel();
+        if (!location.getFunctionality().contains(LocationFunctionality.BUILDABLE)) {
+            throw new IllegalArgumentException(location + " cannot be built on");
+        }
+
         if (!locationHasBuilding(location)) {
             buildingLocationBiMap.addObject(new Building(), location);
         }
         buildingLocationBiMap.getObjectAtLocation(location).incrementLevel();
+    }
+
+    /**
+     * Function that checks whether a {@link Location}
+     * can have a {@link Worker} on it
+     * @param location {@link Location} to check
+     * @return boolean representing whether the {@link Location} can have a {@link Worker}
+     */
+    public boolean locationCanHaveWorker(Location location) {
+        return !locationHasWorker(location) && location.getFunctionality().contains(LocationFunctionality.ENTERABLE);
     }
 
     /**
@@ -158,7 +176,6 @@ public class GameMap {
      * @return a boolean. true if a {@link Worker} can move onto a {@link Location}, false otherwise.
      */
     public boolean canMoveToLocation(Worker worker, Location location) {
-        // TODO
         boolean workerCanMove = true;
         if (locationHasBuilding(location)) {
             int workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
@@ -167,7 +184,7 @@ public class GameMap {
             workerCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
         }
 
-        return !locationHasWorker(location) && workerCanMove;
+        return locationCanHaveWorker(location) && workerCanMove;
     }
 
     /**
@@ -180,7 +197,7 @@ public class GameMap {
         if (locationHasBuilding(location)) {
             buildingCanBuild = getBuildingAtLocation(location).canBuildBuilding();
         }
-        return !locationHasWorker(location) && buildingCanBuild;
+        return !locationHasWorker(location) && buildingCanBuild && location.getFunctionality().contains(LocationFunctionality.BUILDABLE);
     }
 
     /**
@@ -191,24 +208,24 @@ public class GameMap {
     public boolean canBuildDomeAtLocation(Location location) {
         if (locationHasBuilding(location)) {
             Building building = buildingLocationBiMap.getObjectAtLocation(location);
-            return building.canBuildDome();
+            return !locationHasWorker(location) && building.canBuildDome() && location.getFunctionality().contains(LocationFunctionality.BUILDABLE);
         }
         return false;
     }
 
-
     /**
      * A function that constructs a dome on a Building.
      * @param location an {@link Location}.
-     * @return a boolean. True is a dome was built, false otherwise.
      */
-    public boolean buildDome(Location location) {
-        if (canBuildBuildingAtLocation(location)) {
-            buildingLocationBiMap.getObjectAtLocation(location).buildDome();
-            return true;
+    public void buildDome(Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.BUILDABLE)) {
+            throw new IllegalArgumentException(location + " cannot be built on");
         }
-        return false;
 
+        if (!locationHasBuilding(location)) {
+            buildingLocationBiMap.addObject(new Building(), location);
+        }
+        buildingLocationBiMap.getObjectAtLocation(location).buildDome();
     }
 
     /**
@@ -217,22 +234,6 @@ public class GameMap {
      */
     public Location[][] getMap() {
         return map;
-    }
-
-    /**
-     * // A function that acts as a getter for this object's {@link GameMap#workerLocationBiMap}.
-     * @return this object's {@link GameMap#workerLocationBiMap}
-     */
-    public ObjectLocationBiMap<Worker, Location> getWorkerLocationBiMap() {
-        return workerLocationBiMap;
-    }
-
-    /**
-     * // A function that acts as a getter for this object's {@link GameMap#buildingLocationBiMap}.
-     * @return this object's {@link GameMap#buildingLocationBiMap}
-     */
-    public ObjectLocationBiMap<Building, Location> getBuildingLocationBiMap() {
-        return buildingLocationBiMap;
     }
 
     @Override
