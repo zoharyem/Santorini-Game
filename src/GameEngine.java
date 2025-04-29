@@ -5,6 +5,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import Display.GameDisplay;
 
 import java.util.*;
 
@@ -22,7 +23,7 @@ public class GameEngine {
     private final int y;
     private GodCardManager godCardManager;
     private final Random rand =  new Random();
-
+    private GameDisplay disp = new GameDisplay();
 
     /**
      * Constructor for the GameEngine
@@ -69,6 +70,7 @@ public class GameEngine {
 
         godCardManager = GodCardManager.getInstance();
         assignGodCards();
+        this.disp.setPlayerMap(this.map,this.players);
     }
 
     /**
@@ -93,6 +95,7 @@ public class GameEngine {
      * Will loop through each {@link Player} and allow them to take their turn
      */
     public void run() {
+        this.disp.showMainScreen();
         for (Player player : players) {
             playTurn(player);
 
@@ -109,7 +112,6 @@ public class GameEngine {
      */
     private void playTurn(Player player) {
         resetPlayerTurnStart(player);
-
         System.out.println(map);
 
         do {
@@ -121,7 +123,7 @@ public class GameEngine {
                 godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
                 godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
-
+            this.disp.refresh();
             if (!player.getAllWorkerActions().isEmpty()) {
                 playerSelectAction(player);
                 System.out.println(map);
@@ -188,7 +190,7 @@ public class GameEngine {
      * out of their possible {@link Action Actions}, then executes it
      * @param player The {@link Player} who has to select an {@link Action}
      */
-    private void playerSelectAction(Player player) {
+    private void playerSelectAction(Player player, Action action) {
         // "player" has only DoNothingActions,
         // can happen for example when "player" has "Demeter" GodCard
         // and can't build anything on their second build

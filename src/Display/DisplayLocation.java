@@ -1,10 +1,14 @@
 package Display;
+import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
+import Actions.Action;
+
+import Map.Building;
 import Map.GameMap;
 import Map.Location;
-import Map.Building
 import Player.Worker;
 import java.util.ArrayList;
 import Player.Player;
@@ -34,12 +38,12 @@ public class DisplayLocation implements DisplayElement {
     }
 
     private void loadImages() {
-        for (String ref : this.buildingRefs) {
-            this.buildings.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
-        }
-        for (String ref : this.playerRefs) {
-            this.playerIcons.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
-        }
+        //for (String ref : this.buildingRefs) {
+            //this.buildings.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+        //}
+        //for (String ref : this.playerRefs) {
+            //this.playerIcons.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+        //}
     }
 
     public void setWorker(Worker worker) {
@@ -56,7 +60,7 @@ public class DisplayLocation implements DisplayElement {
             List<Worker> workers = player.getWorkers();
             for (Worker worker : workers) {
                 if (thisWorker == worker) {
-                    return new JLabel(new ImageIcon(this.playerIcons[playerNum]));
+                    //return new JLabel(new ImageIcon(this.playerIcons[playerNum]));
                 }
             }
             playerNum += 1;
@@ -64,41 +68,44 @@ public class DisplayLocation implements DisplayElement {
         return new JLabel();
     }
 
-    private void setPanel() {
+    public void setPanel() {
+        this.panel.setMinimumSize(new Dimension(200, 100));
+
         this.panel.setBorder(BorderFactory.createLineBorder(Color.black));
         int layer = 0;
         JLayeredPane pane =  new JLayeredPane();
+
         //show building levels
         if(this.map.locationHasBuilding(this.location)) {
-            build = this.map.getBuildingAtLocation(this.location);
-            for (i = 0; i <= build.getLevel()-1; i++) {
+            Building build = this.map.getBuildingAtLocation(this.location);
                 //pane.add(new JLabel(new ImageIcon(this.buildings[i])),layer);
-                pane.add(new JLabel(i),layer)
-                layer += 1;
-            }
+            pane.add(new JLabel(String.valueOf(build.getLevel())),Integer.valueOf(layer));
+            layer += 1;
+
             if (build.getHasDome()) {
                 //pane.add(new JLabel(new ImageIcon(this.buildings[this.buildings.length - 1])),layer);
-                pane.add(new JLabel("dome"),layer)
+                pane.add(new JLabel("dome"),Integer.valueOf(layer));
                 layer += 1;
             }
         }
         //show worker
         if (this.map.locationHasWorker(this.location)) {
-            worker = this.map.getLocationWorker(this.location);
+            Worker worker = this.map.getLocationWorker(this.location);
             //pane.add(this.getWorkerIcon(worker),layer);
-            pane.add(new JLabel("Worker"),layer)
-            layer += 1;
-            if (worker.getActions().length > 0) {
-                this.panel.addMouseListener(new SelectWorker(this.selectWorker,worker))
+            pane.add(new JLabel("Worker"),Integer.valueOf(layer));
+            this.panel.add(new JLabel("Worker"));
+            if (!worker.getActions().isEmpty()) {
+                this.panel.addMouseListener(new SelectWorker(this.selectWorker,worker));
             }
         }
         //create option to perform action
-        if (selectedWorker) {
+        if (selectedWorker != null) {
             List<Action> actions = selectedWorker.getActions();
             for (Action action : actions) {
                 if (action.getLocation() == this.location) {
                     this.panel.addMouseListener(new WorkerAction(this.map,this.selectedWorker,action));
                     //somehow indicate availabe action
+                    this.panel.setBorder(BorderFactory.createLineBorder(Color.green));
                 }
             }
         }

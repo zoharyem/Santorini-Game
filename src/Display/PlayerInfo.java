@@ -1,6 +1,10 @@
 package Display;
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import Player.Player;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class PlayerInfo implements DisplayElement{
@@ -9,18 +13,18 @@ public class PlayerInfo implements DisplayElement{
     private String[] playerRefs = {};
     private ArrayList<BufferedImage> playerIcons;
     public PlayerInfo(ArrayList<Player> players) {
-        this.panel = new JPanel(new GridLayout(this.players.size(),1))
+        this.panel = new JPanel(new GridLayout(players.size(),1));
         this.players = players;
     }
     private void loadImages() {
         for (String ref : this.playerRefs) {
-            this.playerIcons.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+            //this.playerIcons.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
         }
     }
     public JPanel getPanel() {
-        return this.panel
+        return this.panel;
     }
-    private void setPanel() {
+    public void setPanel() {
         int i = 1;
         for (Player player : this.players) {
             this.panel.add(this.getPlayerPanel(player,i));
@@ -31,7 +35,8 @@ public class PlayerInfo implements DisplayElement{
         JPanel playerPanel = new JPanel(new GridLayout(3,1));
         playerPanel.add(new JLabel(": " + String.valueOf(num)));
         playerPanel.add(new JLabel("God: " + player.getGodCard().getName()));
-        playerPanel.add(new JLabel(new ImageIcon(this.playerIcons[num-1])));
+        //playerPanel.add(new JLabel(new ImageIcon(this.playerIcons[num-1])));
+        return playerPanel;
     }
     public void refresh() {
         this.panel.removeAll();

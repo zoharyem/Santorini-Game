@@ -1,6 +1,7 @@
 package Display;
+import javax.swing.*;
 interface DisplayElement {
-    public JPanel getPanel();
-    private void setPanel();
-    private void refresh();
+    JPanel getPanel();
+    void setPanel();
+    void refresh();
 }

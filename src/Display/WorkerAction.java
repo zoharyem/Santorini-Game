@@ -4,6 +4,10 @@ import Actions.Action;
 import Map.GameMap;
 import Player.Worker;
 
+import java.awt.event.MouseEvent;
+
+import java.awt.event.MouseListener;
+
 public class WorkerAction implements MouseListener {
     private final Action action;
     private final Worker worker;

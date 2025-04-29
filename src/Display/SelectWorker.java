@@ -1,14 +1,18 @@
 package Display;
 import javax.swing.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import Player.Worker;
 
 public class SelectWorker implements MouseListener {
     private final Worker worker;
     private final DisplayMap map;
     public SelectWorker(DisplayMap map) {
         this.map = map;
+        this.worker = null;
     }
 
-    public SelectWorker(SelectWorker other, worker) {
+    public SelectWorker(SelectWorker other, Worker worker) {
         this.worker = worker;
         this.map = other.getMap();
     }
@@ -19,6 +23,7 @@ public class SelectWorker implements MouseListener {
 
     public void mouseClicked(MouseEvent e){
         //when mouse click perform action
+        System.out.println("hello");
         this.map.selectWorker(this.worker);
     }
 

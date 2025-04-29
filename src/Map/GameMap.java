@@ -85,6 +85,15 @@ public class GameMap {
     }
 
     /**
+     * A function that returns the {@link Worker} at a location.
+     * @param location: a {@link Location} object.
+     * @return The {@link Worker} the worker at the location.
+     */
+    public Worker getLocationWorker(Location location) {
+        return workerLocationBiMap.getObjectAtLocation(location);
+    }
+
+    /**
      * A function that checks if a {@link Location} has a {@link Worker} on it.
      * @param location: a {@link Location} object.
      * @return A boolean indicating whether the Location has a worker.
@@ -186,7 +195,10 @@ public class GameMap {
     public boolean canMoveToLocation(Worker worker, Location location) {
         boolean workerCanMove = true;
         if (locationHasBuilding(location)) {
-            int workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
+            int workerLevel = LevelLimits.MINIMUM_LEVEL;
+            if (locationHasBuilding(getWorkerLocation(worker))) {
+                workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
+            }
             Building moveLocationBuilding = getBuildingAtLocation(location);
 
             workerCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);
