@@ -26,8 +26,24 @@ public class GameDisplay {
 
     }
 
-    public void showWinScreen(Player) {
-
+    public void showWinScreen(Player winner) {
+        JFrame winScreen = new JFrame("Game Over");
+        winScreen.addWindowListerner(new WindowAdapter() {
+            public void windowClosing(WindowEvent windowEvent){
+                System.exit(0);
+            }
+        })
+        JPanel winPanel = new JPanel();
+        int index = 1;
+        for (Player player : this.players) {
+            if (player == winner) {
+                break
+            }
+            index += 1
+        }
+        winPanel.add(new JLabel("Congrats Player " + String.valueOf(index) + "For Your Victory!"));
+        winScreen.add(winPanel);
+        winScreen.setVisible(true);
     }
 
     public void showMainScreen() {
@@ -38,20 +54,20 @@ public class GameDisplay {
         this.mainPanel = new JPanel();
     }
 
-    public void refreshAll() {
+    public void refresh() {
         this.refreshMap();
         this.refreshInstruction();
         this.refreshPlayerInfo();
     }
 
-    public void refreshPlayerInfo(){
-        this.playerDisplay.refresh()
+    private void refreshPlayerInfo(){
+        this.playerDisplay.refresh();
     }
-    public void refreshMap() {
-        this.mapDisplay.refresh()
+    private void refreshMap() {
+        this.mapDisplay.refresh();
     }
 
-    public void refreshInstruction() {
+    private void refreshInstruction() {
         this.instructionPanel.removeAll();
         this.setInstruction();
         this.instructionPanel.repaint();
