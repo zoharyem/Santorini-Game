@@ -1,12 +1,18 @@
 import Actions.*;
-import GodCards.*;
+import GodCards.Artemis;
+import GodCards.Demeter;
 import GodCards.GodCard;
+import GodCards.GodCardManager;
+import Map.Building;
 import Map.GameMap;
+import Map.LevelLimits;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * Class representing the GameEngine that
@@ -206,6 +212,7 @@ public class GameEngine {
         // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
+        setWinGame(player);
         godCardManager.updateUserActionHistory(player, selectedAction, map);
         godCardManager.updateEnemyActionHistory(player, selectedAction, map);
 
@@ -218,8 +225,40 @@ public class GameEngine {
         selectedAction.execute(map);
 
         if (selectedAction.isWinsGame()) {
-            // TODO
+            winGame(player);
         }
+    }
+
+    /**
+     * Function to set whether every {@link Action} of a {@link Player Player's}
+     * {@link Worker Workers} would win the game
+     * @param player {@link Player} to set, they would be currently having their turn
+     */
+    private void setWinGame(Player player) {
+        for (Worker worker : player.getWorkers()) {
+            for (Action action : worker.getActions()) {
+                Building workerBuilding = map.getBuildingAtLocation(map.getWorkerLocation(worker));
+                Building targetBuilding = map.getBuildingAtLocation(action.getLocation());
+                // "workerBuilding" and "targetBuilding" can be null
+                // if there are no Buildings at those Locations
+                if (workerBuilding != null && targetBuilding != null &&
+                        action.getFunctionality() == ActionFunctionality.MOVE &&
+                        workerBuilding.getLevel() == (LevelLimits.MAXIMUM_LEVEL - 1) &&
+                        targetBuilding.getLevel() == LevelLimits.MAXIMUM_LEVEL) {
+                    // If "action" causes the "worker" to move from LevelLimits.MAXIMUM_LEVEL - 1
+                    // up to LevelLimits.MAXIMUM_LEVEL, it wins the game
+                    action.setWinsGame(true);
+                }
+            }
+        }
+    }
+
+    /**
+     * Function called when a {@link Player} wins the game
+     * @param winner {@link Player} that won
+     */
+    private void winGame(Player winner) {
+
     }
 
     /**
