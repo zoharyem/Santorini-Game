@@ -16,10 +16,15 @@ public class GameDisplay {
     private GameMap map;
     private ArrayList<Player> players;
 
-    public GameDisplay(GameMap map,ArrayList<Player> players) {
+    public GameDisplay() {
+        this.showCreateGame();
+    }
+
+    public setPlayerMap(GameMap map, ArrayList<Player> players) {
         this.map = map;
         this.players = players;
-        this.showCreateGame();
+        this.mapDisplay = new DisplayMap(map,players);
+        this.playerDisplay = new PlayerInfo(players);
     }
 
     public void showCreateGame() {
