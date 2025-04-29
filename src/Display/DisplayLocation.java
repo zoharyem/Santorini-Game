@@ -16,8 +16,10 @@ public class DisplayLocation implements DisplayElement {
     private final JPanel panel;
     private Worker selectedWorker;
     private final SelectWorker selectWorker;
-    private final ArrayList<BufferedImage> images;
-    private final String[] imageRefs = {};
+    private ArrayList<BufferedImage> buildings;
+    private String[] buildingRefs = {};
+    private String[] playerRefs = {};
+    private ArrayList<BufferedImage> playerIcons;
     private final ArrayList<Player> players;
 
 
@@ -32,8 +34,11 @@ public class DisplayLocation implements DisplayElement {
     }
 
     private void loadImages() {
-        for (String ref : imageRefs) {
-            this.images.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+        for (String ref : this.buildingRefs) {
+            this.buildings.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+        }
+        for (String ref : this.playerRefs) {
+            this.playerIcons.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
         }
     }
 
@@ -45,8 +50,18 @@ public class DisplayLocation implements DisplayElement {
         return this.panel;
     }
 
-    private JComponent getWorkerIcon(Worker worker) {
-
+    private JLabel getWorkerIcon(Worker thisWorker) {
+        int playerNum = 0;
+        for (Player player : this.players) {
+            List<Worker> workers = player.getWorkers();
+            for (Worker worker : workers) {
+                if (thisWorker == worker) {
+                    return new JLabel(new ImageIcon(this.playerIcons[playerNum]));
+                }
+            }
+            playerNum += 1;
+        }
+        return new JLabel();
     }
 
     private void setPanel() {
@@ -57,11 +72,11 @@ public class DisplayLocation implements DisplayElement {
         if(this.map.locationHasBuilding(this.location)) {
             build = this.map.getBuildingAtLocation(this.location);
             for (i = 0; i <= build.getLevel()-1; i++) {
-                pane.add(new JLabel(new ImageIcon(this.images[i])),layer);
+                pane.add(new JLabel(new ImageIcon(this.buildings[i])),layer);
                 layer += 1;
             }
             if (build.getHasDome()) {
-                pane.add(new JLabel(new ImageIcon(this.images[this.images.length - 1])),layer);
+                pane.add(new JLabel(new ImageIcon(this.buildings[this.buildings.length - 1])),layer);
                 layer += 1;
             }
         }
