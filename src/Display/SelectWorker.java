@@ -8,8 +8,13 @@ public class SelectWorker implements MouseListener {
         this.map = map;
     }
 
-    public void setWorker(Worker worker) {
+    public SelectWorker(SelectWorker other, worker) {
         this.worker = worker;
+        this.map = other.getMap();
+    }
+
+    public DisplayMap getMap() {
+        return map;
     }
 
     public void mouseClicked(MouseEvent e){
