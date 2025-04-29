@@ -35,7 +35,7 @@ public class Building {
     /**
      * A function that decrements the number of levels this building has.
      */
-    private void decrementLevel() {
+    public void decrementLevel() {
         level = clampLevel(level - 1);
     }
 
@@ -49,7 +49,6 @@ public class Building {
 
     /**
      * A function that builds the dome on this building.
-     * @return A boolean. True if the Building has a dome, False otherwise.
      */
     public void buildDome() {
         this.hasDome = true;
@@ -59,13 +58,17 @@ public class Building {
      * A function used to check if this building can be Built on.
      * @return a boolean. True if this building can be Built on, false othrewise.
      */
-    public boolean canBuildBuilding() {return this.getLevel() < 3 && !this.getHasDome();}
+    public boolean canBuildBuilding() {
+        return this.getLevel() < LevelLimits.MAXIMUM_LEVEL && !this.getHasDome();
+    }
 
     /**
      * A function used to check if a dome can be built on this building.
      * @return a boolean. True if a dome can be built on this building, false othrewise.
      */
-    public boolean canBuildDome() {return this.getLevel() == 3 && !this.getHasDome();}
+    public boolean canBuildDome() {
+        return this.getLevel() == LevelLimits.MAXIMUM_LEVEL && !this.getHasDome();
+    }
 
     /**
      * Function to update the level of the Building
