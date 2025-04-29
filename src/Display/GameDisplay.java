@@ -11,12 +11,15 @@ public class GameDisplay {
     private JPanel instructionPanel;
     private JPanel playerPanel;
     private JPanel mapPanel;
+    private DisplayMap mapDisplay;
+    private PlayerInfo playerDisplay;
     private GameMap map;
     private ArrayList<Player> players;
 
     public GameDisplay(GameMap map,ArrayList<Player> players) {
         this.map = map;
         this.players = players;
+        this.showCreateGame();
     }
 
     public void showCreateGame() {
@@ -36,18 +39,23 @@ public class GameDisplay {
     }
 
     public void refreshAll() {
-
+        this.refreshMap();
+        this.refreshInstruction();
+        this.refreshPlayerInfo();
     }
 
     public void refreshPlayerInfo(){
-
+        this.playerDisplay.refresh()
     }
     public void refreshMap() {
-
+        this.mapDisplay.refresh()
     }
 
     public void refreshInstruction() {
-
+        this.instructionPanel.removeAll();
+        this.setInstruction();
+        this.instructionPanel.repaint();
+        this.instructionPanel.revalidate();
     }
 
 }
