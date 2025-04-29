@@ -1,52 +1,55 @@
 package Map;
 
-import Player.Worker;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Location {
-    private int x;
-    private int y;
-    private Building building;
+/**
+ * An abstract class used to represent the basic features associated with any location on the {@link GameMap}.
+ * Every {@link Location} has coordinates.
+ */
+
+public abstract class Location {
+    protected int x;
+    protected int y;
+    protected List<LocationFunctionality> functionality;
+
+    /**
+     * The constructor for the Location class.
+     * @param x: The x coordinate of this Location.
+     * @param y: The y coordinate of this Location.
+     */
 
     public Location(int x, int y) {
         this.x = x;
         this.y = y;
-        building = new Building();
+        functionality = new ArrayList<>();
     }
 
-    /*
-    Unsure if code goes here, due to potential issues with GodCard powers, keeping it commented out for now
-
-    public boolean canWorkerEnter(Worker worker, GameMap gameMap) {
-        if (getBuilding().getLevel().hasDome()) {
-            return false;
-        }
-
-        if (worker != null) {
-            return false;
-        }
-
-        int workerLevel = gameMap.getWorkerLocation(worker).getBuilding().getLevel();
-
-        if (getBuilding().getLevel() <= workerLevel || (getBuilding().getLevel() - 1) == workerLevel) {
-            return true;
-        }
-
-        return false;
-    }
+    /**
+     * A function that returns the x coordinate of this Location.
+     * @return an int.
      */
 
     public int getX() {
         return x;
     }
 
+    /**
+     * A function that returns the y coordinate of this Location.
+     * @return an int.
+     */
     public int getY() {
         return y;
     }
 
-    public Building getBuilding() {
-        return building;
+    public List<LocationFunctionality> getFunctionality() {
+        return functionality;
     }
 
+    /**
+     * toString method that converts this Location into a String
+     * @return String representing this Location
+     */
     @Override
     public String toString() {
         return "Location at (" + x + ", " + y + ")";
