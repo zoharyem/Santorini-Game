@@ -1,27 +1,40 @@
 package Display;
 import javax.swing.*;
+import java.awt.image.BufferedImage;
+import java.io.*;
 import Map.GameMap;
+import Map.Location;
+import Map.Building
 import Player.Worker;
+import java.util.ArrayList;
+import Player.Player;
+import java.util.List;
 
 public class DisplayLocation {
     private final GameMap map;
+    private final Location location;
     private final JPanel panel;
-    private final int x;
-    private final int y;
     private Worker selectedWorker;
     private final SelectWorker selectWorker;
+    private final ArrayList<BufferedImage> images;
+    private final String[] imageRefs = {};
+    private final ArrayList<Player> players;
 
-    public DisplayLocation(GameMap map, int x, int y, SelectWorker selectWorker) {
+
+    public DisplayLocation(GameMap map, int x, int y, ArrayList<Player> players, SelectWorker selectWorker) {
         this.map = map;
-        this.x = x;
-        this.y = y;
+        this.location = map.getLocation(x,y);
         this.selectWorker = selectWorker;
+        this.players = players;
+        this.panel = new JPanel();
+        this.loadImages();
+        this.setPanel();
     }
-    public DisplayLocation(GameMap map, int x, int y, Worker selectedWorker) {
-        this.map = map;
-        this.x = x;
-        this.y = y;
-        this.selectedWorker = selectedWorker;
+
+    private void loadImages() {
+        for (String ref : imageRefs) {
+            this.images.add(ImageIO.read(this.getClass().getResourceAsStream(ref)));
+        }
     }
 
     public void setWorker(Worker worker) {
@@ -32,7 +45,52 @@ public class DisplayLocation {
         return this.panel;
     }
 
-    public void refresh() {
+    private JComponent getWorkerIcon(Worker worker) {
 
+    }
+
+    private void setPanel() {
+        this.panel.setBorder(BorderFactory.createLineBorder(Color.black));
+        int layer = 0;
+        JLayeredPane pane =  new JLayeredPane();
+        //show building levels
+        if(this.map.locationHasBuilding(this.location)) {
+            build = this.map.getBuildingAtLocation(this.location);
+            for (i = 0; i <= build.getLevel()-1; i++) {
+                pane.add(new JLabel(new ImageIcon(this.images[i])),layer);
+                layer += 1;
+            }
+            if (build.getHasDome()) {
+                pane.add(new JLabel(new ImageIcon(this.images[this.images.length - 1])),layer);
+                layer += 1;
+            }
+        }
+        //show worker
+        if (this.map.locationHasWorker(this.location)) {
+            worker = this.map.getLocationWorker(this.location);
+            pane.add(this.getWorkerIcon(worker),layer);
+            layer += 1;
+            if (worker.getActions().length > 0) {
+                this.panel.addMouseListener(new SelectWorker(this.selectWorker,worker))
+            }
+        }
+        //create option to perform action
+        if (selectedWorker) {
+            List<Action> actions = selectedWorker.getActions();
+            for (Action action : actions) {
+                if (action.getLocation() == this.location) {
+                    this.panel.addMouseListener(new WorkerAction(this.map,this.selectedWorker,action));
+                    //somehow indicate availabe action
+                }
+            }
+        }
+        this.panel.add(pane);
+    }
+
+    public void refresh() {
+        this.panel.removeAll();
+        this.setPanel();
+        this.panel.repaint();
+        this.panel.revalidate();
     }
 }
