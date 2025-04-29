@@ -19,7 +19,6 @@ public class DisplayLocation implements DisplayElement {
     private final Location location;
     private final JPanel panel;
     private Worker selectedWorker;
-    private final SelectWorker selectWorker;
     private ArrayList<BufferedImage> buildings;
     private String[] buildingRefs = {};
     private String[] playerRefs = {};
@@ -28,10 +27,9 @@ public class DisplayLocation implements DisplayElement {
     private final DisplayMap mapDisplay;
 
 
-    public DisplayLocation(GameMap map, int x, int y, ArrayList<Player> players, SelectWorker selectWorker, DisplayMap mapDisplay) {
+    public DisplayLocation(GameMap map, int x, int y, ArrayList<Player> players, DisplayMap mapDisplay) {
         this.map = map;
         this.location = map.getLocation(x,y);
-        this.selectWorker = selectWorker;
         this.players = players;
         this.panel = new JPanel();
         this.mapDisplay = mapDisplay;
@@ -101,7 +99,7 @@ public class DisplayLocation implements DisplayElement {
             pane.add(new JLabel("Worker"),Integer.valueOf(layer));
             this.panel.add(new JLabel("Worker"));
             if (!worker.getActions().isEmpty()) {
-                this.panel.addMouseListener(new SelectWorker(this.selectWorker,worker));
+                this.panel.addMouseListener(new SelectWorker(this.mapDisplay,worker));
             }
         }
         //create option to perform action

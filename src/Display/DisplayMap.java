@@ -31,7 +31,7 @@ public class DisplayMap implements DisplayElement{
     public void setPanel() {
         for (int j = 0; j < this.map.getHeight(); j++) {
             for (int i = 0; i < this.map.getWidth(); i++) {
-                this.locations[j][i] = new DisplayLocation(this.map,j,i,this.players,new SelectWorker(this),this);
+                this.locations[j][i] = new DisplayLocation(this.map,j,i,this.players,this);
                 this.panel.add(this.locations[j][i].getPanel());
             }
         }

@@ -7,18 +7,9 @@ import Player.Worker;
 public class SelectWorker implements MouseListener {
     private final Worker worker;
     private final DisplayMap map;
-    public SelectWorker(DisplayMap map) {
+    public SelectWorker(DisplayMap map,Worker worker) {
         this.map = map;
-        this.worker = null;
-    }
-
-    public SelectWorker(SelectWorker other, Worker worker) {
         this.worker = worker;
-        this.map = other.getMap();
-    }
-
-    public DisplayMap getMap() {
-        return map;
     }
 
     public void mouseClicked(MouseEvent e){
