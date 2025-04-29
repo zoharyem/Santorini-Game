@@ -4,7 +4,7 @@ import Map.GameMap;
 import Player.Player;
 import java.util.ArrayList;
 
-public class DisplayMap {
+public class DisplayMap implements DisplayElement{
     private final JPanel panel;
     private final GameMap map;
     private final ArrayList<Player> players;

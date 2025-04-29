@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import Player.Player;
 import java.util.List;
 
-public class DisplayLocation {
+public class DisplayLocation implements DisplayElement {
     private final GameMap map;
     private final Location location;
     private final JPanel panel;
