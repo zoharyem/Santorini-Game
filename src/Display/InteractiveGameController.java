@@ -4,7 +4,7 @@ import Map.*;
 import Actions.*;
 import GodCards.*;
 import Player.*;
-
+import Actions.Action;
 import javax.swing.*;
 import java.util.*;
 
@@ -18,10 +18,15 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     private Player currentPlayer;
     private boolean waitingForMove = true;
     private boolean turnInProgress = false;
+    private GodCardManager godCardManager;
 
     // Worker placement phase tracking
     private boolean workerPlacementPhase = false;
     private int currentWorkerIndex = 0;
+
+    // Track if a god power is currently being used
+    private boolean usingGodPower = false;
+    private Worker activeWorker = null;
 
     // Interface for turn end notification
     public interface TurnEndListener {
@@ -37,6 +42,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     public InteractiveGameController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.currentPlayer = gameEngine.getPlayers().get(0);
+        this.godCardManager = GodCardManager.getInstance();
         initializeDisplay();
     }
 
@@ -66,6 +72,8 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.currentWorkerIndex = workerIndex;
         this.workerPlacementPhase = true;
         this.turnInProgress = true;
+        this.usingGodPower = false;
+        this.activeWorker = null;
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Player " + (gameEngine.getPlayers().indexOf(player) + 1) +
@@ -108,6 +116,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.waitingForMove = true;
         this.turnInProgress = true;
         this.workerPlacementPhase = false;
+        this.usingGodPower = false;
+        this.activeWorker = null;
+
+        // Reset the player's god card - critical for proper god card functionality
+        gameEngine.resetGodCard(player);
+        player.reset();
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
@@ -119,6 +133,8 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     public void endPlayerTurn() {
         this.turnInProgress = false;
+        this.usingGodPower = false;
+        this.activeWorker = null;
         gameDisplay.clearSelections();
         updateDisplay();
 
@@ -176,8 +192,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         // Worker selection phase
         if (worker != null && location == null && actionType == null) {
-            // Player selected a worker
-            handleWorkerSelection(worker);
+            // Only allow selecting workers if not using god power
+            // or if the worker is the active worker for god power
+            if (!usingGodPower || worker == activeWorker) {
+                // Player selected a worker
+                handleWorkerSelection(worker);
+            }
         }
         // Move action phase
         else if (worker != null && location != null && actionType == ActionFunctionality.MOVE) {
@@ -188,6 +208,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         else if (worker != null && location != null && actionType == ActionFunctionality.BUILD) {
             // Player selected a build location
             handleBuildAction(worker, location);
+        }
+        // Special case - skip god power (handle null location with non-null worker)
+        else if (worker != null && location == null && actionType == ActionFunctionality.NONE) {
+            // Player chose to skip using their god power
+            handleSkipGodPower(worker);
         }
     }
 
@@ -216,17 +241,57 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      * @param worker The selected worker
      */
     private void handleWorkerSelection(Worker worker) {
+        // If using god power, we already have an active worker
+        if (usingGodPower) {
+            this.activeWorker = worker;
+        }
+
         // If waiting for move, show valid move locations
         if (waitingForMove) {
             List<Location> validMoveLocations = getValidMoveLocations(worker);
             gameDisplay.setValidMoveLocations(worker, validMoveLocations);
-            gameDisplay.setStatusMessage("Select a destination to move to");
+
+            if (usingGodPower) {
+                gameDisplay.setStatusMessage("God Power: Select a destination for extra move (or same worker to skip)");
+            } else {
+                gameDisplay.setStatusMessage("Select a destination to move to");
+            }
         }
         // If waiting for build, show valid build locations
         else {
             List<Location> validBuildLocations = getValidBuildLocations(worker);
             gameDisplay.setValidBuildLocations(worker, validBuildLocations);
+
+            if (usingGodPower) {
+                gameDisplay.setStatusMessage("God Power: Select a location for extra build (or same worker to skip)");
+            } else {
+                gameDisplay.setStatusMessage("Select a location to build on");
+            }
+        }
+    }
+
+    /**
+     * Handle skipping a god power (when player chooses not to use the additional action)
+     * @param worker The worker whose god power is being skipped
+     */
+    private void handleSkipGodPower(Worker worker) {
+        if (!usingGodPower) {
+            return; // Not in god power mode
+        }
+
+        if (waitingForMove) {
+            // If skipping an extra move, go to build phase
+            usingGodPower = false;
+            waitingForMove = false;
+
+            // Show valid build locations for the worker
+            List<Location> validBuildLocations = getValidBuildLocations(worker);
+            gameDisplay.setValidBuildLocations(worker, validBuildLocations);
             gameDisplay.setStatusMessage("Select a location to build on");
+        } else {
+            // If skipping an extra build, end turn
+            usingGodPower = false;
+            endPlayerTurn();
         }
     }
 
@@ -239,9 +304,23 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Get current location before moving
         Location previousLocation = gameEngine.getGameMap().getWorkerLocation(worker);
 
+        // Create the move action
+        MoveAction moveAction = new MoveAction(worker, location);
+
+        // Update the god card action history BEFORE executing the action
+        godCardManager.updateUserActionHistory(currentPlayer, moveAction, gameEngine.getGameMap());
+        godCardManager.updateEnemyActionHistory(currentPlayer, moveAction, gameEngine.getGameMap());
+
         // Execute the move
-        gameEngine.getGameMap().moveWorker(worker, location);
-        currentPlayer.setHasMoved(true);
+        moveAction.execute(gameEngine.getGameMap());
+
+        // If we're using a god power, don't set hasMoved again
+        if (!usingGodPower) {
+            currentPlayer.setHasMoved(true);
+
+            // Save the active worker for potential god power use
+            activeWorker = worker;
+        }
 
         // Check for win condition - player moved to level 3
         if (checkWinCondition(worker, previousLocation, location)) {
@@ -265,9 +344,28 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         }
 
         // Update display
-        waitingForMove = false;
         gameDisplay.clearSelections();
         updateDisplay();
+
+        // If using god power and it was a second move, now go to build phase
+        if (usingGodPower && waitingForMove) {
+            waitingForMove = false;
+            usingGodPower = false;
+
+            // Show valid build locations for the moved worker
+            List<Location> validBuildLocations = getValidBuildLocations(worker);
+            gameDisplay.setValidBuildLocations(worker, validBuildLocations);
+            gameDisplay.setStatusMessage("Select a location to build on");
+            return;
+        }
+
+        // Check if there's a second move available through god powers
+        if (!usingGodPower && checkForAdditionalMoveActions(worker)) {
+            return; // We have a second move, don't go to build phase yet
+        }
+
+        // Normal case - go to build phase after moving
+        waitingForMove = false;
 
         // Show valid build locations for the moved worker
         List<Location> validBuildLocations = getValidBuildLocations(worker);
@@ -321,21 +419,149 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             }
         }
 
-        // Build dome or regular building based on the check
+        // Create the appropriate build action
+        Action buildAction;
         if (buildDome) {
-            System.out.println("Building dome at " + location);
-            gameMap.buildDome(location);
+            buildAction = new BuildDomeAction(worker, location);
         } else {
-            System.out.println("Building level at " + location);
-            gameMap.buildBuilding(location);
+            buildAction = new BuildAction(worker, location);
         }
 
-        currentPlayer.setHasBuilt(true);
+        // Update the god card action history BEFORE executing the action
+        godCardManager.updateUserActionHistory(currentPlayer, buildAction, gameEngine.getGameMap());
+        godCardManager.updateEnemyActionHistory(currentPlayer, buildAction, gameEngine.getGameMap());
 
-        // Update display and end turn
+        // Execute the build action
+        buildAction.execute(gameEngine.getGameMap());
+
+        // If using god power, don't set hasBuilt again
+        if (!usingGodPower) {
+            currentPlayer.setHasBuilt(true);
+        }
+
+        // Update display
         gameDisplay.clearSelections();
         updateDisplay();
+
+        // Check for additional build actions from god cards (like Demeter's second build)
+        if (!usingGodPower && checkForAdditionalBuildActions(worker)) {
+            return; // Don't end turn yet if additional actions are available
+        }
+
         endPlayerTurn();
+    }
+
+    /**
+     * Check if a worker has additional move actions due to god card powers (like Artemis)
+     * @param worker The worker to check
+     * @return true if additional move actions are available
+     */
+    private boolean checkForAdditionalMoveActions(Worker worker) {
+        // Clear current actions
+        worker.clearActions();
+
+        // We only check for additional moves if the player has moved but not built
+        if (currentPlayer.hasMoved() && !currentPlayer.hasBuilt()) {
+            // Apply god card powers to get additional actions
+            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(), gameEngine.getGameMap());
+
+            // Filter valid move actions
+            List<Location> validMoveLocations = new ArrayList<>();
+            for (Action action : worker.getActions()) {
+                if (action.getFunctionality() == ActionFunctionality.MOVE) {
+                    validMoveLocations.add(action.getLocation());
+                }
+            }
+
+            // If there are additional move actions available
+            if (!validMoveLocations.isEmpty()) {
+                usingGodPower = true;
+                waitingForMove = true;
+                activeWorker = worker;
+
+                // Add "Skip" option by adding a special action
+                worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+
+                gameDisplay.setValidMoveLocations(worker, validMoveLocations);
+                gameDisplay.setStatusMessage("God Power: Select a destination for extra move (or click worker to skip)");
+
+                // Show the option to skip in the UI
+                addSkipOptionToUI(worker);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if a worker has additional build actions due to god card powers (like Demeter)
+     * @param worker The worker to check
+     * @return true if additional build actions are available
+     */
+    private boolean checkForAdditionalBuildActions(Worker worker) {
+        // Clear current actions
+        worker.clearActions();
+
+        // We only check for additional builds if the player has moved and built
+        if (currentPlayer.hasMoved() && currentPlayer.hasBuilt()) {
+            // Apply god card powers to get additional actions
+            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(), gameEngine.getGameMap());
+
+            // Filter valid build actions
+            List<Location> validBuildLocations = new ArrayList<>();
+            for (Action action : worker.getActions()) {
+                if (action.getFunctionality() == ActionFunctionality.BUILD) {
+                    validBuildLocations.add(action.getLocation());
+                }
+            }
+
+            // If there are additional build actions available
+            if (!validBuildLocations.isEmpty()) {
+                usingGodPower = true;
+                waitingForMove = false;
+                activeWorker = worker;
+
+                // Add "Skip" option by adding a special action
+                worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+
+                gameDisplay.setValidBuildLocations(worker, validBuildLocations);
+                gameDisplay.setStatusMessage("God Power: Select a location for extra build (or click worker to skip)");
+
+                // Show the option to skip in the UI
+                addSkipOptionToUI(worker);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Add a visual indication and clickable option to skip using a god power
+     * @param worker The worker that can use the god power
+     */
+    private void addSkipOptionToUI(Worker worker) {
+        // Highlight the worker to indicate it can be clicked to skip
+        gameDisplay.highlightWorkerForSkip(worker);
+
+        // Alternatively, we could add a skip button to the UI
+        // This would need to be implemented in the InteractiveGameDisplay class
+    }
+
+    /**
+     * Helper function to determine if all {@link Action Actions} provided
+     * have the NONE {@link ActionFunctionality}
+     */
+    private boolean allNoneActionFunctionality(List<Action> actions) {
+        for (Action action : actions) {
+            if (action.getFunctionality() != ActionFunctionality.NONE) {
+                return false;
+            }
+        }
+        return actions.isEmpty() || true;
     }
 
     /**
@@ -344,12 +570,25 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      * @return List of valid move locations
      */
     private List<Location> getValidMoveLocations(Worker worker) {
-        List<Location> validLocations = new ArrayList<>();
+        List<Action> actions = new ArrayList<>();
         GameMap gameMap = gameEngine.getGameMap();
 
+        // Get basic move actions
         for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
             if (gameMap.canMoveToLocation(worker, location)) {
-                validLocations.add(location);
+                actions.add(new MoveAction(worker, location));
+            }
+        }
+
+        // Apply god card powers to modify available actions
+        godCardManager.modifyUserActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+
+        // Extract locations from the modified action list
+        List<Location> validLocations = new ArrayList<>();
+        for (Action action : actions) {
+            if (action.getFunctionality() == ActionFunctionality.MOVE) {
+                validLocations.add(action.getLocation());
             }
         }
 
@@ -362,12 +601,28 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      * @return List of valid build locations
      */
     private List<Location> getValidBuildLocations(Worker worker) {
-        List<Location> validLocations = new ArrayList<>();
+        List<Action> actions = new ArrayList<>();
         GameMap gameMap = gameEngine.getGameMap();
 
+        // Get basic build actions
         for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
-            if (gameMap.canBuildBuildingAtLocation(location) || gameMap.canBuildDomeAtLocation(location)) {
-                validLocations.add(location);
+            if (gameMap.canBuildBuildingAtLocation(location)) {
+                actions.add(new BuildAction(worker, location));
+            }
+            if (gameMap.canBuildDomeAtLocation(location)) {
+                actions.add(new BuildDomeAction(worker, location));
+            }
+        }
+
+        // Apply god card powers to modify available actions
+        godCardManager.modifyUserActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+
+        // Extract locations from the modified action list
+        List<Location> validLocations = new ArrayList<>();
+        for (Action action : actions) {
+            if (action.getFunctionality() == ActionFunctionality.BUILD) {
+                validLocations.add(action.getLocation());
             }
         }
 

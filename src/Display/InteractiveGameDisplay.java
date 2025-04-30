@@ -53,22 +53,22 @@ public class InteractiveGameDisplay extends JFrame {
         void onActionSelected(Worker worker, Location location, ActionFunctionality actionType);
     }
 
-/**
- * Constructor for InteractiveGameDisplay
- * @param gameMap The game map to display
- * @param players List of players in the game
- */
-public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
-    this.gameMap = gameMap;
-    this.players = players;
-    this.currentPlayer = players.get(0); // Default to first player
-    this.boardSize = gameMap.getMap().length;
-    this.validMoveLocations = new ArrayList<>();
-    this.validBuildLocations = new ArrayList<>();
+    /**
+     * Constructor for InteractiveGameDisplay
+     * @param gameMap The game map to display
+     * @param players List of players in the game
+     */
+    public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
+        this.gameMap = gameMap;
+        this.players = players;
+        this.currentPlayer = players.get(0); // Default to first player
+        this.boardSize = gameMap.getMap().length;
+        this.validMoveLocations = new ArrayList<>();
+        this.validBuildLocations = new ArrayList<>();
 
-    loadImages();
-    initializeUI();
-}
+        loadImages();
+        initializeUI();
+    }
 
     /**
      * Set callback for action selection
@@ -287,6 +287,7 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
         selectedWorker = null;
         validMoveLocations.clear();
         validBuildLocations.clear();
+        gamePanel.setSkipHighlightWorker(null);
 
         updateGodCardInfo();
         repaint();
@@ -300,6 +301,7 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
         this.selectedWorker = null;
         this.validMoveLocations = new ArrayList<>(locations);
         this.validBuildLocations.clear();
+        gamePanel.setSkipHighlightWorker(null);
         repaint();
     }
 
@@ -312,6 +314,7 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
         this.selectedWorker = worker;
         this.validMoveLocations = locations;
         this.validBuildLocations.clear();
+        gamePanel.setSkipHighlightWorker(null);
         repaint();
     }
 
@@ -324,7 +327,25 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
         this.selectedWorker = worker;
         this.validMoveLocations.clear();
         this.validBuildLocations = locations;
+        gamePanel.setSkipHighlightWorker(null);
         repaint();
+    }
+
+    /**
+     * Highlights a worker to indicate it can be clicked to skip using a god power
+     * @param worker The worker that can be clicked to skip
+     */
+    public void highlightWorkerForSkip(Worker worker) {
+        this.selectedWorker = worker;
+        Location workerLocation = gameMap.getWorkerLocation(worker);
+
+        if (workerLocation != null) {
+            // We'll use a special highlight for the skip option
+            // This will be drawn in the GamePanel class
+            gamePanel.setSkipHighlightWorker(worker);
+            setStatusMessage("Click the highlighted worker to skip using god power");
+            repaint();
+        }
     }
 
     /**
@@ -334,6 +355,7 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
         selectedWorker = null;
         validMoveLocations.clear();
         validBuildLocations.clear();
+        gamePanel.setSkipHighlightWorker(null);
         repaint();
     }
 
@@ -354,11 +376,21 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
      * Inner class that handles rendering the game board and user interaction
      */
     private class GamePanel extends JPanel implements MouseListener {
+        // Add this field to track the worker that can be clicked to skip
+        private Worker skipHighlightWorker = null;
 
         public GamePanel() {
             setPreferredSize(new Dimension(boardSize * tileSize, boardSize * tileSize));
             setBackground(new Color(200, 230, 255)); // Light blue background
             addMouseListener(this);
+        }
+
+        /**
+         * Set the worker that can be clicked to skip using a god power
+         * @param worker The worker to highlight for skipping
+         */
+        public void setSkipHighlightWorker(Worker worker) {
+            this.skipHighlightWorker = worker;
         }
 
         @Override
@@ -429,6 +461,23 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
                 if (workerLocation != null) {
                     g2d.setColor(new Color(255, 255, 0, 150)); // Semi-transparent yellow
                     g2d.fillRect(workerLocation.getX() * tileSize, workerLocation.getY() * tileSize, tileSize, tileSize);
+                }
+            }
+
+            // Highlight worker that can be clicked to skip god power
+            if (skipHighlightWorker != null) {
+                Location workerLocation = gameMap.getWorkerLocation(skipHighlightWorker);
+                if (workerLocation != null) {
+                    g2d.setColor(new Color(255, 50, 50, 150)); // Semi-transparent red
+                    g2d.setStroke(new BasicStroke(3));
+                    int x = workerLocation.getX() * tileSize;
+                    int y = workerLocation.getY() * tileSize;
+                    g2d.drawRect(x, y, tileSize, tileSize);
+
+                    // Draw a small "SKIP" label
+                    g2d.setColor(Color.WHITE);
+                    g2d.setFont(new Font("Arial", Font.BOLD, 12));
+                    g2d.drawString("SKIP", x + 5, y + 15);
                 }
             }
         }
@@ -574,10 +623,25 @@ public InteractiveGameDisplay(GameMap gameMap, ArrayList<Player> players) {
                     }
                 }
 
+                // Check if clicked on the highlighted "skip" worker
+                if (skipHighlightWorker != null) {
+                    Location skipWorkerLocation = gameMap.getWorkerLocation(skipHighlightWorker);
+                    if (skipWorkerLocation != null &&
+                            skipWorkerLocation.getX() == gridX &&
+                            skipWorkerLocation.getY() == gridY) {
+                        if (actionCallback != null) {
+                            // Send special "NONE" action type to indicate skipping
+                            actionCallback.onActionSelected(skipHighlightWorker, null, ActionFunctionality.NONE);
+                        }
+                        return;
+                    }
+                }
+
                 // If no valid locations are displayed, check if clicked on current player's worker
                 if (validMoveLocations.isEmpty() && validBuildLocations.isEmpty()) {
                     if (gameMap.locationHasWorker(clickedLocation)) {
-                        Worker clickedWorker = gameMap.getWorkerLocationBiMap().getObjectAtLocation(clickedLocation);
+                        // Changed this line to use the new method name from WorkerLocationBiMap
+                        Worker clickedWorker = gameMap.getWorkerLocationBiMap().getLocationWorker(clickedLocation);
 
                         // Check if the worker belongs to the current player
                         boolean isCurrentPlayerWorker = false;

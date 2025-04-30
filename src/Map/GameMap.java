@@ -13,7 +13,7 @@ public class GameMap {
     private Location[][] map;
     private final int width;
     private final int height;
-    private ObjectLocationBiMap<Worker, Location> workerLocationBiMap;
+    private WorkerLocationBiMap workerLocationBiMap;  // Changed to use WorkerLocationBiMap
     private ObjectLocationBiMap<Building, Location> buildingLocationBiMap;
 
     /**
@@ -23,7 +23,6 @@ public class GameMap {
      * @param width: the width of the map.
      * @param height: the height of the map.
      */
-
     public GameMap(int width, int height) {
         this.width = width;
         this.height = height;
@@ -35,7 +34,7 @@ public class GameMap {
             }
         }
 
-        workerLocationBiMap = new ObjectLocationBiMap<Worker, Location>();
+        workerLocationBiMap = new WorkerLocationBiMap();  // Changed to use WorkerLocationBiMap
         buildingLocationBiMap = new ObjectLocationBiMap<Building, Location>();
     }
 
@@ -73,16 +72,16 @@ public class GameMap {
      * @return The {@link Location} the worker is on.
      */
     public Location getWorkerLocation(Worker worker) {
-        return workerLocationBiMap.getObjectLocation(worker);
+        return workerLocationBiMap.getWorkerLocation(worker);  // Changed method name
     }
 
     /**
      * A function that checks if a {@link Location} has a {@link Worker} on it.
      * @param location: a {@link Location} object.
      * @return A boolean indicating whether the Location has a worker.
-      */
+     */
     public boolean locationHasWorker(Location location) {
-        return workerLocationBiMap.locationHasObject(location);
+        return workerLocationBiMap.locationHasWorker(location);  // Changed method name
     }
 
     /**
@@ -91,7 +90,7 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void addWorker(Worker worker, Location location) {
-        workerLocationBiMap.addObject(worker, location);
+        workerLocationBiMap.addWorker(worker, location);  // Changed method name
     }
 
     /**
@@ -100,7 +99,7 @@ public class GameMap {
      * @param newLocation an {@link Location} that the worker will move to.
      */
     public void moveWorker(Worker worker, Location newLocation) {
-        workerLocationBiMap.moveObject(worker, newLocation);
+        workerLocationBiMap.moveWorker(worker, newLocation);  // Changed method name
     }
 
     /**
@@ -108,7 +107,7 @@ public class GameMap {
      * @param worker an {@link Worker}.
      */
     public void removeWorker(Worker worker) {
-        workerLocationBiMap.removeObject(worker);
+        workerLocationBiMap.removeWorker(worker);  // Changed method name
     }
 
     /**
@@ -143,8 +142,6 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void buildBuilding(Location location) {
-        //TODO
-        //location.getBuilding().incrementLevel();
         if (!locationHasBuilding(location)) {
             buildingLocationBiMap.addObject(new Building(), location);
         }
@@ -228,7 +225,6 @@ public class GameMap {
         return false;
     }
 
-
     /**
      * A function that constructs a dome on a Building.
      * @param location an {@link Location}.
@@ -248,7 +244,7 @@ public class GameMap {
     }
 
     /**
-     * // A function that acts as a getter for this object's {@link GameMap#map}.
+     * A function that acts as a getter for this object's {@link GameMap#map}.
      * @return this object's {@link GameMap#map}
      */
     public Location[][] getMap() {
@@ -256,15 +252,15 @@ public class GameMap {
     }
 
     /**
-     * // A function that acts as a getter for this object's {@link GameMap#workerLocationBiMap}.
+     * A function that acts as a getter for this object's {@link GameMap#workerLocationBiMap}.
      * @return this object's {@link GameMap#workerLocationBiMap}
      */
-    public ObjectLocationBiMap<Worker, Location> getWorkerLocationBiMap() {
+    public WorkerLocationBiMap getWorkerLocationBiMap() {  // Changed return type
         return workerLocationBiMap;
     }
 
     /**
-     * // A function that acts as a getter for this object's {@link GameMap#buildingLocationBiMap}.
+     * A function that acts as a getter for this object's {@link GameMap#buildingLocationBiMap}.
      * @return this object's {@link GameMap#buildingLocationBiMap}
      */
     public ObjectLocationBiMap<Building, Location> getBuildingLocationBiMap() {
@@ -294,7 +290,6 @@ public class GameMap {
                 builder.append("\n");
             }
         }
-
 
         return builder.toString();
     }
