@@ -1,8 +1,6 @@
 package Display;
-import javax.swing.*;
 import Actions.Action;
-import Map.GameMap;
-import Player.Worker;
+import Actions.ActionFunctionality;
 
 import java.awt.event.MouseEvent;
 
@@ -10,19 +8,19 @@ import java.awt.event.MouseListener;
 
 public class WorkerAction implements MouseListener {
     private final Action action;
-    private final Worker worker;
-    private final GameMap map;
     private final DisplayLocation locationDisplay;
-    public WorkerAction(GameMap map, Worker worker, Action action,DisplayLocation locationDisplay) {
-        this.map = map;
-        this.worker = worker;
+    public WorkerAction(Action action,DisplayLocation locationDisplay) {
         this.action = action;
         this.locationDisplay = locationDisplay;
     }
 
     public void mouseClicked(MouseEvent e){
         //pass action to game display
-        this.locationDisplay.selectAction((this.action));
+        if (e.getButton() == MouseEvent.BUTTON1 && action.getFunctionality() == ActionFunctionality.MOVE) {
+            this.locationDisplay.selectAction((this.action));
+        } else if (e.getButton() == MouseEvent.BUTTON2 && action.getFunctionality() == ActionFunctionality.BUILD) {
+            this.locationDisplay.selectAction((this.action));
+        }
     }
 
     @Override

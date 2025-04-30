@@ -107,7 +107,7 @@ public class DisplayLocation implements DisplayElement {
             List<Action> actions = selectedWorker.getActions();
             for (Action action : actions) {
                 if (action.getLocation() == this.location) {
-                    this.panel.addMouseListener(new WorkerAction(this.map,this.selectedWorker,action,this));
+                    this.panel.addMouseListener(new WorkerAction(action,this));
                     //somehow indicate availabe action
                     this.panel.setBorder(BorderFactory.createLineBorder(Color.green));
                 }
