@@ -15,6 +15,7 @@ public class PlayerInfo implements DisplayElement{
     public PlayerInfo(ArrayList<Player> players) {
         this.panel = new JPanel(new GridLayout(players.size(),1));
         this.players = players;
+        this.setPanel();
     }
     private void loadImages() {
         for (String ref : this.playerRefs) {
@@ -33,7 +34,7 @@ public class PlayerInfo implements DisplayElement{
     }
     private JPanel getPlayerPanel(Player player,int num) {
         JPanel playerPanel = new JPanel(new GridLayout(3,1));
-        playerPanel.add(new JLabel(": " + String.valueOf(num)));
+        playerPanel.add(new JLabel("Player: " + String.valueOf(num)));
         playerPanel.add(new JLabel("God: " + player.getGodCard().getName()));
         //playerPanel.add(new JLabel(new ImageIcon(this.playerIcons[num-1])));
         return playerPanel;

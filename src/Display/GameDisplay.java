@@ -5,9 +5,12 @@ import Player.Player;
 import Player.Worker;
 import Actions.Action;
 
+import Actions.ActionFunctionality;
+
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
+import java.util.List;
 
 public class GameDisplay {
     private final JFrame mainWindow = new JFrame("Santorini");
@@ -22,7 +25,7 @@ public class GameDisplay {
     private Action selectedAction;
 
     public GameDisplay() {
-        this.showCreateGame();
+
     }
 
     public void setPlayerMap(GameMap map, ArrayList<Player> players) {
@@ -46,11 +49,7 @@ public class GameDisplay {
         return this.actionSelected;
     }
 
-    //public Action selectAction() {
-        //Action selectedAction = null;
 
-        //return selectedAction;
-    //}
 
     public void showCreateGame() {
 
@@ -91,11 +90,48 @@ public class GameDisplay {
     }
 
     private void setMainScreen() {
-        this.mainPanel = this.mapDisplay.getPanel();
+        this.setInstructionPanel();
+        this.mainPanel = this.instructionPanel;
     }
 
     public void refresh() {
         this.mapDisplay.refresh();
+    }
+
+    private int getPlayerTurn() {
+        int playerNum = 0;
+        for (Player player : this.players) {
+            boolean hasAction = !player.getAllWorkerActions().isEmpty();
+            if (hasAction) {
+                System.out.println(playerNum);
+                break;
+            } else {
+                playerNum += 1;
+            }
+        }
+        System.out.println(playerNum);
+        return playerNum;
+    }
+
+    private String getActionFuncs() {
+        int playerNum = this.getPlayerTurn();
+        StringBuilder result = new StringBuilder();
+        List<Action> actions = this.players.get(playerNum-2).getAllWorkerActions();
+        for (ActionFunctionality func: ActionFunctionality.values()) {
+            for(Action action : actions) {
+                if (action.getFunctionality()==func) {
+                   result.append(func);
+                   result.append("/");
+                   break;
+                }
+            }
+        }
+        return result.toString();
+    }
+
+    private void setInstructionPanel() {
+        this.instructionPanel = new JPanel();
+        this.instructionPanel.add(new JLabel("player: " + String.valueOf(this.getPlayerTurn()) + " "));
     }
 
     private void refreshPlayerInfo(){
@@ -107,6 +143,7 @@ public class GameDisplay {
 
     private void refreshInstruction() {
         this.instructionPanel.removeAll();
+        this.setInstructionPanel();
         this.instructionPanel.repaint();
         this.instructionPanel.revalidate();
     }
