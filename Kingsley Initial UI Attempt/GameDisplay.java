@@ -91,7 +91,7 @@ public class GameDisplay {
 
     private void setMainScreen() {
         this.setInstructionPanel();
-        this.mainPanel = this.instructionPanel;
+        this.mainPanel = this.mapDisplay.getPanel();
     }
 
     public void refresh() {
@@ -99,17 +99,15 @@ public class GameDisplay {
     }
 
     private int getPlayerTurn() {
-        int playerNum = 0;
+        int playerNum = 1;
         for (Player player : this.players) {
-            boolean hasAction = !player.getAllWorkerActions().isEmpty();
-            if (hasAction) {
-                System.out.println(playerNum);
+            int hasAction = player.getAllWorkerActions().size();
+            if (hasAction > 0) {
                 break;
             } else {
                 playerNum += 1;
             }
         }
-        System.out.println(playerNum);
         return playerNum;
     }
 
