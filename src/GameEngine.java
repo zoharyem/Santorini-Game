@@ -58,7 +58,7 @@ public class GameEngine {
 
         players = new ArrayList<>();
 
-        for (int i = 0; i < NUM_PLAYERS; i++) {
+        for (int i = 0; i < NUM_PLAYERS; i++) { // todo maybe overkill but could move this into player to remove dependency on worker?
             players.add(new Player());
             for (int j = 0; j < NUM_WORKERS; j++) {
                 Worker worker = new Worker();
@@ -181,7 +181,7 @@ public class GameEngine {
      * else it will do nothing
      * @param player The {@link Player} whose {@link Worker Workers} will have {@link Action Actions} added
      */
-    private void addActionsToWorkers(Player player) {
+    private void addActionsToWorkers(Player player) { // todo possibly move into player
         if (!player.hasMoved()) {
             for (Worker worker : player.getWorkers()) {
                 List<Action> workerMoveAction = getMoveActions(worker);
