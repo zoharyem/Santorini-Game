@@ -27,6 +27,7 @@ public class GameEngine {
     private final int x;
     private final int y;
     private GodCardManager godCardManager;
+    private Worker selectedWorker;
     private final Random rand =  new Random();
 
     /**
@@ -163,6 +164,7 @@ public class GameEngine {
      * @param player The {@link Player} who is currently having their turn
      */
     private void resetPlayerTurnStart(Player player) {
+        selectedWorker = null;
         player.reset();
         godCardManager.resetGodCard(player);
     }
@@ -182,9 +184,16 @@ public class GameEngine {
                 worker.addActions(workerMoveAction);
             }
         } else if (!player.hasBuilt()) {
-            for (Worker worker : player.getWorkers()) {
-                List<Action> workerBuildAction = getBuildActions(worker);
-                worker.addActions(workerBuildAction);
+            if (selectedWorker != null) {
+                List<Action> workerBuildAction = getBuildActions(selectedWorker);
+                selectedWorker.addActions(workerBuildAction);
+            } else {
+                // Failsafe, in case a GodCard sets "hasMoved" in "player"
+                // to true, then both Workers could build
+                for (Worker worker : player.getWorkers()) {
+                    List<Action> workerBuildAction = getBuildActions(worker);
+                    worker.addActions(workerBuildAction);
+                }
             }
         }
     }
@@ -212,6 +221,11 @@ public class GameEngine {
 
         // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
+
+        // Assumed that if "selectedWorker" is already set
+        // there should be no way to select an Action
+        // that doesn't have that Worker
+        selectedWorker = selectedAction.getWorker();
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);
         godCardManager.updateEnemyActionHistory(player, selectedAction, map);
