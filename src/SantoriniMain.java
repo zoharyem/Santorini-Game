@@ -13,8 +13,12 @@ public class SantoriniMain {
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
+        TitlePage titlePage = new TitlePage();
+        titlePage.waitToPlay();
+
         // Use the Event Dispatch Thread for all Swing operations
         SwingUtilities.invokeLater(() -> {
+
             // Create the game engine with a 5x5 board
             GameEngine gameEngine = new GameEngine(5, 5);
 
