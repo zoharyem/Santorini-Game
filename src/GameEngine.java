@@ -124,6 +124,7 @@ public class GameEngine {
 
             for (Worker worker : player.getWorkers()) {
                 godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
+                setWinGame(worker);
                 godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
 
@@ -212,7 +213,6 @@ public class GameEngine {
         // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
-        setWinGame(player);
         godCardManager.updateUserActionHistory(player, selectedAction, map);
         godCardManager.updateEnemyActionHistory(player, selectedAction, map);
 
@@ -230,25 +230,28 @@ public class GameEngine {
     }
 
     /**
-     * Function to set whether every {@link Action} of a {@link Player Player's}
-     * {@link Worker Workers} would win the game
-     * @param player {@link Player} to set, they would be currently having their turn
+     * Function to set whether every {@link Action} of a
+     * {@link Worker Worker} would win the game
+     * @param worker {@link Worker} to set
      */
-    private void setWinGame(Player player) {
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                Building workerBuilding = map.getBuildingAtLocation(map.getWorkerLocation(worker));
-                Building targetBuilding = map.getBuildingAtLocation(action.getLocation());
-                // "workerBuilding" and "targetBuilding" can be null
-                // if there are no Buildings at those Locations
-                if (workerBuilding != null && targetBuilding != null &&
-                        action.getFunctionality() == ActionFunctionality.MOVE &&
-                        workerBuilding.getLevel() == (LevelLimits.MAXIMUM_LEVEL - 1) &&
-                        targetBuilding.getLevel() == LevelLimits.MAXIMUM_LEVEL) {
-                    // If "action" causes the "worker" to move from LevelLimits.MAXIMUM_LEVEL - 1
-                    // up to LevelLimits.MAXIMUM_LEVEL, it wins the game
-                    action.setWinsGame(true);
-                }
+    private void setWinGame(Worker worker) {
+        Building workerBuilding = map.getBuildingAtLocation(map.getWorkerLocation(worker));
+        int workerLevel = LevelLimits.MINIMUM_LEVEL;
+        if (workerBuilding != null) {
+            workerLevel = workerBuilding.getLevel();
+        }
+
+        for (Action action : worker.getActions()) {
+            Building targetBuilding = map.getBuildingAtLocation(action.getLocation());
+            // "targetBuilding" can be null
+            // if there is no Building at that Locations
+            if (workerBuilding != null && targetBuilding != null &&
+                    action.getFunctionality() == ActionFunctionality.MOVE &&
+                    workerLevel < LevelLimits.MAXIMUM_LEVEL &&
+                    targetBuilding.getLevel() == LevelLimits.MAXIMUM_LEVEL) {
+                // If "action" causes the "worker" to move from <LevelLimits.MAXIMUM_LEVEL
+                // up to LevelLimits.MAXIMUM_LEVEL, it wins the game
+                action.setWinsGame(true);
             }
         }
     }
@@ -326,8 +329,8 @@ public class GameEngine {
 
     public void test() {
         System.out.println(players.get(0).getGodCard().getName());
-        map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
-        map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
+        //map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
+        //map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
 
         playTurn(players.get(0));
 
