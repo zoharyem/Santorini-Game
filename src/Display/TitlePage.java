@@ -7,14 +7,24 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
+
+/**
+ * Title Page upon starting application.
+ */
 public class TitlePage {
+    //when true continue to the game
     private boolean toPlay = false;
     private final JFrame titlePage = new JFrame("Title Page");
-
+    /**
+     * Constructor for TitlePage
+     */
     public TitlePage() {
         this.setPage();
     }
 
+    /**
+     * set the title page
+     */
     private void setPage() {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -31,11 +41,14 @@ public class TitlePage {
                 System.exit(0);
             }
         });
-        this.titlePage.setSize(600,600);
+        this.titlePage.setSize(400,200);
         this.titlePage.add(panel);
         this.titlePage.setVisible(true);
     }
 
+    /**
+     * hold game loop until user clicks the play button
+     */
     public void waitToPlay() {
         while (!this.toPlay) {
             //printing to console makes this work.
@@ -44,10 +57,16 @@ public class TitlePage {
         this.titlePage.setVisible(false);
     }
 
+    /**
+     * setter for toPlay
+     */
     public void play() {
         this.toPlay = true;
     }
 
+    /**
+     * listener class for the play button that calls the play() method.
+     */
     private static class playListener implements ActionListener {
         private final TitlePage page;
         public playListener(TitlePage page) {
