@@ -14,6 +14,7 @@ import Display.GameDisplay;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Class representing the GameEngine that
@@ -129,7 +130,7 @@ public class GameEngine {
 
             for (Worker worker : player.getWorkers()) {
                 godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
-                setWinGame(worker);
+                setWinGame(player, worker);
                 godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
             this.disp.refresh();
@@ -236,8 +237,8 @@ public class GameEngine {
 
         selectedAction.execute(map);
 
-        if (selectedAction.isWinsGame()) {
-            winGame(player);
+        if (!selectedAction.getWinners().isEmpty()) {
+            winGame(selectedAction.getWinners());
         }
     }
 
@@ -246,7 +247,7 @@ public class GameEngine {
      * {@link Worker Worker} would win the game
      * @param worker {@link Worker} to set
      */
-    private void setWinGame(Worker worker) {
+    private void setWinGame(Player player, Worker worker) {
         Building workerBuilding = map.getBuildingAtLocation(map.getWorkerLocation(worker));
         int workerLevel = LevelLimits.MINIMUM_LEVEL;
         if (workerBuilding != null) {
@@ -263,17 +264,27 @@ public class GameEngine {
                     targetBuilding.getLevel() == LevelLimits.MAXIMUM_LEVEL) {
                 // If "action" causes the "worker" to move from <LevelLimits.MAXIMUM_LEVEL
                 // up to LevelLimits.MAXIMUM_LEVEL, it wins the game
-                action.setWinsGame(true);
+                action.addWinner(player);
             }
         }
     }
 
     /**
-     * Function called when a {@link Player} wins the game
-     * @param winner {@link Player} that won
+     * Function called when an {@link Action} causes
+     * a {@link Player Player(s)} to win the game
+     * @param winners Set of all {@link Player Players} that will win
      */
-    private void winGame(Player winner) {
-
+    private void winGame(Set<Player> winners) {
+        if (winners.size() > 1) {
+            // Multiple winners, draw
+            // TODO
+        } else if (winners.size() == 1) {
+            // One winner
+            // TODO
+        } else {
+            // "winners.size()" == 0, should not be possible
+            throw new IllegalArgumentException("Winners set is empty");
+        }
     }
 
     /**
