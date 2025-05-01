@@ -30,6 +30,9 @@ public class ObjectLocationBiMap<O, L extends Location> {
      * @throws IllegalArgumentException when either of the inputs are already in this bimap
      */
     public void addObject(O object, L location) {
+        if (object == null || location == null) {
+            throw new IllegalArgumentException("Entries cannot be null");
+        }
         if (objectToLocationMap.containsKey(object)) {
             throw new IllegalArgumentException(object + " already in the bimap");
         }

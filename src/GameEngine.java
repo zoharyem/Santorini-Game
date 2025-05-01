@@ -9,6 +9,7 @@ import Map.LevelLimits;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import Display.GameDisplay;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +29,7 @@ public class GameEngine {
     private final int y;
     private GodCardManager godCardManager;
     private final Random rand =  new Random();
+    private GameDisplay disp = new GameDisplay();
 
     /**
      * Constructor for the GameEngine
@@ -74,6 +76,7 @@ public class GameEngine {
 
         godCardManager = GodCardManager.getInstance();
         assignGodCards();
+        this.disp.setPlayerMap(this.map,this.players);
     }
 
     /**
@@ -98,6 +101,7 @@ public class GameEngine {
      * Will loop through each {@link Player} and allow them to take their turn
      */
     public void run() {
+        this.disp.showMainScreen();
         for (Player player : players) {
             playTurn(player);
 
@@ -114,10 +118,10 @@ public class GameEngine {
      */
     private void playTurn(Player player) {
         resetPlayerTurnStart(player);
-
         System.out.println(map);
 
         do {
+            this.disp.refresh();
             clearPlayerWorkerActions(player);
 
             addActionsToWorkers(player);
@@ -126,7 +130,7 @@ public class GameEngine {
                 godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
                 godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
-
+            this.disp.refresh();
             if (!player.getAllWorkerActions().isEmpty()) {
                 playerSelectAction(player);
                 System.out.println(map);
@@ -202,15 +206,9 @@ public class GameEngine {
             return;
         }
 
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                System.out.println(action.toString());
-            }
-            System.out.println();
-        }
-
         // TODO
-        Action selectedAction = player.getWorkers().get(0).getActions().get(0);
+        Action selectedAction = this.disp.waitForSelection();
+
 
         setWinGame(player);
         godCardManager.updateUserActionHistory(player, selectedAction, map);
