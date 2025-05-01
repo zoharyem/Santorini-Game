@@ -1,7 +1,5 @@
 package GodCards;
 
-import Actions.Action;
-import Map.GameMap;
 import Player.Player;
 
 /**

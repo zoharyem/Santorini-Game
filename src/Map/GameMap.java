@@ -39,6 +39,14 @@ public class GameMap {
         buildingLocationBiMap = new ObjectLocationBiMap<Building, Location>();
     }
 
+    public int getWidth() {
+        return this.width;
+    }
+
+    public int getHeight() {
+        return this.height;
+    }
+
     /**
      * A function that returns the adjacent {@link Location}s to a given {@link Location}.
      * @param location: an {@link Location}.
@@ -74,6 +82,15 @@ public class GameMap {
      */
     public Location getWorkerLocation(Worker worker) {
         return workerLocationBiMap.getObjectLocation(worker);
+    }
+
+    /**
+     * A function that returns the {@link Worker} at a location.
+     * @param location: a {@link Location} object.
+     * @return The {@link Worker} the worker at the location.
+     */
+    public Worker getLocationWorker(Location location) {
+        return workerLocationBiMap.getObjectAtLocation(location);
     }
 
     /**
@@ -178,7 +195,10 @@ public class GameMap {
     public boolean canMoveToLocation(Worker worker, Location location) {
         boolean workerCanMove = true;
         if (locationHasBuilding(location)) {
-            int workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
+            int workerLevel = LevelLimits.MINIMUM_LEVEL;
+            if (locationHasBuilding(getWorkerLocation(worker))) {
+                workerLevel = getBuildingAtLocation(getWorkerLocation(worker)).getLevel();
+            }
             Building moveLocationBuilding = getBuildingAtLocation(location);
 
             workerCanMove = !moveLocationBuilding.getHasDome() && (moveLocationBuilding.getLevel() <= workerLevel || (moveLocationBuilding.getLevel() - 1) == workerLevel);

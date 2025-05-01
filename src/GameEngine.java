@@ -1,12 +1,19 @@
 import Actions.*;
-import GodCards.*;
+import GodCards.Artemis;
+import GodCards.Demeter;
 import GodCards.GodCard;
+import GodCards.GodCardManager;
+import Map.Building;
 import Map.GameMap;
+import Map.LevelLimits;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import Display.GameDisplay;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * Class representing the GameEngine that
@@ -21,7 +28,9 @@ public class GameEngine {
     private final int x;
     private final int y;
     private GodCardManager godCardManager;
+    private Worker selectedWorker;
     private final Random rand =  new Random();
+    private GameDisplay disp = new GameDisplay();
 
     /**
      * Constructor for the GameEngine
@@ -67,7 +76,25 @@ public class GameEngine {
         }
 
         godCardManager = GodCardManager.getInstance();
-        godCardManager.assignGodCards(this.players);
+        assignGodCards();
+        this.disp.setPlayerMap(this.map,this.players);
+    }
+
+    /**
+     * A function that randomly assigns each {@link Player}'s {@link GodCard}s.
+     */
+    private void assignGodCards() {
+        List<GodCard> godCards = new ArrayList<>();
+        godCards.add(new Artemis());
+        godCards.add(new Demeter());
+
+        int randomNum;
+        for(Player player: this.players) {
+            randomNum = rand.nextInt((godCards.size()));
+            player.setGodCard(godCards.get(randomNum));
+            godCards.get(randomNum).setPlayer(player);
+            godCards.remove(randomNum);
+        }
     }
 
     /**
@@ -75,6 +102,7 @@ public class GameEngine {
      * Will loop through each {@link Player} and allow them to take their turn
      */
     public void run() {
+        this.disp.showMainScreen();
         for (Player player : players) {
             playTurn(player);
 
@@ -91,19 +119,20 @@ public class GameEngine {
      */
     private void playTurn(Player player) {
         resetPlayerTurnStart(player);
-
         System.out.println(map);
 
         do {
+            this.disp.refresh();
             clearPlayerWorkerActions(player);
 
             addActionsToWorkers(player);
 
             for (Worker worker : player.getWorkers()) {
                 godCardManager.modifyUserActionList(player, worker, worker.getActions(), map);
+                setWinGame(worker);
                 godCardManager.modifyEnemyActionList(player, worker, worker.getActions(), map);
             }
-
+            this.disp.refresh();
             if (!player.getAllWorkerActions().isEmpty()) {
                 playerSelectAction(player);
                 System.out.println(map);
@@ -139,6 +168,7 @@ public class GameEngine {
      * @param player The {@link Player} who is currently having their turn
      */
     private void resetPlayerTurnStart(Player player) {
+        selectedWorker = null;
         player.reset();
         godCardManager.resetGodCard(player);
     }
@@ -158,9 +188,16 @@ public class GameEngine {
                 worker.addActions(workerMoveAction);
             }
         } else if (!player.hasBuilt()) {
-            for (Worker worker : player.getWorkers()) {
-                List<Action> workerBuildAction = getBuildActions(worker);
-                worker.addActions(workerBuildAction);
+            if (selectedWorker != null) {
+                List<Action> workerBuildAction = getBuildActions(selectedWorker);
+                selectedWorker.addActions(workerBuildAction);
+            } else {
+                // Failsafe, in case a GodCard sets "hasMoved" in "player"
+                // to true, then both Workers could build
+                for (Worker worker : player.getWorkers()) {
+                    List<Action> workerBuildAction = getBuildActions(worker);
+                    worker.addActions(workerBuildAction);
+                }
             }
         }
     }
@@ -179,15 +216,14 @@ public class GameEngine {
             return;
         }
 
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                System.out.println(action.toString());
-            }
-            System.out.println();
-        }
-
         // TODO
-        Action selectedAction = player.getWorkers().get(0).getActions().get(0);
+        Action selectedAction = this.disp.waitForSelection();
+
+
+        // Assumed that if "selectedWorker" is already set
+        // there should be no way to select an Action
+        // that doesn't have that Worker
+        selectedWorker = selectedAction.getWorker();
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);
         godCardManager.updateEnemyActionHistory(player, selectedAction, map);
@@ -201,8 +237,43 @@ public class GameEngine {
         selectedAction.execute(map);
 
         if (selectedAction.isWinsGame()) {
-            // TODO
+            winGame(player);
         }
+    }
+
+    /**
+     * Function to set whether every {@link Action} of a
+     * {@link Worker Worker} would win the game
+     * @param worker {@link Worker} to set
+     */
+    private void setWinGame(Worker worker) {
+        Building workerBuilding = map.getBuildingAtLocation(map.getWorkerLocation(worker));
+        int workerLevel = LevelLimits.MINIMUM_LEVEL;
+        if (workerBuilding != null) {
+            workerLevel = workerBuilding.getLevel();
+        }
+
+        for (Action action : worker.getActions()) {
+            Building targetBuilding = map.getBuildingAtLocation(action.getLocation());
+            // "targetBuilding" can be null
+            // if there is no Building at that Locations
+            if (workerBuilding != null && targetBuilding != null &&
+                    action.getFunctionality() == ActionFunctionality.MOVE &&
+                    workerLevel < LevelLimits.MAXIMUM_LEVEL &&
+                    targetBuilding.getLevel() == LevelLimits.MAXIMUM_LEVEL) {
+                // If "action" causes the "worker" to move from <LevelLimits.MAXIMUM_LEVEL
+                // up to LevelLimits.MAXIMUM_LEVEL, it wins the game
+                action.setWinsGame(true);
+            }
+        }
+    }
+
+    /**
+     * Function called when a {@link Player} wins the game
+     * @param winner {@link Player} that won
+     */
+    private void winGame(Player winner) {
+
     }
 
     /**
@@ -270,8 +341,8 @@ public class GameEngine {
 
     public void test() {
         System.out.println(players.get(0).getGodCard().getName());
-        map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
-        map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
+        //map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
+        //map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
 
         playTurn(players.get(0));
 
