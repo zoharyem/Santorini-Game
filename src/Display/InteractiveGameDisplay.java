@@ -167,8 +167,8 @@ public class InteractiveGameDisplay extends JFrame {
         add(infoPanel, BorderLayout.EAST);
 
         // Set window size
-        int windowWidth = boardSize * tileSize + 300; // 300px for info panel
-        int windowHeight = boardSize * tileSize;
+        int windowWidth = boardSize * tileSize + 315; // 300px for info panel
+        int windowHeight = boardSize * tileSize + 35;
         setSize(windowWidth, windowHeight);
         setLocationRelativeTo(null); // Center on screen
         setVisible(true);
@@ -378,9 +378,11 @@ public class InteractiveGameDisplay extends JFrame {
     private class GamePanel extends JPanel implements MouseListener {
         // Add this field to track the worker that can be clicked to skip
         private Worker skipHighlightWorker = null;
+        private int tileHeight;
+        private int tileWidth;
 
         public GamePanel() {
-            setPreferredSize(new Dimension(boardSize * tileSize, boardSize * tileSize));
+            //setPreferredSize(new Dimension(boardSize * tileSize, boardSize * tileSize));
             setBackground(new Color(200, 230, 255)); // Light blue background
             addMouseListener(this);
         }
@@ -396,6 +398,11 @@ public class InteractiveGameDisplay extends JFrame {
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
+            //set tile size based off available space
+            Dimension tileDimension = this.getSize();
+            this.tileHeight = tileDimension.height/boardSize;
+            this.tileWidth = tileDimension.width/boardSize;
+
             Graphics2D g2d = (Graphics2D) g;
 
             // Enable anti-aliasing
@@ -424,12 +431,12 @@ public class InteractiveGameDisplay extends JFrame {
                 for (int y = 0; y < boardSize; y++) {
                     // Draw cell background
                     g2d.setColor(new Color(230, 240, 255)); // Light blue
-                    g2d.fillRect(x * tileSize, y * tileSize, tileSize, tileSize);
+                    g2d.fillRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth, this.tileHeight);
 
                     // Draw cell border
                     g2d.setColor(Color.BLACK);
                     g2d.setStroke(new BasicStroke(1));
-                    g2d.drawRect(x * tileSize, y * tileSize, tileSize, tileSize);
+                    g2d.drawRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
         }
@@ -443,7 +450,7 @@ public class InteractiveGameDisplay extends JFrame {
             if (!validMoveLocations.isEmpty()) {
                 g2d.setColor(new Color(100, 255, 100, 100)); // Semi-transparent green
                 for (Location location : validMoveLocations) {
-                    g2d.fillRect(location.getX() * tileSize, location.getY() * tileSize, tileSize, tileSize);
+                    g2d.fillRect(location.getX() * this.tileWidth, location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
 
@@ -451,7 +458,7 @@ public class InteractiveGameDisplay extends JFrame {
             if (!validBuildLocations.isEmpty()) {
                 g2d.setColor(new Color(255, 200, 100, 100)); // Semi-transparent orange
                 for (Location location : validBuildLocations) {
-                    g2d.fillRect(location.getX() * tileSize, location.getY() * tileSize, tileSize, tileSize);
+                    g2d.fillRect(location.getX() * this.tileWidth, location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
 
@@ -460,7 +467,7 @@ public class InteractiveGameDisplay extends JFrame {
                 Location workerLocation = gameMap.getWorkerLocation(selectedWorker);
                 if (workerLocation != null) {
                     g2d.setColor(new Color(255, 255, 0, 150)); // Semi-transparent yellow
-                    g2d.fillRect(workerLocation.getX() * tileSize, workerLocation.getY() * tileSize, tileSize, tileSize);
+                    g2d.fillRect(workerLocation.getX() * this.tileWidth, workerLocation.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
         }
@@ -488,9 +495,9 @@ public class InteractiveGameDisplay extends JFrame {
                 if (workerLocation != null) {
                     g2d.setColor(new Color(255, 50, 50, 150)); // Semi-transparent red
                     g2d.setStroke(new BasicStroke(3));
-                    int x = workerLocation.getX() * tileSize;
-                    int y = workerLocation.getY() * tileSize;
-                    g2d.drawRect(x, y, tileSize, tileSize);
+                    int x = workerLocation.getX() * this.tileWidth;
+                    int y = workerLocation.getY() * this.tileHeight;
+                    g2d.drawRect(x, y, this.tileWidth, this.tileHeight);
 
                     // Draw a small "SKIP" label
                     g2d.setColor(Color.WHITE);
@@ -510,32 +517,31 @@ public class InteractiveGameDisplay extends JFrame {
         private void drawBuildingAtLocation(Graphics2D g2d, Building building, int x, int y) {
             int level = building.getLevel();
             boolean hasDome = building.getHasDome();
-
             // Calculate position
-            int xPos = x * tileSize;
-            int yPos = y * tileSize;
+            int xPos = x * this.tileWidth;
+            int yPos = y * this.tileHeight;
 
             // Draw building levels as stacked elements
             // Important: Draw EVERY level image for buildings, don't use switch/case
 
             // First level (always draw if building exists with level >= 1)
             if (level >= 1) {
-                g2d.drawImage(level1Image, xPos, yPos, tileSize, tileSize, null);
+                g2d.drawImage(level1Image, xPos, yPos, this.tileWidth, this.tileHeight, null);
             }
 
             // Second level (draw if level >= 2)
             if (level >= 2) {
-                g2d.drawImage(level2Image, xPos, yPos, tileSize, tileSize, null);
+                g2d.drawImage(level2Image, xPos, yPos, this.tileWidth, this.tileHeight, null);
             }
 
             // Third level (draw if level = 3)
             if (level >= 3) {
-                g2d.drawImage(level3Image, xPos, yPos, tileSize, tileSize, null);
+                g2d.drawImage(level3Image, xPos, yPos, this.tileWidth, this.tileHeight, null);
             }
 
             // Draw dome if present (always on top)
             if (hasDome) {
-                g2d.drawImage(domeImage, xPos, yPos, tileSize, tileSize, null);
+                g2d.drawImage(domeImage, xPos, yPos, this.tileWidth, this.tileHeight, null);
             }
         }
 
@@ -558,9 +564,9 @@ public class InteractiveGameDisplay extends JFrame {
                         int y = location.getY();
 
                         // Calculate worker size (60% of tile size)
-                        int workerSize = (int)(tileSize * 0.6);
-                        int xPos = x * tileSize + (tileSize - workerSize) / 2;
-                        int yPos = y * tileSize + (tileSize - workerSize) / 2;
+                        int workerSize = (int)(this.tileWidth * 0.6);
+                        int xPos = x * this.tileWidth + (this.tileWidth - workerSize) / 2;
+                        int yPos = y * this.tileHeight + (this.tileHeight - workerSize) / 2;
 
                         // Draw worker image
                         g2d.drawImage(workerImages[i % workerImages.length],
@@ -583,8 +589,8 @@ public class InteractiveGameDisplay extends JFrame {
         @Override
         public void mouseClicked(MouseEvent e) {
             // Convert mouse coordinates to grid coordinates
-            int gridX = e.getX() / tileSize;
-            int gridY = e.getY() / tileSize;
+            int gridX = e.getX() / this.tileWidth;
+            int gridY = e.getY() / this.tileHeight;
 
             // Make sure coordinates are within bounds
             if (gridX >= 0 && gridX < boardSize && gridY >= 0 && gridY < boardSize) {
