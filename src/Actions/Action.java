@@ -15,7 +15,7 @@ import java.util.Set;
 public abstract class Action {
     protected Worker worker;
     protected Location location;
-    private Set<Player> winners;    // Set allows for >1 Player to "win" from this Action
+    protected Set<Player> winners;    // Set allows for >1 Player to "win" from this Action
     protected ActionFunctionality functionality;
 
     /**
