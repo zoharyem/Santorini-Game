@@ -463,23 +463,6 @@ public class InteractiveGameDisplay extends JFrame {
                     g2d.fillRect(workerLocation.getX() * tileSize, workerLocation.getY() * tileSize, tileSize, tileSize);
                 }
             }
-
-            // Highlight worker that can be clicked to skip god power
-            if (skipHighlightWorker != null) {
-                Location workerLocation = gameMap.getWorkerLocation(skipHighlightWorker);
-                if (workerLocation != null) {
-                    g2d.setColor(new Color(255, 50, 50, 150)); // Semi-transparent red
-                    g2d.setStroke(new BasicStroke(3));
-                    int x = workerLocation.getX() * tileSize;
-                    int y = workerLocation.getY() * tileSize;
-                    g2d.drawRect(x, y, tileSize, tileSize);
-
-                    // Draw a small "SKIP" label
-                    g2d.setColor(Color.WHITE);
-                    g2d.setFont(new Font("Arial", Font.BOLD, 12));
-                    g2d.drawString("SKIP", x + 5, y + 15);
-                }
-            }
         }
 
         /**
@@ -497,6 +480,22 @@ public class InteractiveGameDisplay extends JFrame {
                         Building building = gameMap.getBuildingAtLocation(location);
                         drawBuildingAtLocation(g2d, building, x, y);
                     }
+                }
+            }
+            // Highlight worker that can be clicked to skip god power
+            if (skipHighlightWorker != null) {
+                Location workerLocation = gameMap.getWorkerLocation(skipHighlightWorker);
+                if (workerLocation != null) {
+                    g2d.setColor(new Color(255, 50, 50, 150)); // Semi-transparent red
+                    g2d.setStroke(new BasicStroke(3));
+                    int x = workerLocation.getX() * tileSize;
+                    int y = workerLocation.getY() * tileSize;
+                    g2d.drawRect(x, y, tileSize, tileSize);
+
+                    // Draw a small "SKIP" label
+                    g2d.setColor(Color.WHITE);
+                    g2d.setFont(new Font("Arial", Font.BOLD, 12));
+                    g2d.drawString("SKIP", x + 5, y + 15);
                 }
             }
         }
