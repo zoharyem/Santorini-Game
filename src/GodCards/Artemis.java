@@ -14,8 +14,8 @@ import java.util.List;
  * A class that used to represent the Demeter god card in the Santorini Game.
  */
 public class Artemis extends GodCard implements AffectsUserTurn, UpdateUserActionHistory, Reset {
-    private Worker workerThatMoved; // todo can these variables be moved into the interfaces?
-    private Location originalMoveLocation; // todo can these variables be moved into the interfaces?
+    private Worker workerThatMoved;
+    private Location originalMoveLocation;
 
     /**
      * The Artemis constructor.

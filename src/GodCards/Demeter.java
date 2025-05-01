@@ -12,7 +12,7 @@ import java.util.List;
  * A class that used to represent the Demeter god card in the Santorini Game.
  */
 public class Demeter extends GodCard implements AffectsUserTurn, UpdateUserActionHistory, Reset {
-    private Worker workerThatBuilt; // todo can these variables be moved into the interfaces?
+    private Worker workerThatBuilt;
     private Location originalBuildLocation;
 
     /**
