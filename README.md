@@ -8,6 +8,7 @@ Welcome to the repository for our FIT3077 sprint 1 and 2.
 - Sequence Diagrams and relevant information can be found in the "Sequence Diagrams" directory.
 - Images used in our UI can be found in the "GUI" directory.
 - An initial attempt at the UI can be found in the "Kingsley Initial UI Attempt" directory.
+- Contributions and git analytics can be found in the "Contributions and analytics" directory
 - Below we have listed links to all relevant external docs.
 
 LINK TO CONTRIBUTION LOG (sprint 2):https://docs.google.com/spreadsheets/d/1EzXdjvvnR2oS0URBOFeIU2G7CVQmpafgUsQ7d4HWTUI/edit?gid=1977126015#gid=1977126015
