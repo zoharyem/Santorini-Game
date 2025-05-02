@@ -91,16 +91,16 @@ public class InteractiveGameDisplay extends JFrame {
             System.out.println("Looking for resources at: " + resourcePath);
 
             // Load building level images
-            level1Image = ImageIO.read(new File(resourcePath + "Level_1-2.png"));
-            level2Image = ImageIO.read(new File(resourcePath + "Level_1_2-4.png"));
-            level3Image = ImageIO.read(new File(resourcePath + "Level_1_2_3.png"));
-            domeImage = ImageIO.read(new File(resourcePath + "Dome.png"));
+            level1Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1-2.png"));
+            level2Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1_2-4.png"));
+            level3Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1_2_3.png"));
+            domeImage = ImageIO.read(this.getClass().getResourceAsStream("/Dome.png"));
 
             // Load worker images
             workerImages = new BufferedImage[3];
-            workerImages[0] = ImageIO.read(new File(resourcePath + "WorkerBlue.png"));
-            workerImages[1] = ImageIO.read(new File(resourcePath + "WorkerGreen.png"));
-            workerImages[2] = ImageIO.read(new File(resourcePath + "WorkerPurple.png"));
+            workerImages[0] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerBlue.png"));
+            workerImages[1] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerGreen.png"));
+            workerImages[2] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerPurple.png"));
 
             System.out.println("Successfully loaded all images");
         } catch (IOException e) {
