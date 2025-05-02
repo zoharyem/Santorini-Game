@@ -76,6 +76,15 @@ public class GameMap {
     }
 
     /**
+     * Function to get the {@link Worker} at a specified {@link Location}
+     * @param location specified {@link Location}
+     * @return {@link Worker} at the specified {@link Location}
+     */
+    public Worker getWorkerAtLocation(Location location) {
+        return workerLocationBiMap.getObjectAtLocation(location);
+    }
+
+    /**
      * A function that checks if a {@link Location} has a {@link Worker} on it.
      * @param location: a {@link Location} object.
      * @return A boolean indicating whether the Location has a worker.
@@ -90,6 +99,9 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void addWorker(Worker worker, Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
+            throw new IllegalArgumentException(location + " cannot be entered by Workers");
+        }
         workerLocationBiMap.addObject(worker, location);
     }
 
@@ -99,6 +111,9 @@ public class GameMap {
      * @param newLocation an {@link Location} that the worker will move to.
      */
     public void moveWorker(Worker worker, Location newLocation) {
+        if (!newLocation.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
+            throw new IllegalArgumentException(newLocation + " cannot be entered by Workers");
+        }
         workerLocationBiMap.moveObject(worker, newLocation);
     }
 
@@ -142,6 +157,9 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void buildBuilding(Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.BUILDABLE)) {
+            throw new IllegalArgumentException(location + " cannot be built on");
+        }
         if (!locationHasBuilding(location)) {
             buildingLocationBiMap.addObject(new Building(), location);
         }
@@ -155,6 +173,10 @@ public class GameMap {
      * @return a boolean. true if a {@link Worker} can move onto a {@link Location}, false otherwise.
      */
     public boolean canMoveToLocation(Worker worker, Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
+            return false;
+        }
+
         // First check if there's already a worker at the target location
         if (locationHasWorker(location)) {
             return false;
@@ -204,7 +226,7 @@ public class GameMap {
         if (locationHasBuilding(location)) {
             buildingCanBuild = getBuildingAtLocation(location).canBuildBuilding();
         }
-        return !locationHasWorker(location) && buildingCanBuild;
+        return !locationHasWorker(location) && buildingCanBuild && location.getFunctionality().contains(LocationFunctionality.BUILDABLE);
     }
 
     /**
@@ -213,6 +235,10 @@ public class GameMap {
      * @return a boolean. true if a dome can be built at this {@link Location}, false otherwise.
      */
     public boolean canBuildDomeAtLocation(Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.BUILDABLE)) {
+            return false;
+        }
+
         if (locationHasWorker(location)) {
             return false; // Can't build where there's a worker
         }
@@ -231,6 +257,10 @@ public class GameMap {
      * @return a boolean. True is a dome was built, false otherwise.
      */
     public boolean buildDome(Location location) {
+        if (!location.getFunctionality().contains(LocationFunctionality.BUILDABLE)) {
+            throw new IllegalArgumentException(location + " cannot be built on");
+        }
+
         if (canBuildDomeAtLocation(location)) {
             Building building = buildingLocationBiMap.getObjectAtLocation(location);
             if (building != null) {
@@ -249,22 +279,6 @@ public class GameMap {
      */
     public Location[][] getMap() {
         return map;
-    }
-
-    /**
-     * A function that acts as a getter for this object's {@link GameMap#workerLocationBiMap}.
-     * @return this object's {@link GameMap#workerLocationBiMap}
-     */
-    public ObjectLocationBiMap<Worker, Location> getWorkerLocationBiMap() {  // Changed return type
-        return workerLocationBiMap;
-    }
-
-    /**
-     * A function that acts as a getter for this object's {@link GameMap#buildingLocationBiMap}.
-     * @return this object's {@link GameMap#buildingLocationBiMap}
-     */
-    public ObjectLocationBiMap<Building, Location> getBuildingLocationBiMap() {
-        return buildingLocationBiMap;
     }
 
     @Override

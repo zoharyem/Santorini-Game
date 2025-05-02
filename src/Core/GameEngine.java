@@ -10,6 +10,13 @@ import Player.Worker;
 
 import java.util.*;
 
+/**
+ * Class representing the GameEngine that
+ * houses the underlying logic that runs
+ * the game of Santorini, also acts
+ * as the connection point between
+ * the frontend and backend
+ */
 public class GameEngine {
     private ArrayList<Player> players;
     private GameMap map;
@@ -226,8 +233,6 @@ public class GameEngine {
         }
 
         selectedAction.execute(map);
-
-
     }
 
     /**
@@ -244,14 +249,6 @@ public class GameEngine {
             }
         }
         return true;
-    }
-
-    public void test() {
-        System.out.println(players.get(0).getGodCard().getName());
-        map.addWorker(players.get(0).getWorkers().get(0), map.getMap()[0][0]);
-        map.addWorker(players.get(0).getWorkers().get(1), map.getMap()[1][2]);
-
-        playTurn(players.get(0));
     }
 
     /**
@@ -299,10 +296,5 @@ public class GameEngine {
         for (Worker worker : player.getWorkers()) {
             worker.clearActions();
         }
-    }
-
-    public static void main(String[] args) {
-        GameEngine gameEngine = new GameEngine(5, 5);
-        gameEngine.test();
     }
 }

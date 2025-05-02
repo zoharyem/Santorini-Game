@@ -646,7 +646,7 @@ public class InteractiveGameDisplay extends JFrame {
                 if (validMoveLocations.isEmpty() && validBuildLocations.isEmpty()) {
                     if (gameMap.locationHasWorker(clickedLocation)) {
                         // Changed to use getObjectAtLocation from generic ObjectLocationBiMap
-                        Worker clickedWorker = gameMap.getWorkerLocationBiMap().getObjectAtLocation(clickedLocation);
+                        Worker clickedWorker = gameMap.getWorkerAtLocation(clickedLocation);
 
                         // Check if the worker belongs to the current player
                         boolean isCurrentPlayerWorker = false;
