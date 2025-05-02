@@ -12,7 +12,8 @@ public abstract class GodCard {
 
     /**
      * The GodClass constructor.
-     * @param name: The name of the god represented by this {@link GodCard}
+     *
+     * @param name:             The name of the god represented by this {@link GodCard}
      * @param powerDescription: A string describing the {@link GodCard}'s power.
      */
     public GodCard(String name, String powerDescription) {
@@ -22,6 +23,7 @@ public abstract class GodCard {
 
     /**
      * A setter for this GodCards Player variable.
+     *
      * @param player: The {@link Player} who owns this GodCard
      */
     public void setPlayer(Player player) {
@@ -30,6 +32,7 @@ public abstract class GodCard {
 
     /**
      * A getter for this GodCard's name.
+     *
      * @return this object's {@link GodCard#name}.
      */
     public String getName() {
@@ -38,6 +41,7 @@ public abstract class GodCard {
 
     /**
      * A getter for this GodCard's power description.
+     *
      * @return this object's {@link GodCard#powerDescription}.
      */
     public String getPowerDescription() {

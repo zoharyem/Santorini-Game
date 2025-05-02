@@ -1,14 +1,17 @@
 package Core;
 
 import Actions.*;
-import GodCards.*;
+import GodCards.Artemis;
+import GodCards.Demeter;
 import GodCards.GodCard;
+import GodCards.GodCardManager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
-
-import java.util.*;
 
 /**
  * Class representing the GameEngine that
@@ -27,6 +30,7 @@ public class GameEngine {
 
     /**
      * Constructor for the Core.GameEngine
+     *
      * @param x the width of the {@link GameMap}
      * @param y the height of the {@link GameMap}
      */
@@ -38,6 +42,7 @@ public class GameEngine {
 
     /**
      * Get the list of players
+     *
      * @return ArrayList of players
      */
     public ArrayList<Player> getPlayers() {
@@ -46,6 +51,7 @@ public class GameEngine {
 
     /**
      * Get the game map
+     *
      * @return GameMap
      */
     public GameMap getGameMap() {
@@ -54,6 +60,7 @@ public class GameEngine {
 
     /**
      * Function to reset a player's god card
+     *
      * @param player The player whose god card should be reset
      */
     public void resetGodCard(Player player) {
@@ -65,6 +72,7 @@ public class GameEngine {
      * also removes all their {@link Worker Workers} from the {@link GameMap}
      * and removes the ability for their {@link GodCard} to continue
      * affecting the game
+     *
      * @param player {@link Player} to be removed
      */
     public void removePlayer(Player player) {
@@ -90,7 +98,7 @@ public class GameEngine {
 
         // Create players and their workers
         for (int i = 0; i < NUM_PLAYERS; i++) {
-            players.add(new Player(i+1));
+            players.add(new Player(i + 1));
         }
 
         godCardManager = GodCardManager.getInstance();
@@ -106,7 +114,7 @@ public class GameEngine {
         godCards.add(new Demeter());
 
         int randomNum;
-        for(Player player: this.players) {
+        for (Player player : this.players) {
             randomNum = rand.nextInt((godCards.size()));
             player.setGodCard(godCards.get(randomNum));
             godCards.get(randomNum).setPlayer(player);
@@ -131,6 +139,7 @@ public class GameEngine {
 
     /**
      * Function to let a {@link Player} play their current turn
+     *
      * @param player {@link Player} who is currently playing their turn
      */
     private void playTurn(Player player) {
@@ -165,6 +174,7 @@ public class GameEngine {
     /**
      * Function to reset all necessary variables
      * for the current {@link Player Player's} turn
+     *
      * @param player The {@link Player} who is currently having their turn
      */
     private void resetPlayerTurnStart(Player player) {
@@ -178,7 +188,9 @@ public class GameEngine {
      * if they haven't moved, it will add all {@link MoveAction MoveActions},
      * else if they haven't built, it will add all {@link BuildAction BuildActions},
      * else it will do nothing
-     * @param player The {@link Player} whose {@link Worker Workers} will have {@link Action Actions} added
+     *
+     * @param player The {@link Player} whose {@link Worker Workers} will have {@link Action
+     * Actions} added
      */
     private void addActionsToWorkers(Player player) {
         if (!player.hasMoved()) {
@@ -197,6 +209,7 @@ public class GameEngine {
     /**
      * Function that allow a {@link Player} to select an {@link Action}
      * out of their possible {@link Action Actions}, then executes it
+     *
      * @param player The {@link Player} who has to select an {@link Action}
      */
     private void playerSelectAction(Player player) {
@@ -232,10 +245,13 @@ public class GameEngine {
 
     /**
      * Helper function to determine if all {@link Action Actions} provided
-     * have the NONE {@link ActionFunctionality}, meaning they are {@link DoNothingAction DoNothingActions}
+     * have the NONE {@link ActionFunctionality}, meaning they are {@link DoNothingAction
+     * DoNothingActions}
      * used at the start of "playerSelectAction"
+     *
      * @param actions list of {@link Action Actions} to be checked
-     * @return boolean representing whether all {@link Action Actions} have the NONE {@link ActionFunctionality}
+     * @return boolean representing whether all {@link Action Actions} have the NONE
+     * {@link ActionFunctionality}
      */
     private boolean allNoneActionFunctionality(List<Action> actions) {
         for (Action action : actions) {
@@ -248,6 +264,7 @@ public class GameEngine {
 
     /**
      * Function to get all the {@link MoveAction MoveActions} for a {@link Worker}
+     *
      * @param worker The {@link Worker} to get all {@link MoveAction MoveActions} for
      * @return list of {@link MoveAction MoveActions} for the {@link Worker}
      */
@@ -265,6 +282,7 @@ public class GameEngine {
 
     /**
      * Function to get all the {@link BuildAction BuildActions} for a {@link Worker}
+     *
      * @param worker The {@link Worker} to get all {@link BuildAction BuildActions} for
      * @return list of {@link BuildAction BuildActions} for the {@link Worker}
      */
@@ -285,7 +303,9 @@ public class GameEngine {
 
     /**
      * Clears all {@link Action Actions} for a {@link Player Player's} {@link Worker Workers}
-     * @param player The {@link Player} who will have all their {@link Worker Workers'} {@link Action Actions} cleared
+     *
+     * @param player The {@link Player} who will have all their {@link Worker Workers'}
+     * {@link Action Actions} cleared
      */
     private void clearPlayerWorkerActions(Player player) {
         for (Worker worker : player.getWorkers()) {

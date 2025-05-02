@@ -7,7 +7,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-
 /**
  * Title Page upon starting application.
  */
@@ -15,6 +14,7 @@ public class TitlePage {
     //when true continue to the game
     private boolean toPlay = false;
     private final JFrame titlePage = new JFrame("Title Page");
+
     /**
      * Constructor for TitlePage
      */
@@ -30,18 +30,18 @@ public class TitlePage {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = 300;
         c.gridy = 300;
-        panel.add(new JLabel("Let's Play SANTORINI!"),c);
+        panel.add(new JLabel("Let's Play SANTORINI!"), c);
         JButton button = new JButton("Play!");
         button.addActionListener(new playListener(this));
         c.gridx = 300;
         c.gridy = 500;
-        panel.add(button,c);
+        panel.add(button, c);
         this.titlePage.addWindowListener(new WindowAdapter() {
-            public void windowClosing(WindowEvent windowEvent){
+            public void windowClosing(WindowEvent windowEvent) {
                 System.exit(0);
             }
         });
-        this.titlePage.setSize(400,200);
+        this.titlePage.setSize(400, 200);
         this.titlePage.add(panel);
         this.titlePage.setLocationRelativeTo(null);
         this.titlePage.setVisible(true);
@@ -70,12 +70,13 @@ public class TitlePage {
      */
     private static class playListener implements ActionListener {
         private final TitlePage page;
+
         public playListener(TitlePage page) {
             this.page = page;
         }
+
         @Override
-        public void actionPerformed(ActionEvent e)
-        {
+        public void actionPerformed(ActionEvent e) {
             this.page.play();
         }
     }

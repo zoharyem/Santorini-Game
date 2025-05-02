@@ -16,7 +16,8 @@ public interface UpdateUserActionHistory {
      * Should be called right before the {@link Action} is executed
      * Assumes that the {@link Player} currently performing the {@link Action},
      * is the {@link Player} that has this {@link GodCard}
-     * @param action {@link Action Action} that was chosen to be executed
+     *
+     * @param action  {@link Action Action} that was chosen to be executed
      * @param gameMap the {@link GameMap} being played on
      */
     void updateActionHistory(Action action, GameMap gameMap);

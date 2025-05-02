@@ -19,6 +19,7 @@ public class Building {
 
     /**
      * A function that returns the number of levels this building has.
+     *
      * @return an int.
      */
     public int getLevel() {
@@ -41,6 +42,7 @@ public class Building {
 
     /**
      * A function that returns the hasDome boolean.
+     *
      * @return A boolean. True if the Building has a dome, False otherwise.
      */
     public boolean getHasDome() {
@@ -56,6 +58,7 @@ public class Building {
 
     /**
      * A function used to check if this building can be Built on.
+     *
      * @return a boolean. True if this building can be Built on, false othrewise.
      */
     public boolean canBuildBuilding() {
@@ -64,6 +67,7 @@ public class Building {
 
     /**
      * A function used to check if a dome can be built on this building.
+     *
      * @return a boolean. True if a dome can be built on this building, false othrewise.
      */
     public boolean canBuildDome() {
@@ -73,6 +77,7 @@ public class Building {
     /**
      * Function to update the level of the Building
      * by setting it to the current level + the input
+     *
      * @param updateAmount the amount to update the level by
      */
     public void updateLevel(int updateAmount) {
@@ -89,6 +94,7 @@ public class Building {
 
     /**
      * Function to set the level of the Building
+     *
      * @param level the value to set the level to
      */
     public void setLevel(int level) {
@@ -99,6 +105,7 @@ public class Building {
      * Private helper function to ensure the level of the building
      * is always between the minimum value, {@link LevelLimits#MINIMUM_LEVEL},
      * and the maximum value, {@link LevelLimits#MAXIMUM_LEVEL}
+     *
      * @param level level to be clamped
      * @return level clamped between the minimum and maximum value
      */

@@ -1,7 +1,7 @@
 import Core.GameEngine;
-import Display.*;
-import Map.*;
-import Player.*;
+import Display.GameTurn;
+import Display.InteractiveGameController;
+import Display.TitlePage;
 import javax.swing.*;
 
 /**
@@ -10,6 +10,7 @@ import javax.swing.*;
 public class SantoriniMain {
     /**
      * Main method to start the game
+     *
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
@@ -24,10 +25,11 @@ public class SantoriniMain {
             int workersPerPlayer = 2;
 
             // Create the interactive controller that connects game logic with UI
-            InteractiveGameController gameController = new InteractiveGameController(gameEngine,workersPerPlayer);
+            InteractiveGameController gameController =
+                    new InteractiveGameController(gameEngine, workersPerPlayer);
 
             // Create the game turn manager
-            GameTurn gameTurn = new GameTurn(gameEngine, gameController,workersPerPlayer);
+            GameTurn gameTurn = new GameTurn(gameEngine, gameController, workersPerPlayer);
 
             // Start the game (will begin with worker placement phase)
             gameTurn.startGame();

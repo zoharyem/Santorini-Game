@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * An abstract class used to represent the basic features associated with any location on the {@link GameMap}.
+ * An abstract class used to represent the basic features associated with any location on the
+ * {@link GameMap}.
  * Every {@link Location} has coordinates.
  */
 
@@ -15,6 +16,7 @@ public abstract class Location {
 
     /**
      * The constructor for the Location class.
+     *
      * @param x: The x coordinate of this Location.
      * @param y: The y coordinate of this Location.
      */
@@ -27,6 +29,7 @@ public abstract class Location {
 
     /**
      * A function that returns the x coordinate of this Location.
+     *
      * @return an int.
      */
 
@@ -36,6 +39,7 @@ public abstract class Location {
 
     /**
      * A function that returns the y coordinate of this Location.
+     *
      * @return an int.
      */
     public int getY() {
@@ -48,6 +52,7 @@ public abstract class Location {
 
     /**
      * toString method that converts this Location into a String
+     *
      * @return String representing this Location
      */
     @Override

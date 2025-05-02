@@ -1,13 +1,17 @@
 package Display;
 
+import Actions.*;
 import Actions.Action;
 import Core.GameEngine;
-import Map.*;
-import Actions.*;
-import GodCards.*;
-import Player.*;
-import java.util.*;
+import GodCards.GodCardManager;
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
+import Map.Building;
+import Map.GameMap;
+import Map.Location;
+import Player.Player;
+import Player.Worker;
 
 /**
  * Enhanced GameController that uses InteractiveGameDisplay for user interaction
@@ -38,6 +42,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Constructor for GameController
+     *
      * @param gameEngine The game engine that handles game logic
      */
     public GameController(GameEngine gameEngine) {
@@ -65,7 +70,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Start the worker placement phase
-     * @param player The player who is placing a worker
+     *
+     * @param player      The player who is placing a worker
      * @param workerIndex Index of the worker to place (0 or 1)
      */
     public void startWorkerPlacementPhase(Player player, int workerIndex) {
@@ -89,6 +95,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Get all valid locations for worker placement
+     *
      * @return List of valid placement locations
      */
     private List<Location> getValidWorkerPlacements() {
@@ -110,6 +117,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Start a player's regular turn
+     *
      * @param player The player whose turn is starting
      */
     public void startPlayerTurn(Player player) {
@@ -154,6 +162,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Set the current active player in the display
+     *
      * @param player The player who is currently active
      */
     public void setCurrentPlayer(Player player) {
@@ -163,6 +172,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Set the turn end listener
+     *
      * @param listener The listener to call when a turn ends
      */
     public void setTurnEndListener(TurnEndListener listener) {
@@ -171,8 +181,9 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Callback when a player selects an action
-     * @param worker The worker that will perform the action
-     * @param location The location for the action
+     *
+     * @param worker     The worker that will perform the action
+     * @param location   The location for the action
      * @param actionType The type of action to perform
      */
     @Override
@@ -219,6 +230,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Handle worker placement during setup phase
+     *
      * @param location The location to place the worker
      */
     private void handleWorkerPlacement(Location location) {
@@ -239,6 +251,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Handle worker selection
+     *
      * @param worker The selected worker
      */
     private void handleWorkerSelection(Worker worker) {
@@ -253,7 +266,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
             gameDisplay.setValidMoveLocations(worker, validMoveLocations);
 
             if (usingGodPower) {
-                gameDisplay.setStatusMessage("God Power: Select a destination for extra move (or same worker to skip)");
+                gameDisplay.setStatusMessage(
+                        "God Power: Select a destination for extra move (or same worker to skip)");
             } else {
                 gameDisplay.setStatusMessage("Select a destination to move to");
             }
@@ -264,7 +278,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
             gameDisplay.setValidBuildLocations(worker, validBuildLocations);
 
             if (usingGodPower) {
-                gameDisplay.setStatusMessage("God Power: Select a location for extra build (or same worker to skip)");
+                gameDisplay.setStatusMessage(
+                        "God Power: Select a location for extra build (or same worker to skip)");
             } else {
                 gameDisplay.setStatusMessage("Select a location to build on");
             }
@@ -273,6 +288,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Handle skipping a god power (when player chooses not to use the additional action)
+     *
      * @param worker The worker whose god power is being skipped
      */
     private void handleSkipGodPower(Worker worker) {
@@ -298,7 +314,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Handle move action
-     * @param worker The worker to move
+     *
+     * @param worker   The worker to move
      * @param location The location to move to
      */
     private void handleMoveAction(Worker worker, Location location) {
@@ -327,7 +344,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
         if (checkWinCondition(worker, previousLocation, location)) {
             // Handle win
             JOptionPane.showMessageDialog(gameDisplay,
-                    "Player " + (gameEngine.getPlayers().indexOf(currentPlayer) + 1) + " wins by moving to level 3!",
+                    "Player " + (gameEngine.getPlayers().indexOf(currentPlayer) + 1) +
+                            " wins by moving to level 3!",
                     "Game Over", JOptionPane.INFORMATION_MESSAGE);
 
             // End game by removing other player
@@ -376,12 +394,14 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Check if player won by moving to level 3
-     * @param worker Worker that moved
+     *
+     * @param worker           Worker that moved
      * @param previousLocation Where worker moved from
-     * @param newLocation Where worker moved to
+     * @param newLocation      Where worker moved to
      * @return true if player won
      */
-    private boolean checkWinCondition(Worker worker, Location previousLocation, Location newLocation) {
+    private boolean checkWinCondition(Worker worker, Location previousLocation,
+                                      Location newLocation) {
         GameMap gameMap = gameEngine.getGameMap();
 
         // Check if the new location has a building of level 3
@@ -405,7 +425,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Handle build action
-     * @param worker The worker that will build
+     *
+     * @param worker   The worker that will build
      * @param location The location to build on
      */
     private void handleBuildAction(Worker worker, Location location) {
@@ -430,7 +451,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
         // Update the god card action history BEFORE executing the action
         godCardManager.updateUserActionHistory(currentPlayer, buildAction, gameEngine.getGameMap());
-        godCardManager.updateEnemyActionHistory(currentPlayer, buildAction, gameEngine.getGameMap());
+        godCardManager.updateEnemyActionHistory(currentPlayer, buildAction,
+                gameEngine.getGameMap());
 
         // Execute the build action
         buildAction.execute(gameEngine.getGameMap());
@@ -454,6 +476,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Check if a worker has additional move actions due to god card powers (like Artemis)
+     *
      * @param worker The worker to check
      * @return true if additional move actions are available
      */
@@ -464,7 +487,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
         // We only check for additional moves if the player has moved but not built
         if (currentPlayer.hasMoved() && !currentPlayer.hasBuilt()) {
             // Apply god card powers to get additional actions
-            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(), gameEngine.getGameMap());
+            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(),
+                    gameEngine.getGameMap());
 
             // Filter valid move actions
             List<Location> validMoveLocations = new ArrayList<>();
@@ -481,10 +505,12 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
                 activeWorker = worker;
 
                 // Add "Skip" option by adding a special action
-                worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+                worker.addAction(new DoNothingAction(worker,
+                        gameEngine.getGameMap().getWorkerLocation(worker)));
 
                 gameDisplay.setValidMoveLocations(worker, validMoveLocations);
-                gameDisplay.setStatusMessage("God Power: Select a destination for extra move (or click worker to skip)");
+                gameDisplay.setStatusMessage(
+                        "God Power: Select a destination for extra move (or click worker to skip)");
 
                 // Show the option to skip in the UI
                 addSkipOptionToUI(worker);
@@ -498,6 +524,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Check if a worker has additional build actions due to god card powers (like Demeter)
+     *
      * @param worker The worker to check
      * @return true if additional build actions are available
      */
@@ -508,7 +535,8 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
         // We only check for additional builds if the player has moved and built
         if (currentPlayer.hasMoved() && currentPlayer.hasBuilt()) {
             // Apply god card powers to get additional actions
-            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(), gameEngine.getGameMap());
+            godCardManager.modifyUserActionList(currentPlayer, worker, worker.getActions(),
+                    gameEngine.getGameMap());
 
             // Filter valid build actions
             List<Location> validBuildLocations = new ArrayList<>();
@@ -525,10 +553,12 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
                 activeWorker = worker;
 
                 // Add "Skip" option by adding a special action
-                worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+                worker.addAction(new DoNothingAction(worker,
+                        gameEngine.getGameMap().getWorkerLocation(worker)));
 
                 gameDisplay.setValidBuildLocations(worker, validBuildLocations);
-                gameDisplay.setStatusMessage("God Power: Select a location for extra build (or click worker to skip)");
+                gameDisplay.setStatusMessage(
+                        "God Power: Select a location for extra build (or click worker to skip)");
 
                 // Show the option to skip in the UI
                 addSkipOptionToUI(worker);
@@ -542,6 +572,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Add a visual indication and clickable option to skip using a god power
+     *
      * @param worker The worker that can use the god power
      */
     private void addSkipOptionToUI(Worker worker) {
@@ -564,6 +595,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Get valid move locations for a worker
+     *
      * @param worker The worker to get moves for
      * @return List of valid move locations
      */
@@ -579,8 +611,10 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
         }
 
         // Apply god card powers to modify available actions
-        godCardManager.modifyUserActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
-        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+        godCardManager.modifyUserActionList(currentPlayer, worker, actions,
+                gameEngine.getGameMap());
+        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions,
+                gameEngine.getGameMap());
 
         // Extract locations from the modified action list
         List<Location> validLocations = new ArrayList<>();
@@ -595,6 +629,7 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
 
     /**
      * Get valid build locations for a worker
+     *
      * @param worker The worker to get build locations for
      * @return List of valid build locations
      */
@@ -613,8 +648,10 @@ public class GameController implements InteractiveGameDisplay.ActionSelectionCal
         }
 
         // Apply god card powers to modify available actions
-        godCardManager.modifyUserActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
-        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions, gameEngine.getGameMap());
+        godCardManager.modifyUserActionList(currentPlayer, worker, actions,
+                gameEngine.getGameMap());
+        godCardManager.modifyEnemyActionList(currentPlayer, worker, actions,
+                gameEngine.getGameMap());
 
         // Extract locations from the modified action list
         List<Location> validLocations = new ArrayList<>();
