@@ -4,6 +4,7 @@ Welcome to the repository for our FIT3077 sprint 1 and 2.
 
 Guide:
 - All source code can be found in the "src" directory.
+- Our final submission can be found in the "Final Submission Document Directory"
 - Our design rationale and UML designs can be found under the "UML modelling and rationale" directory.
 - Evidence of comprehensive testing can be found in the "Testing" directory.
 - Sequence Diagrams and relevant information can be found in the "Sequence Diagrams" directory.
