@@ -39,6 +39,33 @@ public class GameMap {
     }
 
     /**
+     * A function that returns the width
+     * @return an integer width
+     */
+    public int getWidth() {
+        return this.width;
+    }
+
+    /**
+     * A function that returns the height
+     * @return an integer height
+     */
+    public int getHeight() {
+        return this.height;
+    }
+
+    /**
+     * Function that checks whether a {@link Location}
+     * can have a {@link Worker} on it
+     * @param location {@link Location} to check
+     * @return boolean representing whether the {@link Location} can have a {@link Worker}
+     */
+    public boolean locationCanHaveWorker(Location location) {
+        return !locationHasWorker(location) && location.getFunctionality().contains(LocationFunctionality.ENTERABLE);
+    }
+
+
+    /**
      * A function that returns the adjacent {@link Location}s to a given {@link Location}.
      * @param location: an {@link Location}.
      * @return a list of {@link Location} objects that are adjacent to location in the GameMap.

@@ -7,6 +7,7 @@ import Player.*;
 import Actions.Action;
 import javax.swing.*;
 import java.util.*;
+import java.util.Random;
 
 /**
  * Enhanced GameController that uses InteractiveGameDisplay for user interaction
@@ -23,6 +24,8 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     // Worker placement phase tracking
     private boolean workerPlacementPhase = false;
     private int currentWorkerIndex = 0;
+    private final int NUM_WORKERS;
+    private final Random rand =  new Random();
 
     // Track if a god power is currently being used
     private boolean usingGodPower = false;
@@ -38,10 +41,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     /**
      * Constructor for InteractiveGameController
      * @param gameEngine The game engine that handles game logic
+     * @param numWorkers number of workers per player
      */
-    public InteractiveGameController(GameEngine gameEngine) {
+    public InteractiveGameController(GameEngine gameEngine,int numWorkers) {
         this.gameEngine = gameEngine;
         this.currentPlayer = gameEngine.getPlayers().get(0);
+        this.NUM_WORKERS = numWorkers;
         this.godCardManager = GodCardManager.getInstance();
         initializeDisplay();
     }
@@ -65,23 +70,18 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     /**
      * Start the worker placement phase
      * @param player The player who is placing a worker
-     * @param workerIndex Index of the worker to place (0 or 1)
      */
-    public void startWorkerPlacementPhase(Player player, int workerIndex) {
+    public void startWorkerPlacementPhase(Player player) {
         this.currentPlayer = player;
-        this.currentWorkerIndex = workerIndex;
         this.workerPlacementPhase = true;
         this.turnInProgress = true;
         this.usingGodPower = false;
         this.activeWorker = null;
 
         gameDisplay.setCurrentPlayer(player);
-        gameDisplay.setStatusMessage("Player " + (gameEngine.getPlayers().indexOf(player) + 1) +
-                ": Place worker " + (workerIndex + 1));
+        gameDisplay.setStatusMessage("Placing Workers");
 
-        // Show all valid placement locations
-        List<Location> validPlacements = getValidWorkerPlacements();
-        gameDisplay.setValidPlacements(validPlacements);
+        this.handleWorkerPlacement();
 
         updateDisplay();
     }
@@ -183,7 +183,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Handle worker placement phase
         if (workerPlacementPhase) {
             if (location != null) {
-                handleWorkerPlacement(location);
+                handleWorkerPlacement();
                 return;
             }
         }
@@ -217,21 +217,24 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     }
 
     /**
-     * Handle worker placement during setup phase
-     * @param location The location to place the worker
+     * Handle random worker placement during setup phase
      */
-    private void handleWorkerPlacement(Location location) {
-        // Get the worker to place
-        Worker worker = currentPlayer.getWorkers().get(currentWorkerIndex);
+    private void handleWorkerPlacement() {
+        GameMap map = this.gameEngine.getGameMap();
+        for (int j = 0; j < NUM_WORKERS; j++) {
+            Worker worker = new Worker();
+            currentPlayer.addWorker(worker);
+            while (true) {
+                int randX = rand.nextInt(map.getWidth());
+                int randY = rand.nextInt(map.getHeight());
+                Location randLocation = map.getLocation(randX, randY);
+                if (!map.locationHasWorker(randLocation) && map.locationCanHaveWorker(randLocation)) {
+                    map.addWorker(worker, randLocation);
+                    break;
+                }
+            }
+        }
 
-        // Place the worker
-        gameEngine.getGameMap().addWorker(worker, location);
-        System.out.println("Placed worker " + (currentWorkerIndex + 1) + " for player " +
-                (gameEngine.getPlayers().indexOf(currentPlayer) + 1) +
-                " at " + location);
-
-        // Clear selections and end turn
-        gameDisplay.clearSelections();
         updateDisplay();
         endPlayerTurn();
     }

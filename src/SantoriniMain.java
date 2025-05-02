@@ -21,12 +21,13 @@ public class SantoriniMain {
 
             // Create the game engine with a 5x5 board
             GameEngine gameEngine = new GameEngine(5, 5);
+            int workersPerPlayer = 2;
 
             // Create the interactive controller that connects game logic with UI
-            InteractiveGameController gameController = new InteractiveGameController(gameEngine);
+            InteractiveGameController gameController = new InteractiveGameController(gameEngine,workersPerPlayer);
 
             // Create the game turn manager
-            GameTurn gameTurn = new GameTurn(gameEngine, gameController);
+            GameTurn gameTurn = new GameTurn(gameEngine, gameController,workersPerPlayer);
 
             // Start the game (will begin with worker placement phase)
             gameTurn.startGame();

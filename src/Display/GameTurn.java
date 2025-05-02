@@ -16,17 +16,18 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
     // Worker placement phase tracking
     private boolean setupPhase = true;
     private int workerPlacementCount = 0;
-    private final int WORKERS_PER_PLAYER = 2;
+    private final int WORKERS_PER_PLAYER;
 
     /**
      * Constructor for GameTurn
      * @param gameEngine The game engine
      * @param gameController The interactive game controller
      */
-    public GameTurn(GameEngine gameEngine, InteractiveGameController gameController) {
+    public GameTurn(GameEngine gameEngine, InteractiveGameController gameController,int workersPerPlayer) {
         this.gameEngine = gameEngine;
         this.gameController = gameController;
         this.players = gameEngine.getPlayers();
+        this.WORKERS_PER_PLAYER = workersPerPlayer;
 
         // Register as listener for turn end events
         gameController.setTurnEndListener(this);
@@ -74,7 +75,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
         int workerIndex = workerPlacementCount % WORKERS_PER_PLAYER;
 
         // Tell the controller we're in placement phase
-        gameController.startWorkerPlacementPhase(currentPlayer, workerIndex);
+        gameController.startWorkerPlacementPhase(currentPlayer);
     }
 
     /**
@@ -93,8 +94,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
 
         if (setupPhase) {
             // Increment worker placement counter
-            workerPlacementCount++;
-
+            workerPlacementCount += WORKERS_PER_PLAYER;
             // Check if we've placed all workers
             if (workerPlacementCount >= players.size() * WORKERS_PER_PLAYER) {
                 // All workers placed, start the regular game
