@@ -258,6 +258,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Update the god card information display
+     * I acknowledge the use of Microsoft Copilot to help find a way for a scrollable text area to default to being scrolled up. I inputted the prompt: “Java Swing scrollable how to scroll to top programmatically”. From its response, I took the relevant methods to call for the text field and their required parameters to set the scroll to the top.
      */
     private void updateGodCardInfo() {
         GodCard godCard = currentPlayer.getGodCard();
