@@ -22,8 +22,8 @@ public class InteractiveGameDisplay extends JFrame {
     private ArrayList<Player> players;
     private Player currentPlayer;
     private int tileSize = 80; // Size of each tile in pixels
-    private int boardSize; // Size of the board in tiles
-
+    private int boardWidth; // Size of the board in tiles
+    private int boardHeight;
     // Selected elements and valid actions
     private Worker selectedWorker;
     private List<Location> validMoveLocations;
@@ -62,7 +62,8 @@ public class InteractiveGameDisplay extends JFrame {
         this.gameMap = gameMap;
         this.players = players;
         this.currentPlayer = players.get(0); // Default to first player
-        this.boardSize = gameMap.getMap().length;
+        this.boardHeight = gameMap.getHeight();
+        this.boardWidth = gameMap.getWidth();
         this.validMoveLocations = new ArrayList<>();
         this.validBuildLocations = new ArrayList<>();
 
@@ -167,8 +168,8 @@ public class InteractiveGameDisplay extends JFrame {
         add(infoPanel, BorderLayout.EAST);
 
         // Set window size
-        int windowWidth = boardSize * tileSize + 315; // 300px for info panel
-        int windowHeight = boardSize * tileSize + 35;
+        int windowWidth = boardWidth * tileSize + 300; // 300px for info panel
+        int windowHeight = boardHeight * tileSize;
         setSize(windowWidth, windowHeight);
         setLocationRelativeTo(null); // Center on screen
         setVisible(true);
@@ -180,7 +181,7 @@ public class InteractiveGameDisplay extends JFrame {
      */
     private JPanel createInfoPanel() {
         JPanel panel = new JPanel();
-        panel.setPreferredSize(new Dimension(300, boardSize * tileSize));
+        panel.setPreferredSize(new Dimension(300, boardHeight * tileSize));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
@@ -400,8 +401,8 @@ public class InteractiveGameDisplay extends JFrame {
             super.paintComponent(g);
             //set tile size based off available space
             Dimension tileDimension = this.getSize();
-            this.tileHeight = tileDimension.height/boardSize;
-            this.tileWidth = tileDimension.width/boardSize;
+            this.tileHeight = tileDimension.height/boardHeight;
+            this.tileWidth = tileDimension.width/boardWidth;
 
             Graphics2D g2d = (Graphics2D) g;
 
@@ -427,8 +428,8 @@ public class InteractiveGameDisplay extends JFrame {
          */
         private void drawBoard(Graphics2D g2d) {
             // Draw grid cells
-            for (int x = 0; x < boardSize; x++) {
-                for (int y = 0; y < boardSize; y++) {
+            for (int x = 0; x < boardWidth; x++) {
+                for (int y = 0; y < boardHeight; y++) {
                     // Draw cell background
                     g2d.setColor(new Color(230, 240, 255)); // Light blue
                     g2d.fillRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth, this.tileHeight);
@@ -478,8 +479,8 @@ public class InteractiveGameDisplay extends JFrame {
          */
         private void drawBuildings(Graphics2D g2d) {
             // Iterate through each position on the map
-            for (int x = 0; x < boardSize; x++) {
-                for (int y = 0; y < boardSize; y++) {
+            for (int x = 0; x < boardWidth; x++) {
+                for (int y = 0; y < boardHeight; y++) {
                     Location location = gameMap.getLocation(x, y);
 
                     // Check if there's a building at this location
@@ -593,7 +594,7 @@ public class InteractiveGameDisplay extends JFrame {
             int gridY = e.getY() / this.tileHeight;
 
             // Make sure coordinates are within bounds
-            if (gridX >= 0 && gridX < boardSize && gridY >= 0 && gridY < boardSize) {
+            if (gridX >= 0 && gridX < boardWidth && gridY >= 0 && gridY < boardHeight) {
                 Location clickedLocation = gameMap.getLocation(gridX, gridY);
 
                 // If valid move locations are displayed (including for worker placement)
