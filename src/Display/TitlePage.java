@@ -43,6 +43,7 @@ public class TitlePage {
         });
         this.titlePage.setSize(400,200);
         this.titlePage.add(panel);
+        this.titlePage.setLocationRelativeTo(null);
         this.titlePage.setVisible(true);
     }
 
