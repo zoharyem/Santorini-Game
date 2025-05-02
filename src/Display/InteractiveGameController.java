@@ -331,19 +331,8 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             JOptionPane.showMessageDialog(gameDisplay,
                     "Player " + (gameEngine.getPlayers().indexOf(currentPlayer) + 1) + " wins by moving to level 3!",
                     "Game Over", JOptionPane.INFORMATION_MESSAGE);
-
-            // End game by removing other player
-            for (Player player : gameEngine.getPlayers()) {
-                if (player != currentPlayer) {
-                    gameEngine.removePlayer(player);
-                }
-            }
-
-            // End turn
-            gameDisplay.clearSelections();
-            updateDisplay();
-            endPlayerTurn();
-            return;
+            //end program if won
+            System.exit(0);
         }
 
         // Update display
