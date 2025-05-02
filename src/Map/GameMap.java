@@ -13,7 +13,7 @@ public class GameMap {
     private Location[][] map;
     private final int width;
     private final int height;
-    private WorkerLocationBiMap workerLocationBiMap;  // Changed to use WorkerLocationBiMap
+    private ObjectLocationBiMap<Worker, Location> workerLocationBiMap;  // Changed to use generic ObjectLocationBiMap
     private ObjectLocationBiMap<Building, Location> buildingLocationBiMap;
 
     /**
@@ -34,7 +34,7 @@ public class GameMap {
             }
         }
 
-        workerLocationBiMap = new WorkerLocationBiMap();  // Changed to use WorkerLocationBiMap
+        workerLocationBiMap = new ObjectLocationBiMap<Worker, Location>();  // Changed to use generic ObjectLocationBiMap
         buildingLocationBiMap = new ObjectLocationBiMap<Building, Location>();
     }
 
@@ -72,7 +72,7 @@ public class GameMap {
      * @return The {@link Location} the worker is on.
      */
     public Location getWorkerLocation(Worker worker) {
-        return workerLocationBiMap.getWorkerLocation(worker);  // Changed method name
+        return workerLocationBiMap.getObjectLocation(worker);
     }
 
     /**
@@ -81,7 +81,7 @@ public class GameMap {
      * @return A boolean indicating whether the Location has a worker.
      */
     public boolean locationHasWorker(Location location) {
-        return workerLocationBiMap.locationHasWorker(location);  // Changed method name
+        return workerLocationBiMap.locationHasObject(location);
     }
 
     /**
@@ -90,7 +90,7 @@ public class GameMap {
      * @param location an {@link Location}.
      */
     public void addWorker(Worker worker, Location location) {
-        workerLocationBiMap.addWorker(worker, location);  // Changed method name
+        workerLocationBiMap.addObject(worker, location);
     }
 
     /**
@@ -99,7 +99,7 @@ public class GameMap {
      * @param newLocation an {@link Location} that the worker will move to.
      */
     public void moveWorker(Worker worker, Location newLocation) {
-        workerLocationBiMap.moveWorker(worker, newLocation);  // Changed method name
+        workerLocationBiMap.moveObject(worker, newLocation);
     }
 
     /**
@@ -107,7 +107,7 @@ public class GameMap {
      * @param worker an {@link Worker}.
      */
     public void removeWorker(Worker worker) {
-        workerLocationBiMap.removeWorker(worker);  // Changed method name
+        workerLocationBiMap.removeObject(worker);
     }
 
     /**
@@ -255,7 +255,7 @@ public class GameMap {
      * A function that acts as a getter for this object's {@link GameMap#workerLocationBiMap}.
      * @return this object's {@link GameMap#workerLocationBiMap}
      */
-    public WorkerLocationBiMap getWorkerLocationBiMap() {  // Changed return type
+    public ObjectLocationBiMap<Worker, Location> getWorkerLocationBiMap() {  // Changed return type
         return workerLocationBiMap;
     }
 

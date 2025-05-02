@@ -645,8 +645,8 @@ public class InteractiveGameDisplay extends JFrame {
                 // If no valid locations are displayed, check if clicked on current player's worker
                 if (validMoveLocations.isEmpty() && validBuildLocations.isEmpty()) {
                     if (gameMap.locationHasWorker(clickedLocation)) {
-                        // Changed this line to use the new method name from WorkerLocationBiMap
-                        Worker clickedWorker = gameMap.getWorkerLocationBiMap().getLocationWorker(clickedLocation);
+                        // Changed to use getObjectAtLocation from generic ObjectLocationBiMap
+                        Worker clickedWorker = gameMap.getWorkerLocationBiMap().getObjectAtLocation(clickedLocation);
 
                         // Check if the worker belongs to the current player
                         boolean isCurrentPlayerWorker = false;
