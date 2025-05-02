@@ -15,27 +15,40 @@ public class Player {
     private GodCard godCard;
     private boolean hasMoved;
     private boolean hasBuilt;
+    private int playerNumber;
 
     /**
      * Constructor for a Player with a {@link GodCard}
      * @param godCard The {@link GodCard} this Player will have
+     * @param playerNumber The player's number
      */
-    public Player(GodCard godCard) {
+    public Player(GodCard godCard,int playerNumber) {
         this.godCard = godCard;
         workers = new ArrayList<>();
         hasMoved = false;
         hasBuilt = false;
+        this.playerNumber = playerNumber;
     }
 
     /**
      * Constructor for a Player with no {@link GodCard},
      * its {@link GodCard} will be null
+     * @param playerNumber The player's number
      */
-    public Player() {
+    public Player(int playerNumber) {
         godCard = null;
         workers = new ArrayList<>();
         hasMoved = false;
         hasBuilt = false;
+        this.playerNumber = playerNumber;
+
+    }
+    /**
+     * Function to get the Player number
+     * @return the player's number
+     */
+    public int getPlayerNumber() {
+        return this.playerNumber;
     }
 
     /**

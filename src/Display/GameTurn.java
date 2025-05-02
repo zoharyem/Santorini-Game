@@ -1,6 +1,8 @@
 package Display;
 import Core.GameEngine;
 import Player.*;
+
+import javax.swing.*;
 import java.util.*;
 
 /**
@@ -111,9 +113,12 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
             // Regular game turn ended
 
             // Check win conditions
-            if (players.size() <= 1) {
-                handleGameEnd();
-                return;
+            if (players.size() == 1) {
+                JOptionPane.showMessageDialog(this.gameController.getDisplay(),
+                        "Player " + (players.get(0).getPlayerNumber()) + " wins !",
+                        "Game Over", JOptionPane.INFORMATION_MESSAGE);
+                //end program if won
+                System.exit(0);
             }
 
             // Move to next player

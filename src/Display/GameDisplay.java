@@ -385,8 +385,8 @@ public class GameDisplay extends JFrame {
         ArrayList<Player> players = new ArrayList<>();
 
         // Create two players
-        Player player1 = new Player();
-        Player player2 = new Player();
+        Player player1 = new Player(1);
+        Player player2 = new Player(2);
 
         // Create workers for each player
         Worker worker1_1 = new Worker();

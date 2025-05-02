@@ -279,9 +279,9 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public void setCurrentPlayer(Player player) {
         this.currentPlayer = player;
-        int playerIndex = players.indexOf(player);
-        currentPlayerLabel.setText("Current Player: Player " + (playerIndex + 1));
-        currentPlayerLabel.setForeground(getPlayerColor(playerIndex));
+        int playerIndex = player.getPlayerNumber();
+        currentPlayerLabel.setText("Current Player: Player " + (playerIndex));
+        currentPlayerLabel.setForeground(getPlayerColor(playerIndex-1));
         statusLabel.setText("Select a worker to move");
 
         // Clear selections
@@ -614,6 +614,8 @@ public class InteractiveGameDisplay extends JFrame {
                             return;
                         }
                     }
+                } else {
+
                 }
 
                 // If valid build locations are displayed

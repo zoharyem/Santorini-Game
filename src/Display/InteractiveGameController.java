@@ -67,6 +67,10 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         gameDisplay.setCurrentPlayer(currentPlayer);
     }
 
+    public InteractiveGameDisplay getDisplay() {
+        return this.gameDisplay;
+    }
+
     /**
      * Start the worker placement phase
      * @param player The player who is placing a worker
@@ -223,6 +227,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         GameMap map = this.gameEngine.getGameMap();
         for (int j = 0; j < NUM_WORKERS; j++) {
             Worker worker = new Worker();
+            System.out.println(j);
             currentPlayer.addWorker(worker);
             while (true) {
                 int randX = rand.nextInt(map.getWidth());
@@ -239,6 +244,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         endPlayerTurn();
     }
 
+
     /**
      * Handle worker selection
      * @param worker The selected worker
@@ -251,6 +257,19 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         // If waiting for move, show valid move locations
         if (waitingForMove) {
+            //check there exists a movement action
+            boolean hasMove = false;
+            for (Worker work:currentPlayer.getWorkers()) {
+                List<Location> validMoveLocations = getValidMoveLocations(work);
+                if (!validMoveLocations.isEmpty()) {
+                    hasMove = true;
+                }
+            }
+            if (!hasMove) {
+                //player loses
+                this.gameEngine.removePlayer(currentPlayer);
+                endPlayerTurn();
+            }
             List<Location> validMoveLocations = getValidMoveLocations(worker);
             gameDisplay.setValidMoveLocations(worker, validMoveLocations);
 
@@ -262,6 +281,19 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         }
         // If waiting for build, show valid build locations
         else {
+            boolean hasBuild = false;
+            //check there exists a building Action
+            for (Worker work:currentPlayer.getWorkers()) {
+                List<Location> validBuildLocations = getValidBuildLocations(work);
+                if (!validBuildLocations.isEmpty()) {
+                    hasBuild = true;
+                }
+            }
+            if (!hasBuild) {
+                //player loses
+                this.gameEngine.removePlayer(currentPlayer);
+                endPlayerTurn();
+            }
             List<Location> validBuildLocations = getValidBuildLocations(worker);
             gameDisplay.setValidBuildLocations(worker, validBuildLocations);
 
@@ -325,19 +357,21 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             activeWorker = worker;
         }
 
-        // Check for win condition - player moved to level 3
-        if (checkWinCondition(worker, previousLocation, location)) {
-            // Handle win
-            JOptionPane.showMessageDialog(gameDisplay,
-                    "Player " + (gameEngine.getPlayers().indexOf(currentPlayer) + 1) + " wins by moving to level 3!",
-                    "Game Over", JOptionPane.INFORMATION_MESSAGE);
-            //end program if won
-            System.exit(0);
-        }
+
 
         // Update display
         gameDisplay.clearSelections();
         updateDisplay();
+
+        // Check for win condition - player moved to level 3
+        if (checkWinCondition(worker, previousLocation, location)) {
+            // Handle win
+            JOptionPane.showMessageDialog(gameDisplay,
+                    "Player " + (currentPlayer.getPlayerNumber()) + " wins by moving to level 3!",
+                    "Game Over", JOptionPane.INFORMATION_MESSAGE);
+            //end program if won
+            System.exit(0);
+        }
 
         // If using god power and it was a second move, now go to build phase
         if (usingGodPower && waitingForMove) {
@@ -564,7 +598,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     private List<Location> getValidMoveLocations(Worker worker) {
         List<Action> actions = new ArrayList<>();
         GameMap gameMap = gameEngine.getGameMap();
-
+        System.out.println(gameMap.getWorkerLocation(worker));
         // Get basic move actions
         for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
             if (gameMap.canMoveToLocation(worker, location)) {

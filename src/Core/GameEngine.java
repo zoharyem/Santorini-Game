@@ -90,12 +90,7 @@ public class GameEngine {
 
         // Create players and their workers
         for (int i = 0; i < NUM_PLAYERS; i++) {
-            players.add(new Player());
-            for (int j = 0; j < NUM_WORKERS; j++) {
-                Worker worker = new Worker();
-                players.get(i).addWorker(worker);
-                // Workers will be placed during setup phase, not randomly here
-            }
+            players.add(new Player(i+1));
         }
 
         godCardManager = GodCardManager.getInstance();
