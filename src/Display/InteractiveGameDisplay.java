@@ -16,6 +16,10 @@ import javax.swing.*;
 /**
  * Enhanced version of GameDisplay with interactive controls
  * Allows players to select workers and actions by clicking
+ *
+ * NOTE: This class contains methods generated with assistance from Claude AI
+ * as part of FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062).
+ * AI-assisted methods are individually marked with comments.
  */
 public class InteractiveGameDisplay extends JFrame {
     private GameMap gameMap;
@@ -114,6 +118,9 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Create fallback images when resource loading fails
+     *
+     * NOTE: This method was generated with assistance from Claude AI as part of
+     * FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062)
      */
     private void createFallbackImages() {
         try {
@@ -258,6 +265,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Update the god card information display
+     * I acknowledge the use of Microsoft Copilot to help find a way for a scrollable text area to default to being scrolled up. I inputted the prompt: “Java Swing scrollable how to scroll to top programmatically”. From its response, I took the relevant methods to call for the text field and their required parameters to set the scroll to the top.
      */
     private void updateGodCardInfo() {
         GodCard godCard = currentPlayer.getGodCard();
@@ -525,6 +533,10 @@ public class InteractiveGameDisplay extends JFrame {
 
         /**
          * Draw a specific building at a location
+         *
+         * NOTE: This method was generated with assistance from Claude AI as part of
+         * FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062)
+         *
          * @param g2d Graphics context
          * @param building The building to draw
          * @param x X coordinate on the grid

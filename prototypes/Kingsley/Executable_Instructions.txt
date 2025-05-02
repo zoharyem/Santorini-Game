@@ -1,6 +1,6 @@
 To create an executable in IntelliJ:
 - Write your source code in a Main class file.
-- ensure resources module marked as resources and src as source
+- ensure resources module marked as resources and src as source. (File -> Project Structure -> modules select src mark as sources and select resources and mark as resources)
 - Go to File > Project Structure > Artifacts
 - Click the "+" icon then JAR -> and click from modules with dependencies.
 - Select your main class when prompted.
