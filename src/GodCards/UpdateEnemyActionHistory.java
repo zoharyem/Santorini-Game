@@ -14,8 +14,9 @@ public interface UpdateEnemyActionHistory {
      * will override, represents that {@link GodCard} knowing
      * an enemy's {@link Action}
      * Should be called right before the {@link Action} is executed
-     * @param player {@link Player} currently having their turn
-     * @param action {@link Action Action} that was chosen to be executed
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param action  {@link Action Action} that was chosen to be executed
      * @param gameMap the {@link GameMap} being played on
      */
     void updateActionHistoryFromEnemy(Player player, Action action, GameMap gameMap);

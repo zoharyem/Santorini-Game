@@ -1,11 +1,10 @@
 package GodCards;
 
 import Actions.Action;
+import java.util.*;
 import Map.GameMap;
 import Player.Player;
 import Player.Worker;
-
-import java.util.*;
 
 /**
  * Singleton manager class used to manage each {@link GodCard} currently in play
@@ -20,7 +19,7 @@ public class GodCardManager {
     private Map<Player, Reset> godCardsReset;
     private List<Map<Player, ?>> mapList;
     private static GodCardManager instance;
-    private final Random rand =  new Random();
+    private final Random rand = new Random();
 
     /**
      * Constructor for the GodCardManager,
@@ -50,7 +49,7 @@ public class GodCardManager {
         godCards.add(new Demeter());
 
         int randomNum;
-        for(Player player: players) {
+        for (Player player : players) {
             randomNum = rand.nextInt((godCards.size()));
             player.setGodCard(godCards.get(randomNum));
             godCards.get(randomNum).setPlayer(player);
@@ -60,6 +59,7 @@ public class GodCardManager {
 
     /**
      * Function to get the only existing instance of a GodCardManager
+     *
      * @return only GodCardManager instance
      */
     public static GodCardManager getInstance() {
@@ -74,7 +74,8 @@ public class GodCardManager {
 
     /**
      * Function to add an {@link AffectsEnemyTurn} {@link GodCard}
-     * @param player {@link Player} who has this {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
      * @param godCard a {@link GodCard} that implements {@link AffectsEnemyTurn}
      */
     public void addAffectsEnemyTurnGodCard(Player player, AffectsEnemyTurn godCard) {
@@ -86,15 +87,19 @@ public class GodCardManager {
      * implement {@link AffectsEnemyTurn}
      * If the current {@link Player} owns one of these,
      * it does not apply to their turn
-     * @param player {@link Player} currently having their turn
-     * @param worker {@link Worker} being selected
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param worker  {@link Worker} being selected
      * @param actions list of {@link Action Actions} to apply function to
      * @param gameMap the {@link GameMap} being played on
      */
-    public void modifyEnemyActionList(Player player, Worker worker, List<Action> actions, GameMap gameMap) {
-        for (Map.Entry<Player, AffectsEnemyTurn> affectsEnemyTurnEntry : godCardsAffectEnemyTurn.entrySet()) {
+    public void modifyEnemyActionList(Player player, Worker worker, List<Action> actions,
+                                      GameMap gameMap) {
+        for (Map.Entry<Player, AffectsEnemyTurn> affectsEnemyTurnEntry :
+                godCardsAffectEnemyTurn.entrySet()) {
             if (affectsEnemyTurnEntry.getKey() != player) {
-                affectsEnemyTurnEntry.getValue().modifyEnemyActionList(player, worker, actions, gameMap);
+                affectsEnemyTurnEntry.getValue()
+                        .modifyEnemyActionList(player, worker, actions, gameMap);
             }
         }
     }
@@ -103,7 +108,8 @@ public class GodCardManager {
 
     /**
      * Function to add an {@link AffectsUserTurn} {@link GodCard}
-     * @param player {@link Player} who has this {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
      * @param godCard a {@link GodCard} that implements {@link AffectsUserTurn}
      */
     public void addAffectsUserTurnGodCard(Player player, AffectsUserTurn godCard) {
@@ -114,12 +120,14 @@ public class GodCardManager {
      * Function to apply the power of a {@link Player Player's} {@link GodCard GodCard}
      * if it implements {@link AffectsUserTurn}
      * Will not apply the power of other {@link Player Player's} {@link GodCard GodCards}
-     * @param player {@link Player} currently having their turn
-     * @param worker {@link Worker} being selected
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param worker  {@link Worker} being selected
      * @param actions list of {@link Action Actions} to apply function to
      * @param gameMap the {@link GameMap} being played on
      */
-    public void modifyUserActionList(Player player, Worker worker, List<Action> actions, GameMap gameMap) {
+    public void modifyUserActionList(Player player, Worker worker, List<Action> actions,
+                                     GameMap gameMap) {
         if (godCardsAffectsUserTurn.containsKey(player)) {
             godCardsAffectsUserTurn.get(player).modifyUserActionList(worker, actions, gameMap);
         }
@@ -129,7 +137,8 @@ public class GodCardManager {
 
     /**
      * Function to add an {@link UpdateEnemyActionHistory} {@link GodCard}
-     * @param player {@link Player} who has this {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
      * @param godCard a {@link GodCard} that implements {@link UpdateEnemyActionHistory}
      */
     public void addUpdateEnemyActionHistory(Player player, UpdateEnemyActionHistory godCard) {
@@ -141,14 +150,17 @@ public class GodCardManager {
      * implement {@link UpdateEnemyActionHistory}
      * If the current {@link Player} owns one of these,
      * it does not update theirs
-     * @param player {@link Player} currently having their turn
-     * @param action {@link Action Actions} that was chosen to be executed
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param action  {@link Action Actions} that was chosen to be executed
      * @param gameMap the {@link GameMap} being played on
      */
     public void updateEnemyActionHistory(Player player, Action action, GameMap gameMap) {
-        for (Map.Entry<Player, UpdateEnemyActionHistory> updateEnemyActionHistoryEntry : godCardsUpdateEnemyActionHistory.entrySet()) {
+        for (Map.Entry<Player, UpdateEnemyActionHistory> updateEnemyActionHistoryEntry :
+                godCardsUpdateEnemyActionHistory.entrySet()) {
             if (updateEnemyActionHistoryEntry.getKey() != player) {
-                updateEnemyActionHistoryEntry.getValue().updateActionHistoryFromEnemy(player, action, gameMap);
+                updateEnemyActionHistoryEntry.getValue()
+                        .updateActionHistoryFromEnemy(player, action, gameMap);
             }
         }
     }
@@ -157,7 +169,8 @@ public class GodCardManager {
 
     /**
      * Function to add an {@link UpdateUserActionHistory} {@link GodCard}
-     * @param player {@link Player} who has this {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
      * @param godCard a {@link GodCard} that implements {@link UpdateUserActionHistory}
      */
     public void addUpdateUserActionHistory(Player player, UpdateUserActionHistory godCard) {
@@ -169,8 +182,9 @@ public class GodCardManager {
      * {@link Player Player's} {@link GodCard GodCards} that
      * implements {@link UpdateUserActionHistory}
      * Will not update enemy {@link Player Player's} {@link GodCard GodCards}
-     * @param player {@link Player} currently having their turn
-     * @param action {@link Action Actions} that was chosen to be executed
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param action  {@link Action Actions} that was chosen to be executed
      * @param gameMap the {@link GameMap} being played on
      */
     public void updateUserActionHistory(Player player, Action action, GameMap gameMap) {
@@ -183,7 +197,8 @@ public class GodCardManager {
 
     /**
      * Function to add an {@link Reset} {@link GodCard}
-     * @param player {@link Player} who has this {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
      * @param godCard a {@link GodCard} that implements {@link Reset}
      */
     public void addReset(Player player, Reset godCard) {
@@ -194,6 +209,7 @@ public class GodCardManager {
      * Function to reset a {@link Player Player's} {@link GodCard GodCards} that
      * implements {@link Reset}, should be called at the very start of a turn
      * Will not reset enemy {@link Player Player's} {@link GodCard GodCards}
+     *
      * @param player {@link Player} currently having their turn
      */
     public void resetGodCard(Player player) {
@@ -205,6 +221,7 @@ public class GodCardManager {
     /**
      * Function to remove a {@link Player} from the manager,
      * means removing all entries that have this {@link Player} as a key
+     *
      * @param player {@link Player} to be removed from the game
      */
     public void removePlayer(Player player) {

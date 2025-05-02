@@ -1,22 +1,26 @@
 package Display;
 
-import Map.*;
-import Actions.*;
-import GodCards.*;
-import Player.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.awt.image.*;
-import java.io.*;
-import java.util.*;
-import java.util.List;
+import Actions.ActionFunctionality;
+import GodCards.GodCard;
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import Map.Building;
+import Map.GameMap;
+import Map.Location;
+import Player.Player;
+import Player.Worker;
 
 /**
  * Enhanced version of GameDisplay with interactive controls
  * Allows players to select workers and actions by clicking
- *
+ * <p>
  * NOTE: This class contains methods generated with assistance from Claude AI
  * as part of FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062).
  * AI-assisted methods are individually marked with comments.
@@ -50,6 +54,7 @@ public class InteractiveGameDisplay extends JFrame {
     private JTextArea godCardInfoArea;
     private JLabel statusLabel;
     private JScrollPane scrollPane;
+
     /**
      * Interface for action selection callback
      */
@@ -59,6 +64,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Constructor for InteractiveGameDisplay
+     *
      * @param gameMap The game map to display
      * @param players List of players in the game
      */
@@ -77,6 +83,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set callback for action selection
+     *
      * @param callback The callback to invoke when an action is selected
      */
     public void setActionSelectionCallback(ActionSelectionCallback callback) {
@@ -104,7 +111,8 @@ public class InteractiveGameDisplay extends JFrame {
             workerImages = new BufferedImage[3];
             workerImages[0] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerBlue.png"));
             workerImages[1] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerGreen.png"));
-            workerImages[2] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerPurple.png"));
+            workerImages[2] =
+                    ImageIO.read(this.getClass().getResourceAsStream("/WorkerPurple.png"));
 
             System.out.println("Successfully loaded all images");
         } catch (IOException e) {
@@ -118,7 +126,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Create fallback images when resource loading fails
-     *
+     * <p>
      * NOTE: This method was generated with assistance from Claude AI as part of
      * FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062)
      */
@@ -188,6 +196,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Create the player information panel
+     *
      * @return JPanel containing player information
      */
     private JPanel createInfoPanel() {
@@ -265,7 +274,10 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Update the god card information display
-     * I acknowledge the use of Microsoft Copilot to help find a way for a scrollable text area to default to being scrolled up. I inputted the prompt: “Java Swing scrollable how to scroll to top programmatically”. From its response, I took the relevant methods to call for the text field and their required parameters to set the scroll to the top.
+     * I acknowledge the use of Microsoft Copilot to help find a way for a scrollable text area
+     * to default to being scrolled up. I inputted the prompt: “Java Swing scrollable how to
+     * scroll to top programmatically”. From its response, I took the relevant methods to call
+     * for the text field and their required parameters to set the scroll to the top.
      */
     private void updateGodCardInfo() {
         GodCard godCard = currentPlayer.getGodCard();
@@ -274,13 +286,17 @@ public class InteractiveGameDisplay extends JFrame {
             info.append(godCard.getName()).append("\n\n");
             info.append("Power: ").append(godCard.getPowerDescription());
             godCardInfoArea.setText(info.toString());
-            //the following two lines were generated with the aid of Microsoft Copilot. Copilot was used to help find a solution for the text field not defaulting to scrolling to the top.
+            //the following two lines were generated with the aid of Microsoft Copilot. Copilot
+            // was used to help find a solution for the text field not defaulting to scrolling to
+            // the top.
             godCardInfoArea.setCaretPosition(0);
             godCardInfoArea.scrollRectToVisible(new Rectangle());
 
         } else {
             godCardInfoArea.setText("No God Card assigned");
-            //the following two lines were generated with the aid of Microsoft Copilot. Copilot was used to help find a solution for the text field not defaulting to scrolling to the top.
+            //the following two lines were generated with the aid of Microsoft Copilot. Copilot
+            // was used to help find a solution for the text field not defaulting to scrolling to
+            // the top.
             godCardInfoArea.setCaretPosition(0);
             godCardInfoArea.scrollRectToVisible(new Rectangle());
 
@@ -289,6 +305,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set a status message to display to the user
+     *
      * @param message The message to display
      */
     public void setStatusMessage(String message) {
@@ -298,13 +315,14 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set the current active player and update UI
+     *
      * @param player The player who is now active
      */
     public void setCurrentPlayer(Player player) {
         this.currentPlayer = player;
         int playerIndex = player.getPlayerNumber();
         currentPlayerLabel.setText("Current Player: Player " + (playerIndex));
-        currentPlayerLabel.setForeground(getPlayerColor(playerIndex-1));
+        currentPlayerLabel.setForeground(getPlayerColor(playerIndex - 1));
         statusLabel.setText("Select a worker to move");
 
         // Clear selections
@@ -319,6 +337,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set valid placement locations for worker setup
+     *
      * @param locations List of valid locations for worker placement
      */
     public void setValidPlacements(List<Location> locations) {
@@ -331,7 +350,8 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set valid move locations for the selected worker
-     * @param worker The selected worker
+     *
+     * @param worker    The selected worker
      * @param locations List of valid locations to move to
      */
     public void setValidMoveLocations(Worker worker, List<Location> locations) {
@@ -344,7 +364,8 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Set valid build locations for the selected worker
-     * @param worker The selected worker
+     *
+     * @param worker    The selected worker
      * @param locations List of valid locations to build on
      */
     public void setValidBuildLocations(Worker worker, List<Location> locations) {
@@ -357,6 +378,7 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Highlights a worker to indicate it can be clicked to skip using a god power
+     *
      * @param worker The worker that can be clicked to skip
      */
     public void highlightWorkerForSkip(Worker worker) {
@@ -385,14 +407,18 @@ public class InteractiveGameDisplay extends JFrame {
 
     /**
      * Get color based on player index
+     *
      * @param playerIndex The index of the player
      * @return Color associated with that player
      */
     private Color getPlayerColor(int playerIndex) {
         switch (playerIndex) {
-            case 0: return Color.BLUE;
-            case 1: return Color.GREEN;
-            default: return Color.MAGENTA;
+            case 0:
+                return Color.BLUE;
+            case 1:
+                return Color.GREEN;
+            default:
+                return Color.MAGENTA;
         }
     }
 
@@ -413,6 +439,7 @@ public class InteractiveGameDisplay extends JFrame {
 
         /**
          * Set the worker that can be clicked to skip using a god power
+         *
          * @param worker The worker to highlight for skipping
          */
         public void setSkipHighlightWorker(Worker worker) {
@@ -424,13 +451,14 @@ public class InteractiveGameDisplay extends JFrame {
             super.paintComponent(g);
             //set tile size based off available space
             Dimension tileDimension = this.getSize();
-            this.tileHeight = tileDimension.height/boardHeight;
-            this.tileWidth = tileDimension.width/boardWidth;
+            this.tileHeight = tileDimension.height / boardHeight;
+            this.tileWidth = tileDimension.width / boardWidth;
 
             Graphics2D g2d = (Graphics2D) g;
 
             // Enable anti-aliasing
-            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
 
             // Draw the board
             drawBoard(g2d);
@@ -447,6 +475,7 @@ public class InteractiveGameDisplay extends JFrame {
 
         /**
          * Draw the game board grid
+         *
          * @param g2d Graphics context
          */
         private void drawBoard(Graphics2D g2d) {
@@ -455,18 +484,21 @@ public class InteractiveGameDisplay extends JFrame {
                 for (int y = 0; y < boardHeight; y++) {
                     // Draw cell background
                     g2d.setColor(new Color(230, 240, 255)); // Light blue
-                    g2d.fillRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth, this.tileHeight);
+                    g2d.fillRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth,
+                            this.tileHeight);
 
                     // Draw cell border
                     g2d.setColor(Color.BLACK);
                     g2d.setStroke(new BasicStroke(1));
-                    g2d.drawRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth, this.tileHeight);
+                    g2d.drawRect(x * this.tileWidth, y * this.tileHeight, this.tileWidth,
+                            this.tileHeight);
                 }
             }
         }
 
         /**
          * Highlight valid move or build locations
+         *
          * @param g2d Graphics context
          */
         private void highlightValidLocations(Graphics2D g2d) {
@@ -474,7 +506,8 @@ public class InteractiveGameDisplay extends JFrame {
             if (!validMoveLocations.isEmpty()) {
                 g2d.setColor(new Color(100, 255, 100, 100)); // Semi-transparent green
                 for (Location location : validMoveLocations) {
-                    g2d.fillRect(location.getX() * this.tileWidth, location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
+                    g2d.fillRect(location.getX() * this.tileWidth,
+                            location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
 
@@ -482,7 +515,8 @@ public class InteractiveGameDisplay extends JFrame {
             if (!validBuildLocations.isEmpty()) {
                 g2d.setColor(new Color(255, 200, 100, 100)); // Semi-transparent orange
                 for (Location location : validBuildLocations) {
-                    g2d.fillRect(location.getX() * this.tileWidth, location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
+                    g2d.fillRect(location.getX() * this.tileWidth,
+                            location.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
                 }
             }
 
@@ -491,13 +525,16 @@ public class InteractiveGameDisplay extends JFrame {
                 Location workerLocation = gameMap.getWorkerLocation(selectedWorker);
                 if (workerLocation != null) {
                     g2d.setColor(new Color(255, 255, 0, 150)); // Semi-transparent yellow
-                    g2d.fillRect(workerLocation.getX() * this.tileWidth, workerLocation.getY() * this.tileHeight, this.tileWidth, this.tileHeight);
+                    g2d.fillRect(workerLocation.getX() * this.tileWidth,
+                            workerLocation.getY() * this.tileHeight, this.tileWidth,
+                            this.tileHeight);
                 }
             }
         }
 
         /**
          * Draw all buildings on the board
+         *
          * @param g2d Graphics context
          */
         private void drawBuildings(Graphics2D g2d) {
@@ -533,14 +570,14 @@ public class InteractiveGameDisplay extends JFrame {
 
         /**
          * Draw a specific building at a location
-         *
+         * <p>
          * NOTE: This method was generated with assistance from Claude AI as part of
          * FIT3077 Sprint 2 for Team Hermes (CL_Tuesday04pm_Team062)
          *
-         * @param g2d Graphics context
+         * @param g2d      Graphics context
          * @param building The building to draw
-         * @param x X coordinate on the grid
-         * @param y Y coordinate on the grid
+         * @param x        X coordinate on the grid
+         * @param y        Y coordinate on the grid
          */
         private void drawBuildingAtLocation(Graphics2D g2d, Building building, int x, int y) {
             int level = building.getLevel();
@@ -575,6 +612,7 @@ public class InteractiveGameDisplay extends JFrame {
 
         /**
          * Draw all workers on the board
+         *
          * @param g2d Graphics context
          */
         private void drawWorkers(Graphics2D g2d) {
@@ -592,7 +630,7 @@ public class InteractiveGameDisplay extends JFrame {
                         int y = location.getY();
 
                         // Calculate worker size (60% of tile size)
-                        int workerSize = (int)(this.tileWidth * 0.6);
+                        int workerSize = (int) (this.tileWidth * 0.6);
                         int xPos = x * this.tileWidth + (this.tileWidth - workerSize) / 2;
                         int yPos = y * this.tileHeight + (this.tileHeight - workerSize) / 2;
 
@@ -632,7 +670,8 @@ public class InteractiveGameDisplay extends JFrame {
                             if (actionCallback != null) {
                                 if (selectedWorker != null) {
                                     // Regular move action
-                                    actionCallback.onActionSelected(selectedWorker, location, ActionFunctionality.MOVE);
+                                    actionCallback.onActionSelected(selectedWorker, location,
+                                            ActionFunctionality.MOVE);
                                 } else {
                                     // Worker placement or other action without selected worker
                                     actionCallback.onActionSelected(null, location, null);
@@ -651,7 +690,8 @@ public class InteractiveGameDisplay extends JFrame {
                     for (Location location : validBuildLocations) {
                         if (location.getX() == gridX && location.getY() == gridY) {
                             if (actionCallback != null && selectedWorker != null) {
-                                actionCallback.onActionSelected(selectedWorker, location, ActionFunctionality.BUILD);
+                                actionCallback.onActionSelected(selectedWorker, location,
+                                        ActionFunctionality.BUILD);
                             }
                             return;
                         }
@@ -666,7 +706,8 @@ public class InteractiveGameDisplay extends JFrame {
                             skipWorkerLocation.getY() == gridY) {
                         if (actionCallback != null) {
                             // Send special "NONE" action type to indicate skipping
-                            actionCallback.onActionSelected(skipHighlightWorker, null, ActionFunctionality.NONE);
+                            actionCallback.onActionSelected(skipHighlightWorker, null,
+                                    ActionFunctionality.NONE);
                         }
                         return;
                     }
@@ -699,16 +740,20 @@ public class InteractiveGameDisplay extends JFrame {
         }
 
         @Override
-        public void mousePressed(MouseEvent e) {}
+        public void mousePressed(MouseEvent e) {
+        }
 
         @Override
-        public void mouseReleased(MouseEvent e) {}
+        public void mouseReleased(MouseEvent e) {
+        }
 
         @Override
-        public void mouseEntered(MouseEvent e) {}
+        public void mouseEntered(MouseEvent e) {
+        }
 
         @Override
-        public void mouseExited(MouseEvent e) {}
+        public void mouseExited(MouseEvent e) {
+        }
     }
 
     /**

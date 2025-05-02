@@ -10,7 +10,8 @@ import Player.Worker;
 public class BuildDomeAction extends Action {
     /**
      * Constructor for a BuildDomeAction
-     * @param worker The {@link Worker} that will execute this BuildDomeAction
+     *
+     * @param worker   The {@link Worker} that will execute this BuildDomeAction
      * @param location The {@link Location} that the Dome will be built on
      */
     public BuildDomeAction(Worker worker, Location location) {
@@ -21,6 +22,7 @@ public class BuildDomeAction extends Action {
     /**
      * Function to representing executing this BuildDomeAction,
      * thus building a Dome
+     *
      * @param gameMap The {@link GameMap} that the Dome will be built on
      */
     @Override
@@ -30,6 +32,7 @@ public class BuildDomeAction extends Action {
 
     /**
      * toString method that converts this BuildDomeAction into a String
+     *
      * @return String representing this BuildDomeAction
      */
     @Override

@@ -2,7 +2,6 @@ package Player;
 
 import Actions.Action;
 import GodCards.GodCard;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,10 +18,11 @@ public class Player {
 
     /**
      * Constructor for a Player with a {@link GodCard}
-     * @param godCard The {@link GodCard} this Player will have
+     *
+     * @param godCard      The {@link GodCard} this Player will have
      * @param playerNumber The player's number
      */
-    public Player(GodCard godCard,int playerNumber) {
+    public Player(GodCard godCard, int playerNumber) {
         this.godCard = godCard;
         workers = new ArrayList<>();
         hasMoved = false;
@@ -33,6 +33,7 @@ public class Player {
     /**
      * Constructor for a Player with no {@link GodCard},
      * its {@link GodCard} will be null
+     *
      * @param playerNumber The player's number
      */
     public Player(int playerNumber) {
@@ -43,8 +44,10 @@ public class Player {
         this.playerNumber = playerNumber;
 
     }
+
     /**
      * Function to get the Player number
+     *
      * @return the player's number
      */
     public int getPlayerNumber() {
@@ -63,6 +66,7 @@ public class Player {
     /**
      * Function to get all the {@link Action Actions}
      * that this Player's {@link Worker Workers'} can currently take
+     *
      * @return a list of all Actions the Workers' can currently take
      */
     public List<Action> getAllWorkerActions() {
@@ -77,6 +81,7 @@ public class Player {
 
     /**
      * Function to return all {@link Worker Workers} that this Player controls
+     *
      * @return list of all {@link Worker Workers}
      */
     public List<Worker> getWorkers() {
@@ -85,6 +90,7 @@ public class Player {
 
     /**
      * Function to add a {@link Worker} to be controlled by this Player
+     *
      * @param worker {@link Worker} to be added
      */
     public void addWorker(Worker worker) {
@@ -93,6 +99,7 @@ public class Player {
 
     /**
      * Function to remove a {@link Worker} from this Player
+     *
      * @param worker {@link Worker} to be removed
      */
     public void removeWorker(Worker worker) {
@@ -101,6 +108,7 @@ public class Player {
 
     /**
      * Function to get the {@link GodCard} of this Player
+     *
      * @return the {@link GodCard}
      */
     public GodCard getGodCard() {
@@ -109,6 +117,7 @@ public class Player {
 
     /**
      * Function to set the {@link GodCard} of this Player
+     *
      * @param godCard {@link GodCard} to be set
      */
     public void setGodCard(GodCard godCard) {
@@ -117,6 +126,7 @@ public class Player {
 
     /**
      * Function to check whether this Player has built this turn
+     *
      * @return boolean representing whether the Player has built this turn
      */
     public boolean hasBuilt() {
@@ -125,6 +135,7 @@ public class Player {
 
     /**
      * Function to set whether this Player has built this turn
+     *
      * @param hasBuilt boolean representing whether the Player has built this turn
      */
     public void setHasBuilt(boolean hasBuilt) {
@@ -133,6 +144,7 @@ public class Player {
 
     /**
      * Function to check whether this Player has moved this turn
+     *
      * @return boolean representing whether the Player has moved this turn
      */
     public boolean hasMoved() {
@@ -141,6 +153,7 @@ public class Player {
 
     /**
      * Function to set whether this Player has moved this turn
+     *
      * @param hasMoved boolean representing whether the Player has moved this turn
      */
     public void setHasMoved(boolean hasMoved) {

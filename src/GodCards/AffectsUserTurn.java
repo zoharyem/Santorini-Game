@@ -1,11 +1,10 @@
 package GodCards;
 
 import Actions.Action;
+import java.util.List;
 import Map.GameMap;
 import Player.Player;
 import Player.Worker;
-
-import java.util.List;
 
 /**
  * Interface representing the modular ability of a {@link GodCard}
@@ -18,7 +17,8 @@ public interface AffectsUserTurn {
      * and their available {@link Action Actions}
      * Assumes that the {@link Player} currently having their turn,
      * is the {@link Player} that has this {@link GodCard}
-     * @param worker {@link Worker} being selected
+     *
+     * @param worker  {@link Worker} being selected
      * @param actions list of {@link Action Actions} to apply function to
      * @param gameMap the {@link GameMap} being played on
      * @return list of updated {@link Action Actions}

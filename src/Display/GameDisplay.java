@@ -1,15 +1,20 @@
 package Display;
 
-import Map.*;
-import GodCards.*;
-import Player.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.awt.image.*;
-import java.io.*;
+import GodCards.Artemis;
+import GodCards.Demeter;
+import GodCards.GodCard;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import java.util.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import Map.Building;
+import Map.GameMap;
+import Map.Location;
+import Player.Player;
+import Player.Worker;
 
 /**
  * GameDisplay class handles all UI rendering for the Santorini game.
@@ -37,6 +42,7 @@ public class GameDisplay extends JFrame {
 
     /**
      * Constructor for GameDisplay
+     *
      * @param gameMap The game map to display
      * @param players List of players in the game
      */
@@ -148,6 +154,7 @@ public class GameDisplay extends JFrame {
 
     /**
      * Create the player information panel
+     *
      * @return JPanel containing player information
      */
     private JPanel createInfoPanel() {
@@ -206,6 +213,7 @@ public class GameDisplay extends JFrame {
 
     /**
      * Set the current active player and update UI
+     *
      * @param player The player who is now active
      */
     public void setCurrentPlayer(Player player) {
@@ -219,14 +227,18 @@ public class GameDisplay extends JFrame {
 
     /**
      * Get color based on player index
+     *
      * @param playerIndex The index of the player
      * @return Color associated with that player
      */
     private Color getPlayerColor(int playerIndex) {
         switch (playerIndex) {
-            case 0: return Color.BLUE;
-            case 1: return Color.GREEN;
-            default: return Color.MAGENTA;
+            case 0:
+                return Color.BLUE;
+            case 1:
+                return Color.GREEN;
+            default:
+                return Color.MAGENTA;
         }
     }
 
@@ -246,7 +258,8 @@ public class GameDisplay extends JFrame {
             Graphics2D g2d = (Graphics2D) g;
 
             // Enable anti-aliasing
-            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
 
             // Draw the board
             drawBoard(g2d);
@@ -260,6 +273,7 @@ public class GameDisplay extends JFrame {
 
         /**
          * Draw the game board grid
+         *
          * @param g2d Graphics context
          */
         private void drawBoard(Graphics2D g2d) {
@@ -277,6 +291,7 @@ public class GameDisplay extends JFrame {
 
         /**
          * Draw all buildings on the board
+         *
          * @param g2d Graphics context
          */
         private void drawBuildings(Graphics2D g2d) {
@@ -296,10 +311,11 @@ public class GameDisplay extends JFrame {
 
         /**
          * Draw a specific building at a location
-         * @param g2d Graphics context
+         *
+         * @param g2d      Graphics context
          * @param building The building to draw
-         * @param x X coordinate on the grid
-         * @param y Y coordinate on the grid
+         * @param x        X coordinate on the grid
+         * @param y        Y coordinate on the grid
          */
         private void drawBuildingAtLocation(Graphics2D g2d, Building building, int x, int y) {
             int level = building.getLevel();
@@ -333,6 +349,7 @@ public class GameDisplay extends JFrame {
 
         /**
          * Draw all workers on the board
+         *
          * @param g2d Graphics context
          */
         private void drawWorkers(Graphics2D g2d) {
@@ -350,7 +367,7 @@ public class GameDisplay extends JFrame {
                         int y = location.getY();
 
                         // Calculate worker size (60% of tile size)
-                        int workerSize = (int)(tileSize * 0.6);
+                        int workerSize = (int) (tileSize * 0.6);
                         int xPos = x * tileSize + (tileSize - workerSize) / 2;
                         int yPos = y * tileSize + (tileSize - workerSize) / 2;
 

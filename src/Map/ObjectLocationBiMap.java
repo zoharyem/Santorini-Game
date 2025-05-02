@@ -4,8 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * A mapping class used map objects to {@link Location}s and {@link Location}s to objects in the {@link GameMap}.
- * Enables efficient searching for objects and {@link Location}s while reducing dependencies between classes.
+ * A mapping class used map objects to {@link Location}s and {@link Location}s to objects in the
+ * {@link GameMap}.
+ * Enables efficient searching for objects and {@link Location}s while reducing dependencies
+ * between classes.
+ *
  * @param <O> the type of object being tracked.
  * @param <L> the type of {@link Location} being tracked.
  */
@@ -25,7 +28,7 @@ public class ObjectLocationBiMap<O, L extends Location> {
      * Adds an object to a {@link Location}.
      * If the object or location already exists in the map, the existing entry is replaced.
      *
-     * @param object the object to be mapped.
+     * @param object   the object to be mapped.
      * @param location the {@link Location} being mapped.
      * @throws IllegalArgumentException when either of the inputs are already in this bimap
      */
@@ -48,7 +51,7 @@ public class ObjectLocationBiMap<O, L extends Location> {
      * Moves an object to a {@link Location}.
      * Replaces the previous mapping for this {@link Location}.
      *
-     * @param object the object to be mapped.
+     * @param object      the object to be mapped.
      * @param newLocation the new {@link Location} being mapped.
      * @throws IllegalArgumentException when newLocation already contains an object
      */
@@ -85,6 +88,7 @@ public class ObjectLocationBiMap<O, L extends Location> {
 
     /**
      * Gets the object at a {@link Location}.
+     *
      * @param location the {@link Location} holding the object.
      * @return the object at the {@link Location}.
      */
@@ -94,6 +98,7 @@ public class ObjectLocationBiMap<O, L extends Location> {
 
     /**
      * Gets the {@link Location} of an object.
+     *
      * @param object the object.
      * @return the {@link Location} of the object.
      */

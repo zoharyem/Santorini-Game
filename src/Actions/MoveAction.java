@@ -10,7 +10,8 @@ import Player.Worker;
 public class MoveAction extends Action {
     /**
      * Constructor for a MoveAction
-     * @param worker The {@link Worker} that will execute this MoveAction
+     *
+     * @param worker   The {@link Worker} that will execute this MoveAction
      * @param location The {@link Location} that that will be moved to
      */
     public MoveAction(Worker worker, Location location) {
@@ -21,6 +22,7 @@ public class MoveAction extends Action {
     /**
      * Function to representing executing this MoveAction,
      * thus moving the {@link Worker}
+     *
      * @param gameMap The {@link GameMap} that will be moved on
      */
     @Override
@@ -30,6 +32,7 @@ public class MoveAction extends Action {
 
     /**
      * toString method that converts this MoveAction into a String
+     *
      * @return String representing this MoveAction
      */
     @Override

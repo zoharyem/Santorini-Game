@@ -1,9 +1,8 @@
 package Map;
 
-import Player.Worker;
-
 import java.util.ArrayList;
 import java.util.List;
+import Player.Worker;
 
 /**
  * A Class used to represent the Santorini GameMap.
@@ -13,14 +12,14 @@ public class GameMap {
     private Location[][] map;
     private final int width;
     private final int height;
-    private ObjectLocationBiMap<Worker, Location> workerLocationBiMap;  // Changed to use generic ObjectLocationBiMap
+    private ObjectLocationBiMap<Worker, Location> workerLocationBiMap;
     private ObjectLocationBiMap<Building, Location> buildingLocationBiMap;
 
     /**
      * The constructor for the GameMap Class.
      * Instantiates a location on the map for each coordinate.
      *
-     * @param width: the width of the map.
+     * @param width:  the width of the map.
      * @param height: the height of the map.
      */
     public GameMap(int width, int height) {
@@ -34,12 +33,13 @@ public class GameMap {
             }
         }
 
-        workerLocationBiMap = new ObjectLocationBiMap<Worker, Location>();  // Changed to use generic ObjectLocationBiMap
+        workerLocationBiMap = new ObjectLocationBiMap<Worker, Location>();
         buildingLocationBiMap = new ObjectLocationBiMap<Building, Location>();
     }
 
     /**
      * A function that returns the width
+     *
      * @return an integer width
      */
     public int getWidth() {
@@ -48,6 +48,7 @@ public class GameMap {
 
     /**
      * A function that returns the height
+     *
      * @return an integer height
      */
     public int getHeight() {
@@ -57,16 +58,19 @@ public class GameMap {
     /**
      * Function that checks whether a {@link Location}
      * can have a {@link Worker} on it
+     *
      * @param location {@link Location} to check
      * @return boolean representing whether the {@link Location} can have a {@link Worker}
      */
     public boolean locationCanHaveWorker(Location location) {
-        return !locationHasWorker(location) && location.getFunctionality().contains(LocationFunctionality.ENTERABLE);
+        return !locationHasWorker(location) &&
+                location.getFunctionality().contains(LocationFunctionality.ENTERABLE);
     }
 
 
     /**
      * A function that returns the adjacent {@link Location}s to a given {@link Location}.
+     *
      * @param location: an {@link Location}.
      * @return a list of {@link Location} objects that are adjacent to location in the GameMap.
      */
@@ -74,7 +78,8 @@ public class GameMap {
         ArrayList<Location> adjacentLocations = new ArrayList<>();
         for (int i = location.getX() - 1; i < location.getX() + 2; i++) {
             for (int j = location.getY() - 1; j < location.getY() + 2; j++) {
-                if (i >= 0 && i < width && j >= 0 && j < height && !(i == location.getX() && j == location.getY())) {
+                if (i >= 0 && i < width && j >= 0 && j < height &&
+                        !(i == location.getX() && j == location.getY())) {
                     adjacentLocations.add(map[i][j]);
                 }
             }
@@ -84,7 +89,9 @@ public class GameMap {
     }
 
     /**
-     * A function that finds a {@link Location} object located at specific coordinates on the GameMap.
+     * A function that finds a {@link Location} object located at specific coordinates on the
+     * GameMap.
+     *
      * @param x: the x coordinate to search.
      * @param y: the y coordinate to search.
      * @return the {@link Location} at the x and y coordinate.
@@ -95,6 +102,7 @@ public class GameMap {
 
     /**
      * A function that returns the {@link Location} of a worker.
+     *
      * @param worker: a {@link Worker} object.
      * @return The {@link Location} the worker is on.
      */
@@ -104,6 +112,7 @@ public class GameMap {
 
     /**
      * Function to get the {@link Worker} at a specified {@link Location}
+     *
      * @param location specified {@link Location}
      * @return {@link Worker} at the specified {@link Location}
      */
@@ -113,6 +122,7 @@ public class GameMap {
 
     /**
      * A function that checks if a {@link Location} has a {@link Worker} on it.
+     *
      * @param location: a {@link Location} object.
      * @return A boolean indicating whether the Location has a worker.
      */
@@ -122,7 +132,8 @@ public class GameMap {
 
     /**
      * A function that adds a {@link Worker} to a {@link Location}.
-     * @param worker an {@link Worker}.
+     *
+     * @param worker   an {@link Worker}.
      * @param location an {@link Location}.
      */
     public void addWorker(Worker worker, Location location) {
@@ -134,7 +145,8 @@ public class GameMap {
 
     /**
      * A function that moves a {@link Worker} to a {@link Location}.
-     * @param worker an {@link Worker}.
+     *
+     * @param worker      an {@link Worker}.
      * @param newLocation an {@link Location} that the worker will move to.
      */
     public void moveWorker(Worker worker, Location newLocation) {
@@ -146,6 +158,7 @@ public class GameMap {
 
     /**
      * A function that removes a {@link Worker} from a {@link Location}.
+     *
      * @param worker an {@link Worker}.
      */
     public void removeWorker(Worker worker) {
@@ -154,6 +167,7 @@ public class GameMap {
 
     /**
      * A function that returns the {@link Location} of a {@link Building}.
+     *
      * @param building a {@link Building} object.
      * @return the {@link Location} of the building.
      */
@@ -163,8 +177,10 @@ public class GameMap {
 
     /**
      * A function that returns the {@link Building} at a {@link Location}.
+     *
      * @param location a {@link Location} on the GameMap
-     * @return the {@link Building} at that location or a Null object if no {@link Building} is there.
+     * @return the {@link Building} at that location or a Null object if no {@link Building} is
+     * there.
      */
     public Building getBuildingAtLocation(Location location) {
         return buildingLocationBiMap.getObjectAtLocation(location);
@@ -172,6 +188,7 @@ public class GameMap {
 
     /**
      * A function that checks if a {@link Location} has a {@link Building}.
+     *
      * @param location a {@link Location} on the GameMap
      * @return a boolean. true if the {@link Location} has a {@link Building}, false otherwise.
      */
@@ -181,6 +198,7 @@ public class GameMap {
 
     /**
      * A function that constructs a level of a Building.
+     *
      * @param location an {@link Location}.
      */
     public void buildBuilding(Location location) {
@@ -195,9 +213,11 @@ public class GameMap {
 
     /**
      * A function that checks if a {@link Worker} can move onto a {@link Location}.
-     * @param worker a {@link Worker}.
+     *
+     * @param worker   a {@link Worker}.
      * @param location a {@link Location}.
-     * @return a boolean. true if a {@link Worker} can move onto a {@link Location}, false otherwise.
+     * @return a boolean. true if a {@link Worker} can move onto a {@link Location}, false
+     * otherwise.
      */
     public boolean canMoveToLocation(Worker worker, Location location) {
         if (!location.getFunctionality().contains(LocationFunctionality.ENTERABLE)) {
@@ -245,6 +265,7 @@ public class GameMap {
 
     /**
      * A function that checks if a level can be built at a {@link Location}.
+     *
      * @param location a {@link Location}.
      * @return a boolean. true if a level can be built at this {@link Location}, false otherwise.
      */
@@ -253,11 +274,13 @@ public class GameMap {
         if (locationHasBuilding(location)) {
             buildingCanBuild = getBuildingAtLocation(location).canBuildBuilding();
         }
-        return !locationHasWorker(location) && buildingCanBuild && location.getFunctionality().contains(LocationFunctionality.BUILDABLE);
+        return !locationHasWorker(location) && buildingCanBuild &&
+                location.getFunctionality().contains(LocationFunctionality.BUILDABLE);
     }
 
     /**
      * A function that checks if a dome can be built at a {@link Location}.
+     *
      * @param location a {@link Location}.
      * @return a boolean. true if a dome can be built at this {@link Location}, false otherwise.
      */
@@ -280,6 +303,7 @@ public class GameMap {
 
     /**
      * A function that constructs a dome on a Building.
+     *
      * @param location an {@link Location}.
      * @return a boolean. True is a dome was built, false otherwise.
      */
@@ -302,6 +326,7 @@ public class GameMap {
 
     /**
      * A function that acts as a getter for this object's {@link GameMap#map}.
+     *
      * @return this object's {@link GameMap#map}
      */
     public Location[][] getMap() {
@@ -319,7 +344,8 @@ public class GameMap {
                 builder.append("[");
                 if (locationHasWorker(location)) {
                     builder.append("W");
-                } else if (locationHasBuilding(location) && getBuildingAtLocation(location).getLevel() > 0) {
+                } else if (locationHasBuilding(location) &&
+                        getBuildingAtLocation(location).getLevel() > 0) {
                     builder.append(getBuildingAtLocation(location).getLevel());
                 } else {
                     builder.append(" ");

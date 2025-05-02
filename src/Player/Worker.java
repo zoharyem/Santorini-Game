@@ -1,7 +1,6 @@
 package Player;
 
 import Actions.Action;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +21,7 @@ public class Worker {
     /**
      * Function to get all {@link Action Actions} this Worker
      * can currently take
+     *
      * @return list of all {@link Action Actions} this Worker can currently take
      */
     public List<Action> getActions() {
@@ -31,6 +31,7 @@ public class Worker {
     /**
      * Function to set all {@link Action Actions} this Worker
      * can currently take
+     *
      * @param actions list of all {@link Action Actions} to be set
      */
     public void setActions(List<Action> actions) {
@@ -40,6 +41,7 @@ public class Worker {
     /**
      * Function to add a list of {@link Action Actions} to
      * the existing list this Worker can take
+     *
      * @param actions list of all {@link Action Actions} to be added
      */
     public void addActions(List<Action> actions) {
@@ -49,6 +51,7 @@ public class Worker {
     /**
      * Function to add an {@link Action} to
      * the existing list this Worker can take
+     *
      * @param action {@link Action} to be added
      */
     public void addAction(Action action) {

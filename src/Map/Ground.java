@@ -6,6 +6,7 @@ package Map;
 public class Ground extends Location {
     /**
      * The constructor for the Ground Class.
+     *
      * @param x the ground's x coordinate.
      * @param y the ground's y coordinate.
      */

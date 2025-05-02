@@ -1,12 +1,14 @@
 package Display;
-import Core.GameEngine;
-import Player.*;
 
+import Core.GameEngine;
 import javax.swing.*;
-import java.util.*;
+import java.util.ArrayList;
+import Player.Player;
+import Player.Worker;
 
 /**
- * GameTurn manages the sequence of turns between players, including the initial worker placement phase.
+ * GameTurn manages the sequence of turns between players, including the initial worker placement
+ * phase.
  */
 public class GameTurn implements InteractiveGameController.TurnEndListener {
     private GameEngine gameEngine;
@@ -22,10 +24,12 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
 
     /**
      * Constructor for GameTurn
-     * @param gameEngine The game engine
+     *
+     * @param gameEngine     The game engine
      * @param gameController The interactive game controller
      */
-    public GameTurn(GameEngine gameEngine, InteractiveGameController gameController,int workersPerPlayer) {
+    public GameTurn(GameEngine gameEngine, InteractiveGameController gameController,
+                    int workersPerPlayer) {
         this.gameEngine = gameEngine;
         this.gameController = gameController;
         this.players = gameEngine.getPlayers();

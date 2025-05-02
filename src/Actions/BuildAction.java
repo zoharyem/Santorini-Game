@@ -11,7 +11,8 @@ import Player.Worker;
 public class BuildAction extends Action {
     /**
      * Constructor for a BuildAction
-     * @param worker The {@link Worker} that will execute this BuildAction
+     *
+     * @param worker   The {@link Worker} that will execute this BuildAction
      * @param location The {@link Location} that the {@link Map.Building} will be built on
      */
     public BuildAction(Worker worker, Location location) {
@@ -22,6 +23,7 @@ public class BuildAction extends Action {
     /**
      * Function to representing executing this BuildAction,
      * thus building a {@link Map.Building}
+     *
      * @param gameMap The {@link GameMap} that the {@link Map.Building} will be built on
      */
     @Override
@@ -31,6 +33,7 @@ public class BuildAction extends Action {
 
     /**
      * toString method that converts this BuildAction into a String
+     *
      * @return String representing this BuildAction
      */
     @Override
