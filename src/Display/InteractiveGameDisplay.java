@@ -45,7 +45,7 @@ public class InteractiveGameDisplay extends JFrame {
     private JLabel currentPlayerLabel;
     private JTextArea godCardInfoArea;
     private JLabel statusLabel;
-
+    private JScrollPane scrollPane;
     /**
      * Interface for action selection callback
      */
@@ -91,16 +91,16 @@ public class InteractiveGameDisplay extends JFrame {
             System.out.println("Looking for resources at: " + resourcePath);
 
             // Load building level images
-            level1Image = ImageIO.read(new File(resourcePath + "Level_1-2.png"));
-            level2Image = ImageIO.read(new File(resourcePath + "Level_1_2-4.png"));
-            level3Image = ImageIO.read(new File(resourcePath + "Level_1_2_3.png"));
-            domeImage = ImageIO.read(new File(resourcePath + "Dome.png"));
+            level1Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1-2.png"));
+            level2Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1_2-4.png"));
+            level3Image = ImageIO.read(this.getClass().getResourceAsStream("/Level_1_2_3.png"));
+            domeImage = ImageIO.read(this.getClass().getResourceAsStream("/Dome.png"));
 
             // Load worker images
             workerImages = new BufferedImage[3];
-            workerImages[0] = ImageIO.read(new File(resourcePath + "WorkerBlue.png"));
-            workerImages[1] = ImageIO.read(new File(resourcePath + "WorkerGreen.png"));
-            workerImages[2] = ImageIO.read(new File(resourcePath + "WorkerPurple.png"));
+            workerImages[0] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerBlue.png"));
+            workerImages[1] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerGreen.png"));
+            workerImages[2] = ImageIO.read(this.getClass().getResourceAsStream("/WorkerPurple.png"));
 
             System.out.println("Successfully loaded all images");
         } catch (IOException e) {
@@ -173,6 +173,10 @@ public class InteractiveGameDisplay extends JFrame {
         setSize(windowWidth, windowHeight);
         setLocationRelativeTo(null); // Center on screen
         setVisible(true);
+
+        scrollPane.getVerticalScrollBar().setValue(0);
+        scrollPane.repaint();
+        scrollPane.revalidate();
     }
 
     /**
@@ -188,7 +192,6 @@ public class InteractiveGameDisplay extends JFrame {
         // Current player label
         currentPlayerLabel = new JLabel("Current Player: Player 1");
         currentPlayerLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        currentPlayerLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // Status label
         statusLabel = new JLabel("Place your worker");
@@ -206,9 +209,13 @@ public class InteractiveGameDisplay extends JFrame {
         godCardInfoArea.setWrapStyleWord(true);
         godCardInfoArea.setFont(new Font("Arial", Font.PLAIN, 14));
         godCardInfoArea.setAlignmentX(Component.LEFT_ALIGNMENT);
+        godCardInfoArea.setSelectionStart(0);
+        godCardInfoArea.setSelectionEnd(0);
 
-        JScrollPane scrollPane = new JScrollPane(godCardInfoArea);
+        scrollPane = new JScrollPane(godCardInfoArea);
         scrollPane.setAlignmentX(Component.LEFT_ALIGNMENT);
+        scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
 
         // Game instructions
         JLabel instructionsLabel = new JLabel("How to Play:");
@@ -259,8 +266,16 @@ public class InteractiveGameDisplay extends JFrame {
             info.append(godCard.getName()).append("\n\n");
             info.append("Power: ").append(godCard.getPowerDescription());
             godCardInfoArea.setText(info.toString());
+            //the following two lines were generated with the aid of Microsoft Copilot. Copilot was used to help find a solution for the text field not defaulting to scrolling to the top.
+            godCardInfoArea.setCaretPosition(0);
+            godCardInfoArea.scrollRectToVisible(new Rectangle());
+
         } else {
             godCardInfoArea.setText("No God Card assigned");
+            //the following two lines were generated with the aid of Microsoft Copilot. Copilot was used to help find a solution for the text field not defaulting to scrolling to the top.
+            godCardInfoArea.setCaretPosition(0);
+            godCardInfoArea.scrollRectToVisible(new Rectangle());
+
         }
     }
 
