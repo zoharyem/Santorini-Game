@@ -354,6 +354,17 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             System.exit(0);
         }
 
+        // Extending code to allow for any number of moves, rather than the two.
+        if (godCardManager.AllowsAdditionalMoveGodCard(currentPlayer, worker, gameEngine.getGameMap())) {
+            usingGodPower = true;
+            waitingForMove = true;
+
+            List<Location> validMoves = getValidMoveLocations(worker);
+            gameDisplay.setValidMoveLocations(worker, validMoves);
+            gameDisplay.setStatusMessage("Select another location to move to");
+            return; // Don't proceed to build yet
+        }
+
         // If using god power and it was a second move, now go to build phase
         if (usingGodPower && waitingForMove) {
             waitingForMove = false;
