@@ -11,7 +11,7 @@ import Player.Worker;
 /**
  * A class that used to represent the Triton god card in the Santorini Game.
  */
-public class Triton extends GodCard implements AffectsUserTurn, Reset {
+public class Triton extends GodCard implements AffectsUserTurn, Reset, AllowsAdditionalMove {
     private Worker workerThatMoved;
 
     /**
@@ -33,6 +33,7 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset {
         super.setPlayer(player);
         GodCardManager.getInstance().addAffectsUserTurnGodCard(player, this);
         GodCardManager.getInstance().addReset(player, this);
+        GodCardManager.getInstance().addAllowsAdditionalMoveGodCard(player, this);
     }
 
     /**
@@ -81,5 +82,10 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset {
     public boolean locationOnPerimeter(Location location, GameMap gameMap) {
         return location.getX() == 0 || location.getY() == 0 || location.getX() == gameMap.getWidth() - 1 ||
                 location.getY() == gameMap.getHeight() - 1;
+    }
+
+    @Override
+    public boolean AllowsAdditionalMove(Worker worker, GameMap gameMap) {
+        return locationOnPerimeter(gameMap.getWorkerLocation(worker), gameMap);
     }
 }
