@@ -10,7 +10,7 @@ import Player.Player;
 import Player.Worker;
 
 /**
- * A class that used to represent the Demeter god card in the Santorini Game.
+ * A class that used to represent the Artemis god card in the Santorini Game.
  */
 public class Artemis extends GodCard implements AffectsUserTurn, UpdateUserActionHistory, Reset {
     private Worker workerThatMoved;
