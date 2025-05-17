@@ -77,7 +77,7 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset, AllowsAdd
      * A function that Triton uses to check if an {@link Location} is on the perimeter of the {@link GameMap}
      *
      * @param location a location
-     * @return a boolean, true is the {@link Location is on the perimeter. Otherwise, false.}
+     * @return a boolean, true isf the {@link Location is on the perimeter. Otherwise, false.}
      */
     public boolean locationOnPerimeter(Location location, GameMap gameMap) {
         return location.getX() == 0 || location.getY() == 0 || location.getX() == gameMap.getWidth() - 1 ||
@@ -85,7 +85,14 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset, AllowsAdd
     }
 
     @Override
-    public boolean AllowsAdditionalMove(Worker worker, GameMap gameMap) {
+    /**
+     * A function that determines whether this {@link GodCard} is allowing an additional move
+     *
+     * @param worker the {@link Worker} being moved
+     * @param gameMap the {@link GameMap}
+     * @return a boolean, true if an additional move is allowed. Otherwise, false.}
+     */
+    public boolean AllowAdditionalMove(Worker worker, GameMap gameMap) {
         return locationOnPerimeter(gameMap.getWorkerLocation(worker), gameMap);
     }
 }

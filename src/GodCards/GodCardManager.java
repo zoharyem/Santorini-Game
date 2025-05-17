@@ -125,24 +125,22 @@ public class GodCardManager {
      * Function to add an {@link AllowsAdditionalMove} {@link GodCard}
      *
      * @param player  {@link Player} who has this {@link GodCard}
-     * @param godCard a {@link GodCard} that implements {@link AffectsUserTurn}
+     * @param godCard a {@link GodCard} that implements {@link AllowsAdditionalMove}
      */
     public void addAllowsAdditionalMoveGodCard(Player player, AllowsAdditionalMove godCard) {
         godCardsAllowsAdditionalMove.put(player, godCard);
     }
 
     /**
-     * Function to update the {@link Action} history of a
-     * {@link Player Player's} {@link GodCard GodCards} that
-     * implements {@link UpdateUserActionHistory}
-     * Will not update enemy {@link Player Player's} {@link GodCard GodCards}
+     * Function to check the status of a  {@link GodCard GodCards} that
+     * implements {@link AllowsAdditionalMove}.
      *
      * @param player  {@link Player} currently having their turn
      * @param gameMap the {@link GameMap} being played on
      */
     public boolean AllowsAdditionalMoveGodCard(Player player, Worker worker, GameMap gameMap) {
         if (godCardsAllowsAdditionalMove.containsKey(player)) {
-            return godCardsAllowsAdditionalMove.get(player).AllowsAdditionalMove(worker, gameMap);
+            return godCardsAllowsAdditionalMove.get(player).AllowAdditionalMove(worker, gameMap);
         }
         return false;
     }
