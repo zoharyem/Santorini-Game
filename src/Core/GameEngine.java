@@ -1,10 +1,8 @@
 package Core;
 
 import Actions.*;
-import GodCards.Artemis;
-import GodCards.Demeter;
-import GodCards.GodCard;
-import GodCards.GodCardManager;
+import GodCards.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -112,6 +110,7 @@ public class GameEngine {
         List<GodCard> godCards = new ArrayList<>();
         godCards.add(new Artemis());
         godCards.add(new Demeter());
+        godCards.add(new Triton());
 
         int randomNum;
         for (Player player : this.players) {

@@ -17,6 +17,7 @@ public class GodCardManager {
     private Map<Player, UpdateEnemyActionHistory> godCardsUpdateEnemyActionHistory;
     private Map<Player, UpdateUserActionHistory> godCardsUpdateUserActionHistory;
     private Map<Player, Reset> godCardsReset;
+    private Map<Player, AllowsAdditionalMove> godCardsAllowsAdditionalMove;
     private List<Map<Player, ?>> mapList;
     private static GodCardManager instance;
     private final Random rand = new Random();
@@ -31,6 +32,7 @@ public class GodCardManager {
         godCardsUpdateEnemyActionHistory = new HashMap<>();
         godCardsUpdateUserActionHistory = new HashMap<>();
         godCardsReset = new HashMap<>();
+        godCardsAllowsAdditionalMove = new HashMap<>();
 
         mapList = new ArrayList<>();
         mapList.add(godCardsAffectEnemyTurn);
@@ -38,6 +40,7 @@ public class GodCardManager {
         mapList.add(godCardsUpdateEnemyActionHistory);
         mapList.add(godCardsUpdateUserActionHistory);
         mapList.add(godCardsReset);
+        mapList.add(godCardsAllowsAdditionalMove);
     }
 
     /**
@@ -116,6 +119,33 @@ public class GodCardManager {
         godCardsAffectsUserTurn.put(player, godCard);
     }
 
+    // AllowsAdditionalMove
+
+    /**
+     * Function to add an {@link AllowsAdditionalMove} {@link GodCard}
+     *
+     * @param player  {@link Player} who has this {@link GodCard}
+     * @param godCard a {@link GodCard} that implements {@link AllowsAdditionalMove}
+     */
+    public void addAllowsAdditionalMoveGodCard(Player player, AllowsAdditionalMove godCard) {
+        godCardsAllowsAdditionalMove.put(player, godCard);
+    }
+
+    /**
+     * Function to check the status of a  {@link GodCard GodCards} that
+     * implements {@link AllowsAdditionalMove}.
+     *
+     * @param player  {@link Player} currently having their turn
+     * @param gameMap the {@link GameMap} being played on
+     */
+    public boolean AllowsAdditionalMoveGodCard(Player player, Worker worker, GameMap gameMap) {
+        if (godCardsAllowsAdditionalMove.containsKey(player)) {
+            return godCardsAllowsAdditionalMove.get(player).AllowAdditionalMove(worker, gameMap);
+        }
+        return false;
+    }
+
+    //todo
     /**
      * Function to apply the power of a {@link Player Player's} {@link GodCard GodCard}
      * if it implements {@link AffectsUserTurn}

@@ -98,28 +98,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     }
 
     /**
-     * Get all valid locations for worker placement
-     *
-     * @return List of valid placement locations
-     */
-    private List<Location> getValidWorkerPlacements() {
-        List<Location> validLocations = new ArrayList<>();
-        GameMap gameMap = gameEngine.getGameMap();
-
-        // All locations without a worker are valid for placement
-        for (int x = 0; x < gameMap.getMap().length; x++) {
-            for (int y = 0; y < gameMap.getMap()[0].length; y++) {
-                Location location = gameMap.getLocation(x, y);
-                if (!gameMap.locationHasWorker(location)) {
-                    validLocations.add(location);
-                }
-            }
-        }
-
-        return validLocations;
-    }
-
-    /**
      * Start a player's regular turn
      *
      * @param player The player whose turn is starting
@@ -192,20 +170,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     @Override
     public void onActionSelected(Worker worker, Location location, ActionFunctionality actionType) {
-        if (!turnInProgress) {
-            return;
-        }
-
-        // Handle worker placement phase
-        if (workerPlacementPhase) {
-            if (location != null) {
-                handleWorkerPlacement();
-                return;
-            }
-        }
-
-        // Regular game phase
-
         // Worker selection phase
         if (worker != null && location == null && actionType == null) {
             // Only allow selecting workers if not using god power
@@ -388,6 +352,17 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
                     "Game Over", JOptionPane.INFORMATION_MESSAGE);
             //end program if won
             System.exit(0);
+        }
+
+        // Extending code to allow for any number of moves, rather than the two.
+        if (godCardManager.AllowsAdditionalMoveGodCard(currentPlayer, worker, gameEngine.getGameMap())) {
+            usingGodPower = true;
+            waitingForMove = true;
+
+            List<Location> validMoves = getValidMoveLocations(worker);
+            gameDisplay.setValidMoveLocations(worker, validMoves);
+            gameDisplay.setStatusMessage("Select another location to move to");
+            return; // Don't proceed to build yet
         }
 
         // If using god power and it was a second move, now go to build phase

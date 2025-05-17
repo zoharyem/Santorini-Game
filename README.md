@@ -1,6 +1,9 @@
 # FIT3077 Repository
 
-Welcome to the repository for our FIT3077 sprint 1 and 2.
+Author: Zohar Yemini
+Student ID: 32466331
+
+Welcome to my individual repository for FIT3077 sprint 3.
 
 Guide:
 - All source code can be found in the "src" directory.
