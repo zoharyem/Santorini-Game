@@ -311,4 +311,12 @@ public class GameEngine {
             worker.clearActions();
         }
     }
+
+    /**
+     * A setter for the gameEngine's map
+     * @param gameMap a {@link GameMap}
+     */
+    public void setMap(GameMap gameMap) {
+        this.map = gameMap;
+    }
 }

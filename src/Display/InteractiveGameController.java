@@ -4,10 +4,13 @@ import Actions.*;
 import Actions.Action;
 import Core.GameEngine;
 import GodCards.GodCardManager;
+
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import History.GameHistoryManager;
 import Map.Building;
 import Map.GameMap;
 import Map.Location;
@@ -20,6 +23,7 @@ import Player.Worker;
  */
 public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback {
     private GameEngine gameEngine;
+    private GameHistoryManager gameHistoryManager;
     private InteractiveGameDisplay gameDisplay;
     private Player currentPlayer;
     private boolean waitingForMove = true;
@@ -64,6 +68,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract players and game map from the game engine
         ArrayList<Player> players = gameEngine.getPlayers();
         GameMap gameMap = gameEngine.getGameMap();
+        this.gameHistoryManager = new GameHistoryManager(gameMap);
 
         // Create the interactive game display
         gameDisplay = new InteractiveGameDisplay(gameMap, players);
@@ -664,5 +669,18 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         }
 
         return validLocations;
+    }
+
+    /**
+     * A function that enables "undo" functionality.
+     * Assumes a user it at the beginning of their turn.
+     * if at least two full turns have been played, the last two turns will be undone, and the board will be reverted
+     * to its state before those two turns occurred.
+     */
+    private void undo() {
+        if (this.gameHistoryManager.canUndo()) {
+            this.gameEngine.setMap(this.gameHistoryManager.getLastGameState());
+        }
+        this.updateDisplay();
     }
 }
