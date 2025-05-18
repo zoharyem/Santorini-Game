@@ -360,4 +360,29 @@ public class GameMap {
 
         return builder.toString();
     }
+
+    /**
+     * A function used to duplicate/copy this gameMap
+     */
+    public GameMap copyGameMap(){
+        GameMap gameMapCopy = new GameMap(this.getWidth(), this.getHeight());
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                Location location = map[i][j];
+                if (locationHasWorker(location)) {
+                    gameMapCopy.addWorker(new Worker(), gameMapCopy.getLocation(i, j));
+                }
+                if (locationHasBuilding(location)) {
+                    gameMapCopy.buildBuilding(gameMapCopy.getLocation(i, j));
+                    Building buildingCopy = gameMapCopy.getBuildingAtLocation(gameMapCopy.getLocation(i, j));
+                    Building building = getBuildingAtLocation(location);
+                    buildingCopy.setLevel(building.getLevel());
+                    if (building.getHasDome()) {
+                        buildingCopy.buildDome();
+                    }
+                }
+            }
+        }
+        return gameMapCopy;
+    }
 }

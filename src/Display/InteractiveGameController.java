@@ -21,7 +21,7 @@ import Player.Worker;
  * Enhanced GameController that uses InteractiveGameDisplay for user interaction
  * and supports an initial worker placement phase.
  */
-public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback {
+public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback, InteractiveGameDisplay.HandleUndo{
     private GameEngine gameEngine;
     private GameHistoryManager gameHistoryManager;
     private InteractiveGameDisplay gameDisplay;
@@ -68,7 +68,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract players and game map from the game engine
         ArrayList<Player> players = gameEngine.getPlayers();
         GameMap gameMap = gameEngine.getGameMap();
-        this.gameHistoryManager = new GameHistoryManager(gameMap);
+        this.gameHistoryManager = new GameHistoryManager();
 
         // Create the interactive game display
         gameDisplay = new InteractiveGameDisplay(gameMap, players);
@@ -114,6 +114,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.workerPlacementPhase = false;
         this.usingGodPower = false;
         this.activeWorker = null;
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
 
         // Reset the player's god card - critical for proper god card functionality
         gameEngine.resetGodCard(player);
@@ -122,6 +123,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
         updateDisplay();
+
     }
 
     /**
@@ -175,11 +177,16 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     @Override
     public void onActionSelected(Worker worker, Location location, ActionFunctionality actionType) {
+        // Undo functionality
+        this.gameDisplay.enableUndoButton();
+
+
         // Worker selection phase
         if (worker != null && location == null && actionType == null) {
             // Only allow selecting workers if not using god power
             // or if the worker is the active worker for god power
             if (!usingGodPower || worker == activeWorker) {
+                this.gameDisplay.disableUndoButton();
                 // Player selected a worker
                 handleWorkerSelection(worker);
             }
@@ -679,8 +686,25 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     private void undo() {
         if (this.gameHistoryManager.canUndo()) {
-            this.gameEngine.setMap(this.gameHistoryManager.getLastGameState());
+            GameMap newGameMap = this.gameHistoryManager.getLastGameState();
+            for (Player player: this.gameEngine.getPlayers()) {
+                for (Worker worker: player.getWorkers()) {
+                    Location workerLocation = gameEngine.getGameMap().getWorkerLocation(worker);
+                    player.getWorkers().remove(worker);
+                    player.getWorkers().add(newGameMap.getWorkerAtLocation(newGameMap.getLocation(workerLocation.getX(), workerLocation.getY())));
+                }
+            }
+            this.gameEngine.setMap(newGameMap);
         }
+    }
+
+    @Override
+    /**
+     * A function that handles the "undo" button being clicked.
+     */
+    public void onUndoClicked() {
+        undo(); // Or whatever method you use for performing undo
+        gameDisplay.disableUndoButton();
         this.updateDisplay();
     }
 }

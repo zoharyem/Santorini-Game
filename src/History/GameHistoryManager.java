@@ -1,8 +1,6 @@
 package History;
 
-import Core.GameEngine;
 import Map.GameMap;
-
 import java.util.Stack;
 
 /**
@@ -14,9 +12,8 @@ public class GameHistoryManager {
     /**
      * The GameHistoryManager contractor.
      */
-    public GameHistoryManager(GameMap gameMap) {
+    public GameHistoryManager() {
         gameHistory = new Stack<>();
-        gameHistory.push(gameMap); // saving the initial state of the board.
     }
 
     /**
@@ -24,7 +21,16 @@ public class GameHistoryManager {
      * @param gameMap a gameMap
      */
     public void saveGameState(GameMap gameMap) {
-        gameHistory.push(gameMap);
+        gameHistory.push(copyGameMap(gameMap));
+    }
+
+    /**
+     * A function used to replicate an {@link GameMap} object.
+     * @param gameMap the {@link GameMap being copied}.
+     * @return the copy of the {@link GameMap} object.
+     */
+    private GameMap copyGameMap(GameMap gameMap) {
+        return gameMap.copyGameMap();
     }
 
     /**
@@ -35,6 +41,11 @@ public class GameHistoryManager {
         return gameHistory.size() >= 2;
     }
 
+    /**
+     * A function used to get the last game state.
+     * this is the state of the game before the last two turns, used to "undo" those turns.
+     * @return and {@link GameMap} object.
+     */
     public GameMap getLastGameState() {
         gameHistory.pop();
         return gameHistory.pop();
