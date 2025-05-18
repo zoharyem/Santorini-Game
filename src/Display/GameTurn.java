@@ -145,6 +145,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
     private void startNextPlayerTurn() {
         Player nextPlayer = players.get(currentPlayerIndex);
         gameController.startPlayerTurn(nextPlayer);
+
     }
 
     /**

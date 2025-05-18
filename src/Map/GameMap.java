@@ -370,7 +370,7 @@ public class GameMap {
             for (int j = 0; j < height; j++) {
                 Location location = map[i][j];
                 if (locationHasWorker(location)) {
-                    gameMapCopy.addWorker(new Worker(), gameMapCopy.getLocation(i, j));
+                    gameMapCopy.addWorker(getWorkerAtLocation(location), gameMapCopy.getLocation(i, j));
                 }
                 if (locationHasBuilding(location)) {
                     gameMapCopy.buildBuilding(gameMapCopy.getLocation(i, j));
@@ -384,5 +384,16 @@ public class GameMap {
             }
         }
         return gameMapCopy;
+    }
+
+
+    /**
+     * A function used to remove an {@link Building} from an {@link Location}
+     * @param location the {@link Location} being cleared.
+     */
+    public void clearLocationBuildings(Location location) {
+        if (locationHasBuilding(location)) {
+            this.buildingLocationBiMap.removeObject(getBuildingAtLocation(location));
+        }
     }
 }

@@ -21,7 +21,7 @@ import Player.Worker;
  * Enhanced GameController that uses InteractiveGameDisplay for user interaction
  * and supports an initial worker placement phase.
  */
-public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback, InteractiveGameDisplay.HandleUndo{
+public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback, InteractiveGameDisplay.UndoHandler {
     private GameEngine gameEngine;
     private GameHistoryManager gameHistoryManager;
     private InteractiveGameDisplay gameDisplay;
@@ -68,11 +68,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract players and game map from the game engine
         ArrayList<Player> players = gameEngine.getPlayers();
         GameMap gameMap = gameEngine.getGameMap();
-        this.gameHistoryManager = new GameHistoryManager();
+        this.gameHistoryManager = new GameHistoryManager(gameEngine.getGameMap());
 
         // Create the interactive game display
         gameDisplay = new InteractiveGameDisplay(gameMap, players);
         gameDisplay.setActionSelectionCallback(this);
+        gameDisplay.setUndoCallback(this);
 
         // Set up initial UI state
         gameDisplay.setCurrentPlayer(currentPlayer);
@@ -114,7 +115,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.workerPlacementPhase = false;
         this.usingGodPower = false;
         this.activeWorker = null;
-        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
 
         // Reset the player's god card - critical for proper god card functionality
         gameEngine.resetGodCard(player);
@@ -122,7 +122,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
-
         // the option to undo a move is only available at the start of a turn while players are selecting workers.
         if (this.gameHistoryManager.canUndo()) {
             this.gameDisplay.enableUndoButton();
@@ -140,6 +139,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.activeWorker = null;
         gameDisplay.clearSelections();
         updateDisplay();
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
 
         // Notify turn end listener if set
         if (turnEndListener != null) {
@@ -688,15 +688,35 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     private void undo() {
         if (this.gameHistoryManager.canUndo()) {
-            GameMap newGameMap = this.gameHistoryManager.getLastGameState();
-            for (Player player: this.gameEngine.getPlayers()) {
-                for (Worker worker: player.getWorkers()) {
-                    Location workerLocation = gameEngine.getGameMap().getWorkerLocation(worker);
-                    player.getWorkers().remove(worker);
-                    player.getWorkers().add(newGameMap.getWorkerAtLocation(newGameMap.getLocation(workerLocation.getX(), workerLocation.getY())));
+            GameMap oldMap = this.gameHistoryManager.getLastGameState();
+            System.out.println(oldMap);
+            System.out.println(gameEngine.getGameMap());
+            for (Player player : this.gameEngine.getPlayers()) {
+                for (Worker worker : player.getWorkers()) {
+
+                    // replacing all worker locations
+                    Location oldWorkerLocation = oldMap.getWorkerLocation(worker);
+                    this.gameEngine.getGameMap().removeWorker(worker);
+                    this.gameEngine.getGameMap().addWorker(worker, this.gameEngine.getGameMap().getLocation(oldWorkerLocation.getX(), oldWorkerLocation.getY()));
                 }
             }
-            this.gameEngine.setMap(newGameMap);
+            for (int i = 0; i < gameEngine.getGameMap().getWidth(); i++) {
+                for (int j = 0; j < gameEngine.getGameMap().getHeight(); j++) {
+                    Location mapLocation = gameEngine.getGameMap().getLocation(i, j);
+                    Location prevMapLocation = oldMap.getLocation(i, j);
+                    this.gameEngine.getGameMap().clearLocationBuildings(mapLocation);
+                    if (oldMap.locationHasBuilding(prevMapLocation)) {
+                        gameEngine.getGameMap().buildBuilding(mapLocation);
+                        Building newBuilding = gameEngine.getGameMap().getBuildingAtLocation(mapLocation);
+                        Building oldBuilding = oldMap.getBuildingAtLocation(prevMapLocation);
+                        newBuilding.setLevel(oldBuilding.getLevel());
+                        if (oldBuilding.getHasDome()) {
+                            newBuilding.buildDome();
+                        }
+
+                    }
+                }
+            }
         }
     }
 
@@ -707,6 +727,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     public void onUndoClicked() {
         undo(); // Or whatever method you use for performing undo
         gameDisplay.disableUndoButton();
-        this.updateDisplay();
+        updateDisplay();
     }
 }

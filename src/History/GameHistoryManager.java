@@ -12,8 +12,9 @@ public class GameHistoryManager {
     /**
      * The GameHistoryManager contractor.
      */
-    public GameHistoryManager() {
+    public GameHistoryManager(GameMap map) {
         gameHistory = new Stack<>();
+        this.saveGameState(map);
     }
 
     /**
@@ -38,7 +39,7 @@ public class GameHistoryManager {
      * @return a boolean, true if there have been two or more moves saved, false otherwise.
      */
     public boolean canUndo() {
-        return gameHistory.size() >= 2;
+        return gameHistory.size() > 2;
     }
 
     /**
@@ -48,6 +49,7 @@ public class GameHistoryManager {
      */
     public GameMap getLastGameState() {
         gameHistory.pop();
-        return gameHistory.pop();
+        gameHistory.pop();
+        return gameHistory.peek();
     }
 }

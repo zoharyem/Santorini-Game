@@ -227,7 +227,6 @@ public class GameEngine {
             System.out.println();
         }
 
-        // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);

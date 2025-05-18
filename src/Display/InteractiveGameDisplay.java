@@ -29,7 +29,7 @@ import Player.Worker;
  */
 public class InteractiveGameDisplay extends JFrame {
     private GameMap gameMap;
-    private HandleUndo undoCallback;
+    private UndoHandler undoCallback;
     private ArrayList<Player> players;
     private Player currentPlayer;
     private int tileSize = 80; // Size of each tile in pixels
@@ -71,7 +71,7 @@ public class InteractiveGameDisplay extends JFrame {
      * Allows this {@link InteractiveGameDisplay} to notify it's {@link InteractiveGameController}
      * that the user has clicker the {@link #undoButton}.
      */
-    public interface HandleUndo {
+    public interface UndoHandler {
         void onUndoClicked();
     }
 
@@ -790,6 +790,7 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public void refresh() {
         gamePanel.repaint();
+        this.repaint();
     }
 
     //todo document
@@ -800,5 +801,10 @@ public class InteractiveGameDisplay extends JFrame {
     //todo document
     public void disableUndoButton() {
         this.undoButton.setEnabled(false);
+    }
+    
+    //todo document
+    public void setUndoCallback(UndoHandler undoCallBack) {
+        this.undoCallback = undoCallBack;
     }
 }
