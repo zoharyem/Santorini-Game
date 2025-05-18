@@ -122,6 +122,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
+
+        // the option to undo a move is only available at the start of a turn while players are selecting workers.
+        if (this.gameHistoryManager.canUndo()) {
+            this.gameDisplay.enableUndoButton();
+        }
         updateDisplay();
 
     }
@@ -177,17 +182,14 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     @Override
     public void onActionSelected(Worker worker, Location location, ActionFunctionality actionType) {
-        // Undo functionality
-        this.gameDisplay.enableUndoButton();
-
 
         // Worker selection phase
         if (worker != null && location == null && actionType == null) {
             // Only allow selecting workers if not using god power
             // or if the worker is the active worker for god power
             if (!usingGodPower || worker == activeWorker) {
+                // Player selected a worker, and so the "undo" button is disabled and worker selection is then handled.
                 this.gameDisplay.disableUndoButton();
-                // Player selected a worker
                 handleWorkerSelection(worker);
             }
         }
