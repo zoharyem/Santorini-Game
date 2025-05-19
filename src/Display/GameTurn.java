@@ -58,6 +58,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
 
         // Start the worker placement phase
         startWorkerPlacementPhase();
+
     }
 
     /**
@@ -145,6 +146,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
     private void startNextPlayerTurn() {
         Player nextPlayer = players.get(currentPlayerIndex);
         gameController.startPlayerTurn(nextPlayer);
+
     }
 
     /**

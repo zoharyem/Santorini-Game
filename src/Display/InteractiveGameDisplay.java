@@ -5,6 +5,8 @@ import GodCards.GodCard;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -27,11 +29,13 @@ import Player.Worker;
  */
 public class InteractiveGameDisplay extends JFrame {
     private GameMap gameMap;
+    private UndoHandler undoCallback;
     private ArrayList<Player> players;
     private Player currentPlayer;
     private int tileSize = 80; // Size of each tile in pixels
     private int boardWidth; // Size of the board in tiles
     private int boardHeight;
+    private JButton undoButton;
     // Selected elements and valid actions
     private Worker selectedWorker;
     private List<Location> validMoveLocations;
@@ -60,6 +64,15 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public interface ActionSelectionCallback {
         void onActionSelected(Worker worker, Location location, ActionFunctionality actionType);
+    }
+
+    /**
+     * An interface which is used to implement "undo".
+     * Allows this {@link InteractiveGameDisplay} to notify it's {@link InteractiveGameController}
+     * that the user has clicker the {@link #undoButton}.
+     */
+    public interface UndoHandler {
+        void onUndoClicked();
     }
 
     /**
@@ -268,6 +281,22 @@ public class InteractiveGameDisplay extends JFrame {
 
         // Initial update of god card info
         updateGodCardInfo();
+
+        // Creating the "undo" button
+        JButton undoButton = new JButton("Undo");
+        undoButton.setEnabled(false);
+        undoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (undoCallback != null) {
+                    undoCallback.onUndoClicked();
+                }
+            }
+        });
+
+        panel.add(Box.createRigidArea(new Dimension(0, 20)));
+        panel.add(undoButton);
+        this.undoButton = undoButton;
 
         return panel;
     }
@@ -761,5 +790,21 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public void refresh() {
         gamePanel.repaint();
+        this.repaint();
+    }
+
+    //todo document
+    public void enableUndoButton() {
+        this.undoButton.setEnabled(true);
+    }
+
+    //todo document
+    public void disableUndoButton() {
+        this.undoButton.setEnabled(false);
+    }
+    
+    //todo document
+    public void setUndoCallback(UndoHandler undoCallBack) {
+        this.undoCallback = undoCallBack;
     }
 }

@@ -4,10 +4,13 @@ import Actions.*;
 import Actions.Action;
 import Core.GameEngine;
 import GodCards.GodCardManager;
+
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import History.GameHistoryManager;
 import Map.Building;
 import Map.GameMap;
 import Map.Location;
@@ -18,8 +21,9 @@ import Player.Worker;
  * Enhanced GameController that uses InteractiveGameDisplay for user interaction
  * and supports an initial worker placement phase.
  */
-public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback {
+public class InteractiveGameController implements InteractiveGameDisplay.ActionSelectionCallback, InteractiveGameDisplay.UndoHandler {
     private GameEngine gameEngine;
+    private GameHistoryManager gameHistoryManager;
     private InteractiveGameDisplay gameDisplay;
     private Player currentPlayer;
     private boolean waitingForMove = true;
@@ -54,6 +58,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.currentPlayer = gameEngine.getPlayers().get(0);
         this.NUM_WORKERS = numWorkers;
         this.godCardManager = GodCardManager.getInstance();
+        this.gameHistoryManager = new GameHistoryManager();
         initializeDisplay();
     }
 
@@ -68,6 +73,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Create the interactive game display
         gameDisplay = new InteractiveGameDisplay(gameMap, players);
         gameDisplay.setActionSelectionCallback(this);
+        gameDisplay.setUndoCallback(this);
 
         // Set up initial UI state
         gameDisplay.setCurrentPlayer(currentPlayer);
@@ -93,7 +99,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         gameDisplay.setStatusMessage("Placing Workers");
 
         this.handleWorkerPlacement();
-
         updateDisplay();
     }
 
@@ -116,7 +121,16 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
+        // the option to undo a move is only available at the start of a turn while players are selecting workers.
+        if (this.gameHistoryManager.canUndo()) {
+            this.gameDisplay.enableUndoButton();
+        }
+        else {
+            this.gameDisplay.disableUndoButton();
+        }
         updateDisplay();
+
     }
 
     /**
@@ -170,12 +184,14 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     @Override
     public void onActionSelected(Worker worker, Location location, ActionFunctionality actionType) {
+
         // Worker selection phase
         if (worker != null && location == null && actionType == null) {
             // Only allow selecting workers if not using god power
             // or if the worker is the active worker for god power
             if (!usingGodPower || worker == activeWorker) {
-                // Player selected a worker
+                // Player selected a worker, and so the "undo" button is disabled and worker selection is then handled.
+                this.gameDisplay.disableUndoButton();
                 handleWorkerSelection(worker);
             }
         }
@@ -360,8 +376,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             waitingForMove = true;
 
             List<Location> validMoves = getValidMoveLocations(worker);
+
+            worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+
             gameDisplay.setValidMoveLocations(worker, validMoves);
-            gameDisplay.setStatusMessage("Select another location to move to");
+            gameDisplay.setStatusMessage("God Power: Select another location to move to (or click worker to skip)");
+            addSkipOptionToUI(worker);
             return; // Don't proceed to build yet
         }
 
@@ -664,5 +684,55 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         }
 
         return validLocations;
+    }
+
+    /**
+     * A function that enables "undo" functionality.
+     * Assumes a user it at the beginning of their turn.
+     * if at least two full turns have been played, the last two turns will be undone, and the board will be reverted
+     * to its state before those two turns occurred.
+     */
+    private void undo() {
+        if (this.gameHistoryManager.canUndo()) {
+            GameMap oldMap = this.gameHistoryManager.getLastGameState();
+            for (Player player : this.gameEngine.getPlayers()) {
+                for (Worker worker : player.getWorkers()) {
+
+                    // replacing all worker locations
+                    Location oldWorkerLocation = oldMap.getWorkerLocation(worker);
+                    this.gameEngine.getGameMap().removeWorker(worker);
+                    this.gameEngine.getGameMap().addWorker(worker, this.gameEngine.getGameMap().getLocation(oldWorkerLocation.getX(), oldWorkerLocation.getY()));
+                }
+            }
+            for (int i = 0; i < gameEngine.getGameMap().getWidth(); i++) {
+                for (int j = 0; j < gameEngine.getGameMap().getHeight(); j++) {
+                    Location mapLocation = gameEngine.getGameMap().getLocation(i, j);
+                    Location prevMapLocation = oldMap.getLocation(i, j);
+                    this.gameEngine.getGameMap().clearLocationBuildings(mapLocation);
+                    if (oldMap.locationHasBuilding(prevMapLocation)) {
+                        gameEngine.getGameMap().buildBuilding(mapLocation);
+                        Building newBuilding = gameEngine.getGameMap().getBuildingAtLocation(mapLocation);
+                        Building oldBuilding = oldMap.getBuildingAtLocation(prevMapLocation);
+                        newBuilding.setLevel(oldBuilding.getLevel());
+                        if (oldBuilding.getHasDome()) {
+                            newBuilding.buildDome();
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    /**
+     * A function that handles the "undo" button being clicked.
+     */
+    public void onUndoClicked() {
+        undo(); // Or whatever method you use for performing undo
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
+        gameDisplay.disableUndoButton();
+        updateDisplay();
+        System.out.println("undo stack has " + gameHistoryManager.gameHistory.size() + " level/s");
     }
 }

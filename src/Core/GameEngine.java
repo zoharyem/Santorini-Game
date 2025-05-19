@@ -144,8 +144,6 @@ public class GameEngine {
     private void playTurn(Player player) {
         resetPlayerTurnStart(player);
 
-        System.out.println(map);
-
         do {
             clearPlayerWorkerActions(player);
 
@@ -158,7 +156,6 @@ public class GameEngine {
 
             if (!player.getAllWorkerActions().isEmpty()) {
                 playerSelectAction(player);
-                System.out.println(map);
             }
 
         } while (!player.getAllWorkerActions().isEmpty());
@@ -219,15 +216,6 @@ public class GameEngine {
         if (allNoneActionFunctionality(player.getAllWorkerActions())) {
             return;
         }
-
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                System.out.println(action.toString());
-            }
-            System.out.println();
-        }
-
-        // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);
@@ -310,5 +298,13 @@ public class GameEngine {
         for (Worker worker : player.getWorkers()) {
             worker.clearActions();
         }
+    }
+
+    /**
+     * A setter for the gameEngine's map
+     * @param gameMap a {@link GameMap}
+     */
+    public void setMap(GameMap gameMap) {
+        this.map = gameMap;
     }
 }
