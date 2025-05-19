@@ -376,8 +376,12 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
             waitingForMove = true;
 
             List<Location> validMoves = getValidMoveLocations(worker);
+
+            worker.addAction(new DoNothingAction(worker, gameEngine.getGameMap().getWorkerLocation(worker)));
+
             gameDisplay.setValidMoveLocations(worker, validMoves);
-            gameDisplay.setStatusMessage("Select another location to move to");
+            gameDisplay.setStatusMessage("God Power: Select another location to move to (or click worker to skip)");
+            addSkipOptionToUI(worker);
             return; // Don't proceed to build yet
         }
 
