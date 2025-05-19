@@ -793,17 +793,23 @@ public class InteractiveGameDisplay extends JFrame {
         this.repaint();
     }
 
-    //todo document
+    /**
+     * A function used to enable the "undo" button.
+     */
     public void enableUndoButton() {
         this.undoButton.setEnabled(true);
     }
 
-    //todo document
+    /**
+     * A function used to disable the "undo" button.
+     */
     public void disableUndoButton() {
         this.undoButton.setEnabled(false);
     }
-    
-    //todo document
+
+    /**
+     * A function used to set {@link #undoCallback}.
+     */
     public void setUndoCallback(UndoHandler undoCallBack) {
         this.undoCallback = undoCallBack;
     }
