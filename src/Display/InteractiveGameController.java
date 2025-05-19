@@ -58,6 +58,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.currentPlayer = gameEngine.getPlayers().get(0);
         this.NUM_WORKERS = numWorkers;
         this.godCardManager = GodCardManager.getInstance();
+        this.gameHistoryManager = new GameHistoryManager();
         initializeDisplay();
     }
 
@@ -68,7 +69,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract players and game map from the game engine
         ArrayList<Player> players = gameEngine.getPlayers();
         GameMap gameMap = gameEngine.getGameMap();
-        this.gameHistoryManager = new GameHistoryManager(gameEngine.getGameMap());
 
         // Create the interactive game display
         gameDisplay = new InteractiveGameDisplay(gameMap, players);
@@ -99,7 +99,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         gameDisplay.setStatusMessage("Placing Workers");
 
         this.handleWorkerPlacement();
-
         updateDisplay();
     }
 
@@ -122,9 +121,13 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         gameDisplay.setCurrentPlayer(player);
         gameDisplay.setStatusMessage("Select a worker to move");
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
         // the option to undo a move is only available at the start of a turn while players are selecting workers.
         if (this.gameHistoryManager.canUndo()) {
             this.gameDisplay.enableUndoButton();
+        }
+        else {
+            this.gameDisplay.disableUndoButton();
         }
         updateDisplay();
 
@@ -139,7 +142,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         this.activeWorker = null;
         gameDisplay.clearSelections();
         updateDisplay();
-        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
 
         // Notify turn end listener if set
         if (turnEndListener != null) {
@@ -689,8 +691,6 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     private void undo() {
         if (this.gameHistoryManager.canUndo()) {
             GameMap oldMap = this.gameHistoryManager.getLastGameState();
-            System.out.println(oldMap);
-            System.out.println(gameEngine.getGameMap());
             for (Player player : this.gameEngine.getPlayers()) {
                 for (Worker worker : player.getWorkers()) {
 
@@ -726,7 +726,9 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
      */
     public void onUndoClicked() {
         undo(); // Or whatever method you use for performing undo
+        this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
         gameDisplay.disableUndoButton();
         updateDisplay();
+        System.out.println("undo stack has " + gameHistoryManager.gameHistory.size() + " level/s");
     }
 }

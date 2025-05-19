@@ -58,6 +58,7 @@ public class GameTurn implements InteractiveGameController.TurnEndListener {
 
         // Start the worker placement phase
         startWorkerPlacementPhase();
+
     }
 
     /**

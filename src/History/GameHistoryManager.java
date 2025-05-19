@@ -7,14 +7,13 @@ import java.util.Stack;
  * A class that tracks the history of the game by saving game states in order to enable "undo" functionality
  */
 public class GameHistoryManager {
-    private Stack<GameMap> gameHistory;
+    public Stack<GameMap> gameHistory;
 
     /**
      * The GameHistoryManager contractor.
      */
-    public GameHistoryManager(GameMap map) {
+    public GameHistoryManager() {
         gameHistory = new Stack<>();
-        this.saveGameState(map);
     }
 
     /**
@@ -23,6 +22,7 @@ public class GameHistoryManager {
      */
     public void saveGameState(GameMap gameMap) {
         gameHistory.push(copyGameMap(gameMap));
+        System.out.println("State saved");
     }
 
     /**
@@ -50,6 +50,6 @@ public class GameHistoryManager {
     public GameMap getLastGameState() {
         gameHistory.pop();
         gameHistory.pop();
-        return gameHistory.peek();
+        return gameHistory.pop();
     }
 }
