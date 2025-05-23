@@ -10,6 +10,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import Player.ResourceManager;
 
 /**
  * Class representing the GameEngine that
@@ -25,6 +26,8 @@ public class GameEngine {
     private final int y;
     private GodCardManager godCardManager;
     private final Random rand = new Random();
+    private ResourceManager resourceManager;
+    private boolean resourceConstraintMode;
 
     /**
      * Constructor for the Core.GameEngine
@@ -32,9 +35,11 @@ public class GameEngine {
      * @param x the width of the {@link GameMap}
      * @param y the height of the {@link GameMap}
      */
-    public GameEngine(int x, int y) {
+    public GameEngine(int x, int y, boolean resourceConstraintMode) {
         this.x = x;
         this.y = y;
+        this.resourceConstraintMode = resourceConstraintMode;
+        this.resourceManager = new ResourceManager(0, 0, 1, players);
         setupGame();
     }
 
@@ -306,5 +311,12 @@ public class GameEngine {
      */
     public void setMap(GameMap gameMap) {
         this.map = gameMap;
+    }
+
+    /**
+     * A setter for the gameEngine's {@link ResourceManager}
+     */
+    public ResourceManager getResourceManager() {
+        return resourceManager;
     }
 }

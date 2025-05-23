@@ -659,6 +659,9 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         List<Action> actions = new ArrayList<>();
         GameMap gameMap = gameEngine.getGameMap();
 
+        boolean canBuildLevel = this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer);
+        boolean canBuildDome = this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer);
+
         // Get basic build actions
         for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
             if (gameMap.canBuildBuildingAtLocation(location)) {
@@ -678,11 +681,22 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract locations from the modified action list
         List<Location> validLocations = new ArrayList<>();
         for (Action action : actions) {
+            Location location = this.gameEngine.getGameMap().locationHasBuilding(action.getLocation();
             if (action.getFunctionality() == ActionFunctionality.BUILD) {
-                validLocations.add(action.getLocation());
+                if (this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer) && this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                }
+                // if we are building a level check if the player can afford it
+                else if ((!this.gameEngine.getGameMap().locationHasBuilding(location) ||
+                        this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() < 3) &&
+                        this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                    }
+                // if we are building a dome check if the player can afford it
+                else if (this.gameEngine.getGameMap().locationHasBuilding(location) && this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() == 3 && this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                }
             }
-        }
-
         return validLocations;
     }
 
