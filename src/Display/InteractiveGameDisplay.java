@@ -18,6 +18,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import Player.ResourceManager;
 
 /**
  * Enhanced version of GameDisplay with interactive controls
@@ -36,6 +37,8 @@ public class InteractiveGameDisplay extends JFrame {
     private int boardWidth; // Size of the board in tiles
     private int boardHeight;
     private JButton undoButton;
+    private JLabel resourceCounter;
+    private ResourceManager resourceManager = ResourceManager.getInstance(players);
     // Selected elements and valid actions
     private Worker selectedWorker;
     private List<Location> validMoveLocations;
@@ -282,6 +285,17 @@ public class InteractiveGameDisplay extends JFrame {
         // Initial update of god card info
         updateGodCardInfo();
 
+        // Creating the counter for the resources.
+        resourceCounter = new JLabel("Resources: ");
+        resourceCounter.setFont(new Font("Arial", Font.BOLD, 14));
+        resourceCounter.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
+        panel.add(resourceCounter);
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        updateResourceInfo();
+
         // Creating the "undo" button
         JButton undoButton = new JButton("Undo");
         undoButton.setEnabled(false);
@@ -333,6 +347,16 @@ public class InteractiveGameDisplay extends JFrame {
     }
 
     /**
+     * A function created to update the number of resources allocated to a Player.
+     */
+    private void updateResourceInfo() {
+        int resources = this.resourceManager.getResources(this.currentPlayer);
+        StringBuilder info = new StringBuilder();
+        info.append("Resources: " + resources);
+        resourceCounter.setText(info.toString());
+    }
+
+    /**
      * Set a status message to display to the user
      *
      * @param message The message to display
@@ -361,6 +385,7 @@ public class InteractiveGameDisplay extends JFrame {
         gamePanel.setSkipHighlightWorker(null);
 
         updateGodCardInfo();
+        updateResourceInfo();
         repaint();
     }
 

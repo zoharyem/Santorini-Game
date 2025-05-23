@@ -39,7 +39,6 @@ public class GameEngine {
         this.x = x;
         this.y = y;
         this.resourceConstraintMode = resourceConstraintMode;
-        this.resourceManager = new ResourceManager(0, 0, 1, players);
         setupGame();
     }
 
@@ -103,7 +102,7 @@ public class GameEngine {
         for (int i = 0; i < NUM_PLAYERS; i++) {
             players.add(new Player(i + 1));
         }
-
+        resourceManager = ResourceManager.getInstance(this.players);
         godCardManager = GodCardManager.getInstance();
         assignGodCards();
     }

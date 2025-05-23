@@ -13,6 +13,7 @@ public class ResourceManager {
     private int levelCost;
     private int resourceAllocation;
     private Map<Player, ResourceAllocation> resourceMap;
+    private static ResourceManager instance;
 
     /**
      * The ResourceManager constructor.
@@ -20,7 +21,7 @@ public class ResourceManager {
      * @param domeCost the cost of building a dome.
      * @param players a list of players.
      */
-    public ResourceManager(int levelCost, int domeCost, int resourceAllocation, ArrayList<Player> players) {
+    private ResourceManager(int levelCost, int domeCost, int resourceAllocation, ArrayList<Player> players) {
         this.levelCost = levelCost;
         this.domeCost = domeCost;
         this.resourceAllocation = resourceAllocation;
@@ -53,7 +54,7 @@ public class ResourceManager {
      * @param player the {@link Player} object.
      */
     public void payForDome(Player player) {
-        if (canPayForDome(player)) {
+        if (!canPayForDome(player)) {
             throw new IllegalArgumentException("Player " + player.getPlayerNumber() + " can't afford to build a dome");
         }
         this.resourceMap.get(player).removeResources(this.domeCost);
@@ -64,9 +65,31 @@ public class ResourceManager {
      * @param player the {@link Player} object.
      */
     public void payForLevel(Player player) {
-        if (canPayForLevel(player)) {
+        if (!canPayForLevel(player)) {
             throw new IllegalArgumentException("Player " + player.getPlayerNumber() + " can't afford to build a level");
         }
         this.resourceMap.get(player).removeResources(this.levelCost);
+    }
+
+    /**
+     * A fcuntion that returns the number of resources a player has.
+     * @param player The {@link Player}.
+     * @return an int, the number of resources the {@link Player} has in their {@link ResourceAllocation}.
+     */
+    public int getResources(Player player) {
+        return this.resourceMap.get(player).getResourceAllocation();
+    }
+
+
+    /**
+     * Function to get the only existing instance of a ResourceManager.
+     * @return the only ResourceManager instance
+     */
+    public static ResourceManager getInstance(ArrayList<Player> players) {
+        if (instance == null) {
+            instance = new ResourceManager(1, 2, 5, players);
+        }
+
+        return instance;
     }
 }

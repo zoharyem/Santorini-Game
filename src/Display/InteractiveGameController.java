@@ -475,6 +475,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         // Execute the build action
         buildAction.execute(gameEngine.getGameMap());
+        if (buildDome) {
+            this.gameEngine.getResourceManager().payForDome(currentPlayer);
+        } else {
+            this.gameEngine.getResourceManager().payForLevel(currentPlayer);
+        }
 
         // If using god power, don't set hasBuilt again
         if (!usingGodPower) {
