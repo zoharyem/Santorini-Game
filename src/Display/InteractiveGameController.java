@@ -681,7 +681,7 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract locations from the modified action list
         List<Location> validLocations = new ArrayList<>();
         for (Action action : actions) {
-            Location location = this.gameEngine.getGameMap().locationHasBuilding(action.getLocation();
+            Location location = action.getLocation();
             if (action.getFunctionality() == ActionFunctionality.BUILD) {
                 if (this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer) && this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer)) {
                     validLocations.add(action.getLocation());
@@ -693,10 +693,13 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
                     validLocations.add(action.getLocation());
                     }
                 // if we are building a dome check if the player can afford it
-                else if (this.gameEngine.getGameMap().locationHasBuilding(location) && this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() == 3 && this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer)) {
+                else if (this.gameEngine.getGameMap().locationHasBuilding(location) &&
+                        this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() == 3 &&
+                        this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer)) {
                     validLocations.add(action.getLocation());
                 }
             }
+        }
         return validLocations;
     }
 
