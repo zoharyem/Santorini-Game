@@ -747,14 +747,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     }
 
     @Override
-    /**
-     * A function that handles the "undo" button being clicked.
-     */
     public void onUndoClicked() {
         undo(); // Or whatever method you use for performing undo
         this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
         gameDisplay.disableUndoButton();
         updateDisplay();
-        System.out.println("undo stack has " + gameHistoryManager.gameHistory.size() + " level/s");
+        System.out.println("undo stack has " + gameHistoryManager.getGameHistory().size() + " level/s");
     }
 }
