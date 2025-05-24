@@ -7,7 +7,8 @@ import java.util.Stack;
  * A class that tracks the history of the game by saving game states in order to enable "undo" functionality
  */
 public class GameHistoryManager {
-    public Stack<GameMap> gameHistory;
+
+    protected Stack<GameMap> gameHistory;
 
     /**
      * The GameHistoryManager contractor.
@@ -51,5 +52,13 @@ public class GameHistoryManager {
         gameHistory.pop();
         gameHistory.pop();
         return gameHistory.pop();
+    }
+
+    /**
+     * A getter for this game's history.
+     * @return a stack containing previously saved game states.
+     */
+    public Stack<GameMap> getGameHistory() {
+        return gameHistory;
     }
 }

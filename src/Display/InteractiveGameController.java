@@ -475,6 +475,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
 
         // Execute the build action
         buildAction.execute(gameEngine.getGameMap());
+        if (buildDome) {
+            this.gameEngine.getResourceManager().payForDome(currentPlayer);
+        } else {
+            this.gameEngine.getResourceManager().payForLevel(currentPlayer);
+        }
 
         // If using god power, don't set hasBuilt again
         if (!usingGodPower) {
@@ -659,6 +664,9 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         List<Action> actions = new ArrayList<>();
         GameMap gameMap = gameEngine.getGameMap();
 
+        boolean canBuildLevel = this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer);
+        boolean canBuildDome = this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer);
+
         // Get basic build actions
         for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
             if (gameMap.canBuildBuildingAtLocation(location)) {
@@ -678,11 +686,25 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
         // Extract locations from the modified action list
         List<Location> validLocations = new ArrayList<>();
         for (Action action : actions) {
+            Location location = action.getLocation();
             if (action.getFunctionality() == ActionFunctionality.BUILD) {
-                validLocations.add(action.getLocation());
+                if (this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer) && this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                }
+                // if we are building a level check if the player can afford it
+                else if ((!this.gameEngine.getGameMap().locationHasBuilding(location) ||
+                        this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() < 3) &&
+                        this.gameEngine.getResourceManager().canPayForLevel(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                    }
+                // if we are building a dome check if the player can afford it
+                else if (this.gameEngine.getGameMap().locationHasBuilding(location) &&
+                        this.gameEngine.getGameMap().getBuildingAtLocation(location).getLevel() == 3 &&
+                        this.gameEngine.getResourceManager().canPayForDome(this.currentPlayer)) {
+                    validLocations.add(action.getLocation());
+                }
             }
         }
-
         return validLocations;
     }
 
@@ -725,14 +747,11 @@ public class InteractiveGameController implements InteractiveGameDisplay.ActionS
     }
 
     @Override
-    /**
-     * A function that handles the "undo" button being clicked.
-     */
     public void onUndoClicked() {
         undo(); // Or whatever method you use for performing undo
         this.gameHistoryManager.saveGameState(gameEngine.getGameMap());
         gameDisplay.disableUndoButton();
         updateDisplay();
-        System.out.println("undo stack has " + gameHistoryManager.gameHistory.size() + " level/s");
+        System.out.println("undo stack has " + gameHistoryManager.getGameHistory().size() + " level/s");
     }
 }
