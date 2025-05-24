@@ -8,7 +8,10 @@ import java.util.Map;
 
 
 /**
- * A class created to implement the resource constraint extension.
+ * A class created to implement the resource scarcity extension.
+ * This class has been inspired by the human value of Intelligence.
+ * The addition of resource scarcity to this game modification pushes players to strategies far more intently,
+ * Encouraging intelligent thinking.
  */
 public class ResourceManager {
     private int domeCost;
