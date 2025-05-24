@@ -1,4 +1,6 @@
-package Player;
+package PlayerResources;
+
+import Player.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;

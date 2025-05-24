@@ -18,7 +18,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
-import Player.ResourceManager;
+import PlayerResources.ResourceManager;
 
 /**
  * Enhanced version of GameDisplay with interactive controls

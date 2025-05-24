@@ -10,7 +10,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
-import Player.ResourceManager;
+import PlayerResources.ResourceManager;
 
 /**
  * Class representing the GameEngine that
