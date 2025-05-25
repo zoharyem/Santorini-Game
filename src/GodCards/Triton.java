@@ -54,9 +54,6 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset, AllowsAdd
                 for (Location location : gameMap.getAdjacentLocations(gameMap.getWorkerLocation(worker))) {
                     actions.add(new MoveAction(worker, location));
                 }
-
-            // No need for DoNothingAction,
-            // as there should be BuildActions for normal building phase
         }
 
         return actions;
@@ -79,7 +76,7 @@ public class Triton extends GodCard implements AffectsUserTurn, Reset, AllowsAdd
      * @param location a location
      * @return a boolean, true isf the {@link Location is on the perimeter. Otherwise, false.}
      */
-    public boolean locationOnPerimeter(Location location, GameMap gameMap) {
+    private boolean locationOnPerimeter(Location location, GameMap gameMap) {
         return location.getX() == 0 || location.getY() == 0 || location.getX() == gameMap.getWidth() - 1 ||
                 location.getY() == gameMap.getHeight() - 1;
     }
