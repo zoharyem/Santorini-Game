@@ -1,10 +1,8 @@
 package Core;
 
 import Actions.*;
-import GodCards.Artemis;
-import GodCards.Demeter;
-import GodCards.GodCard;
-import GodCards.GodCardManager;
+import GodCards.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -12,6 +10,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import PlayerResources.ResourceManager;
 
 /**
  * Class representing the GameEngine that
@@ -27,6 +26,8 @@ public class GameEngine {
     private final int y;
     private GodCardManager godCardManager;
     private final Random rand = new Random();
+    private ResourceManager resourceManager;
+    private boolean resourceConstraintMode;
 
     /**
      * Constructor for the Core.GameEngine
@@ -34,9 +35,10 @@ public class GameEngine {
      * @param x the width of the {@link GameMap}
      * @param y the height of the {@link GameMap}
      */
-    public GameEngine(int x, int y) {
+    public GameEngine(int x, int y, boolean resourceConstraintMode) {
         this.x = x;
         this.y = y;
+        this.resourceConstraintMode = resourceConstraintMode;
         setupGame();
     }
 
@@ -100,7 +102,7 @@ public class GameEngine {
         for (int i = 0; i < NUM_PLAYERS; i++) {
             players.add(new Player(i + 1));
         }
-
+        resourceManager = ResourceManager.getInstance(this.players);
         godCardManager = GodCardManager.getInstance();
         assignGodCards();
     }
@@ -112,6 +114,7 @@ public class GameEngine {
         List<GodCard> godCards = new ArrayList<>();
         godCards.add(new Artemis());
         godCards.add(new Demeter());
+        godCards.add(new Triton());
 
         int randomNum;
         for (Player player : this.players) {
@@ -145,8 +148,6 @@ public class GameEngine {
     private void playTurn(Player player) {
         resetPlayerTurnStart(player);
 
-        System.out.println(map);
-
         do {
             clearPlayerWorkerActions(player);
 
@@ -159,7 +160,6 @@ public class GameEngine {
 
             if (!player.getAllWorkerActions().isEmpty()) {
                 playerSelectAction(player);
-                System.out.println(map);
             }
 
         } while (!player.getAllWorkerActions().isEmpty());
@@ -220,15 +220,6 @@ public class GameEngine {
         if (allNoneActionFunctionality(player.getAllWorkerActions())) {
             return;
         }
-
-        for (Worker worker : player.getWorkers()) {
-            for (Action action : worker.getActions()) {
-                System.out.println(action.toString());
-            }
-            System.out.println();
-        }
-
-        // TODO
         Action selectedAction = player.getWorkers().get(0).getActions().get(0);
 
         godCardManager.updateUserActionHistory(player, selectedAction, map);
@@ -311,5 +302,20 @@ public class GameEngine {
         for (Worker worker : player.getWorkers()) {
             worker.clearActions();
         }
+    }
+
+    /**
+     * A setter for the gameEngine's map
+     * @param gameMap a {@link GameMap}
+     */
+    public void setMap(GameMap gameMap) {
+        this.map = gameMap;
+    }
+
+    /**
+     * A setter for the gameEngine's {@link ResourceManager}
+     */
+    public ResourceManager getResourceManager() {
+        return resourceManager;
     }
 }

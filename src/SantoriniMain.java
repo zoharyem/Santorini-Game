@@ -17,11 +17,14 @@ public class SantoriniMain {
         TitlePage titlePage = new TitlePage();
         titlePage.waitToPlay();
 
+        //Todo add option for mode before game.
+        boolean constrainedResourceMode = true;
+
         // Use the Event Dispatch Thread for all Swing operations
         SwingUtilities.invokeLater(() -> {
 
             // Create the game engine with a 5x5 board
-            GameEngine gameEngine = new GameEngine(5, 5);
+            GameEngine gameEngine = new GameEngine(5, 5, constrainedResourceMode);
             int workersPerPlayer = 2;
 
             // Create the interactive controller that connects game logic with UI

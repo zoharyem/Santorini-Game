@@ -5,6 +5,8 @@ import GodCards.GodCard;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -16,6 +18,7 @@ import Map.GameMap;
 import Map.Location;
 import Player.Player;
 import Player.Worker;
+import PlayerResources.ResourceManager;
 
 /**
  * Enhanced version of GameDisplay with interactive controls
@@ -27,11 +30,15 @@ import Player.Worker;
  */
 public class InteractiveGameDisplay extends JFrame {
     private GameMap gameMap;
+    private UndoHandler undoCallback;
     private ArrayList<Player> players;
     private Player currentPlayer;
     private int tileSize = 80; // Size of each tile in pixels
     private int boardWidth; // Size of the board in tiles
     private int boardHeight;
+    private JButton undoButton;
+    private JLabel resourceCounter;
+    private ResourceManager resourceManager = ResourceManager.getInstance(players);
     // Selected elements and valid actions
     private Worker selectedWorker;
     private List<Location> validMoveLocations;
@@ -60,6 +67,15 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public interface ActionSelectionCallback {
         void onActionSelected(Worker worker, Location location, ActionFunctionality actionType);
+    }
+
+    /**
+     * An interface which is used to implement "undo".
+     * Allows this {@link InteractiveGameDisplay} to notify it's {@link InteractiveGameController}
+     * that the user has clicker the {@link #undoButton}.
+     */
+    public interface UndoHandler {
+        void onUndoClicked();
     }
 
     /**
@@ -269,6 +285,33 @@ public class InteractiveGameDisplay extends JFrame {
         // Initial update of god card info
         updateGodCardInfo();
 
+        // Creating the counter for the resources.
+        resourceCounter = new JLabel("Resources: ");
+        resourceCounter.setFont(new Font("Arial", Font.BOLD, 14));
+        resourceCounter.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
+        panel.add(resourceCounter);
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        updateResourceInfo();
+
+        // Creating the "undo" button
+        JButton undoButton = new JButton("Undo");
+        undoButton.setEnabled(false);
+        undoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (undoCallback != null) {
+                    undoCallback.onUndoClicked();
+                }
+            }
+        });
+
+        panel.add(Box.createRigidArea(new Dimension(0, 20)));
+        panel.add(undoButton);
+        this.undoButton = undoButton;
+
         return panel;
     }
 
@@ -304,6 +347,16 @@ public class InteractiveGameDisplay extends JFrame {
     }
 
     /**
+     * A function created to update the number of resources allocated to a Player.
+     */
+    private void updateResourceInfo() {
+        int resources = this.resourceManager.getResources(this.currentPlayer);
+        StringBuilder info = new StringBuilder();
+        info.append("Resources: " + resources);
+        resourceCounter.setText(info.toString());
+    }
+
+    /**
      * Set a status message to display to the user
      *
      * @param message The message to display
@@ -332,6 +385,7 @@ public class InteractiveGameDisplay extends JFrame {
         gamePanel.setSkipHighlightWorker(null);
 
         updateGodCardInfo();
+        updateResourceInfo();
         repaint();
     }
 
@@ -761,5 +815,27 @@ public class InteractiveGameDisplay extends JFrame {
      */
     public void refresh() {
         gamePanel.repaint();
+        this.repaint();
+    }
+
+    /**
+     * A function used to enable the "undo" button.
+     */
+    public void enableUndoButton() {
+        this.undoButton.setEnabled(true);
+    }
+
+    /**
+     * A function used to disable the "undo" button.
+     */
+    public void disableUndoButton() {
+        this.undoButton.setEnabled(false);
+    }
+
+    /**
+     * A function used to set {@link #undoCallback}.
+     */
+    public void setUndoCallback(UndoHandler undoCallBack) {
+        this.undoCallback = undoCallBack;
     }
 }
